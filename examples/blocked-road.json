@@ -1,0 +1,60 @@
+{
+  "format": "CrisisRoute",
+  "version": 1,
+  "warning": "Fictional exercise only. Do not use for emergency navigation.",
+  "assumptions": "Fixed minutes on two-way roads. Individual places. Limit inclusive. No queues or traffic. Counts are people.",
+  "scenario": {
+    "name": "Riverbend",
+    "limit": 15,
+    "order": [
+      "A",
+      "B"
+    ],
+    "villages": [
+      {
+        "id": "A",
+        "people": 60
+      },
+      {
+        "id": "B",
+        "people": 40
+      }
+    ],
+    "shelters": [
+      {
+        "id": "East",
+        "places": 60
+      },
+      {
+        "id": "West",
+        "places": 40
+      }
+    ],
+    "roads": [
+      {
+        "from": "A",
+        "to": "East",
+        "minutes": 6,
+        "closed": false
+      },
+      {
+        "from": "A",
+        "to": "West",
+        "minutes": 12,
+        "closed": false
+      },
+      {
+        "from": "B",
+        "to": "East",
+        "minutes": 8,
+        "closed": false
+      },
+      {
+        "from": "B",
+        "to": "West",
+        "minutes": 5,
+        "closed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+CrisisRoute | Riverbend
+Fictional exercise only. Do not use for emergency navigation.
+
+People: 100 | Places: 100 | Trip limit: 15 min inclusive
+Nearest-first order: A → B
+Fixed two-way road times. Individual places, no queues or traffic.
+Coordinated maximizes coverage. It does not optimize total time or fairness. Equal optima can exist.
+
+Arrival order matters
+Nearest-first leaves 40 at West unused. The shortest trip from B to West takes 26 minutes, over the 15-minute limit. Moving 40 from A to West frees 40 places at East for B.
+
+Roads
+A–East | 6 min | Open
+A–West | 12 min | Open
+B–East | 8 min | Open
+B–West | 5 min | Closed
+
+Shortest open trips
+A to East | A → East | 6 min | Eligible
+A to West | A → West | 12 min | Eligible
+B to East | B → East | 8 min | Eligible
+B to West | B → East → A → West | 26 min | Over time limit
+
+Nearest-first | 60 assigned | 40 unassigned
+A (60) | East 60 | West 0 | 0 unassigned | Fully assigned
+B (40) | East 0 | West 0 | 40 unassigned | All eligible shelters full
+East | 60/60 used | 0 unused
+West | 0/40 used | 40 unused
+
+Coordinated | 100 assigned | 0 unassigned
+A (60) | East 20 | West 40 | 0 unassigned | Fully assigned
+B (40) | East 40 | West 0 | 0 unassigned | Fully assigned
+East | 60/60 used | 0 unused
+West | 40/40 used | 0 unused
+
+One change at a time | Compared with coordinated coverage. Gains cannot be added.
+Reopen B–West | 100 assigned (+0) | Villages losing places: None
+Add 10 places at East | 100 assigned (+0) | Villages losing places: None
+Add 10 places at West | 100 assigned (+0) | Villages losing places: None
+
+Fictional exercise only. Do not use for emergency navigation.

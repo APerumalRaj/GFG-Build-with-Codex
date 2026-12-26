@@ -25,3 +25,11 @@ When the owner says **Save evidence S001** or supplies another session ID, retur
 2. **S001.txt** goes into the owner's local private-evidence/transcripts/ folder. Include this project's visible user prompts and assistant replies in order through the last completed reply. Label each speaker and any available timestamps. Preserve the text apart from marked redactions. Exclude internal instructions, hidden reasoning, secrets and unrelated data. Mark any missing turns or partial coverage. Never invent missing messages or telemetry. For a long transcript, provide numbered parts and state exactly where each one stops. Do not recursively quote an earlier evidence export.
 
 For **Export evidence**, use only the reviewed records actually available. If they are on the owner's computer, explain how to put the reviewed overview in private-evidence/overview.md and run the starter's local command `node private-evidence/export.mjs` from its extracted root. The helper is separate from this repository. Keep the final reviewed file under 10 MB. Flag missing records, check sensitive content, and leave the final upload to the owner.
+
+## Prototype 0.1 commands verified on 26 December 2026
+
+- Use Node 24 with npm. Install a clean copy using `npm ci --no-audit --no-fund`.
+- Start the development UI using `npm run dev`. Run `npm test` for engine tests or `npm run build` for a fresh offline dist/index.html.
+- Use a compatible Chromium binary through CRISISROUTE_CHROMIUM or install the Playwright browser where available. Run `npm run test:browser` after building. Use `npm run check` to run the full test, build and browser sequence.
+- For a demo, open the built file, close the Riverbend 5-minute link and compare 60 with 100. Swap arrival order and decrease West capacity to 30. See README.md and docs/VERIFY.md for observations and limits.
+- Preserve the warning on every interactive view and exercise export. Keep raw evidence and optional DRILL_RECORDS output outside the repository. Recheck staging before commits.

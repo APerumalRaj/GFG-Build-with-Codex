@@ -31,7 +31,7 @@ test.beforeEach(async({page})=>{
   errors.length=0
   page.on('pageerror',e=>errors.push(e.message))
   page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
-  await page.goto(url)
+  await page.goto(url+'#classic')
   await expect(page.getByRole('main')).toContainText(WARNING)
   await plans(page,100,100)
 })

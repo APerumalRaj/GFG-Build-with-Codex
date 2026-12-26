@@ -1,12 +1,27 @@
-# CrisisRoute
+# CrisisRoute · Velachery flood exercise
 
 **Fictional exercise only. Do not use for emergency navigation.**
 
-CrisisRoute is a tabletop drill for a facilitator and volunteers. A group can fill the nearest shelter and unintentionally take the only places another village can reach. Try the same road closure with two allocation rules, then investigate whether the constraint is access, available places or arrival order.
+CrisisRoute 0.2 helps a district planning team answer a specific question. If road access changes over a day of rain, when will adding relief places help and when will the team need another access plan? The pilot uses real mapped streets, buildings, a terrain proxy and archived data. Every request, site and travel assumption is for practice. It sends no alerts.
+
+## Review this build in two minutes
+
+1. Open the standalone CrisisRoute-V2.html in a modern browser. For the hosted version use the private link shared with the reviewer. The 4 December 2023 replay starts at hour 24. Of 1,000 practice requests, 340 lack a place even though 330 places are unused. Click Vijaynagar to see why none of the four centres is reachable in the model.
+2. Choose **Access by hour** under the map. Choose the change at **hour 14**, then **View hour 14 on map**. Coverage is 670. Open **Centres** for alternatives. Set Centre B to 310 places instead of 260. Coverage rises to 720. Change the replay to hour 22. Coverage drops to 660. At hour 22 the original 260 would also cover 660. The simulated bottleneck has changed.
+3. Reset. Inspect **Roads**, close a street group or add a delay. Select a street on **Routes** or a point on **Exposure**. The magnifier accepts a listed area or a coordinate pair such as 12.978, 80.221. Only points inside this extract are supported. Use the fit icon to see the full boundary. A centre can be moved to a different street node for the exercise.
+4. Switch to **2 Dec 2015** and **2015 reports**. Read the warning. Under the defaults, historical street flooding is missed. **Test reported streets** excludes cells near reports as a separate worst-case exercise. A zero count is never an all-clear.
+5. In **Inputs**, compare 120 mm over 6 and 24 hours. Vary drainage, the trip limit or seating. **Fetch recent model** requests 24 complete model hours at a fixed point, when connected. The app checks the timestamp, units, location and completeness. Offline or invalid data leaves the exercise unchanged. The source is a model, even when recently refreshed.
+6. **Briefing** previews a draft for internal review. Download the text and save the exercise JSON. **Load** restores a V2 case, recomputing the plan. Imported recent data is labelled unverified. Changes are held in memory. Save before switching to the original drill or reloading.
+
+## Read before interpreting the numbers
+
+- [Requirements](docs/PROTOTYPE2.md) and the [pre-build feasibility review](docs/FEASIBILITY.md) describe the decisions, rejected inputs and fallback options.
+- [Method and observed results](docs/VELACHERY.md) includes a reproducible comparison, model assumptions and failure cases. [Layer sources](data/SOURCES.md) includes origin, modifications, licence terms and optional preparation. Keep data and licence notices with any copy.
+- No street, shelter, house or travel time here is verified for operations. Flooding, traffic, vacant places and occupied homes cannot be inferred directly from the display. All time steps are separate snapshots. Test outcomes measure calculation and workflow correctness. They do not measure safety or lives saved.
 
 ## Run the prototype
 
-The downloadable release is a single self-contained **CrisisRoute.html**. Open that file in a modern browser. The app and its fonts work offline. The source tree's index.html is the development entry. Build the release before opening dist/index.html directly.
+The downloadable release is a single self-contained **CrisisRoute-V2.html**. Open that file in a modern browser. The app, data and fonts work offline. Only the optional recent model refresh requires a connection. The source tree's index.html is the development entry. Build the release before opening dist/index.html directly.
 
 For development, install Node.js 22.12 or newer with npm. The verified environment used Node 24.24.0 and npm 11.21.3.
 
@@ -24,7 +39,15 @@ npm run check
 
 The check command runs Vitest, type-checks the source, builds the offline file and runs the Playwright browser suite. Run `npm run build` on its own to produce dist/index.html. Set CRISISROUTE_HTML to the absolute path of another release file to run `npm run test:browser` against that copy. Set DRILL_RECORDS to a local directory outside the repository for optional test screenshots and sample downloads.
 
-## The two-minute drill
+Set PILOT_SHOTS to a private directory outside the repository to capture V2 test images and sample downloads. The two example exports are written in the parent of that directory.
+
+## Original drill · 0.1
+
+Choose **Original drill** to open this independent schematic exercise. Its JSON format and allocation objective differ from the Velachery pilot. The sections below apply only to that original drill.
+
+CrisisRoute is a tabletop drill for a facilitator and volunteers. A group can fill the nearest shelter and unintentionally take the only places another village can reach. Try the same road closure with two allocation rules, then investigate whether the constraint is access, available places or arrival order.
+
+### The two-minute drill
 
 | Try this in Riverbend | Nearest-first | Coordinated | What to notice |
 |---|---:|---:|---|
@@ -38,7 +61,7 @@ Open **Assignments** to see the split between villages, **Travel times** to insp
 
 Use the guide to restart the demonstration. Pick **Pine Valley** to try a second network with two closed links. Only X can reach both shelters within 10 minutes. Nearest-first assigns six of seven people. The coordinated plan gives one place at each shelter to X, three at North to Y, and two at South to Z.
 
-## Reproduce a result
+### Reproduce a result
 
 Select **Export** to save a versioned JSON drill and a separate plain-text report. **Import** loads only supported inputs, validates the full scenario and recalculates. Invalid files leave the open drill in place. **Reset** restores the selected town or the last imported starting state. Page reload clears unsaved state. No sign-in, backend, location service or external data feed is needed.
 
@@ -46,7 +69,7 @@ Import [the example](examples/blocked-road.json) and compare the resulting repor
 
 Version 1 uses a JSON object with format `CrisisRoute`, version 1, and scenario. Values are whole numbers. A scenario has a short name, 1–12 villages, 1–6 shelters and up to 60 distinct, two-way links. Location IDs begin with a letter, can use ASCII letters, digits, underscores and hyphens, and must be unique across all nodes. Each ID has at most 12 characters. The arrival order names every village once. Counts range from 0 to 9,999 per location. Road times are 1–1,440 minutes and the inclusive time limit is 0–1,440. Maximum file size is 100,000 bytes. Other topologies use the road list in place of a preset illustration.
 
-## How the calculation works
+### How the calculation works
 
 - Dijkstra’s algorithm finds the shortest open trips. The map is schematic. Only the labelled links count. Crossing lines are not junctions.
 - Nearest-first processes villages in their chosen order. It fills available eligible shelters by time and then by ID.
@@ -55,7 +78,7 @@ Version 1 uses a JSON object with format `CrisisRoute`, version 1, and scenario.
 
 The simulation has fixed times and splittable groups. It does not represent traffic, flood evolution, households, accessibility needs, safety, cost or fairness. Several allocations may cover the same number of people. The solver has no objective for total journey time. Coverage is a count of simulated assignments. No field impact has been measured.
 
-## Verification and project history
+### Verification and project history
 
 - [Verification record](docs/VERIFY.md) covers the checks run, a reproduced layout defect and remaining review limits.
 - [Original plan](docs/PLAN.md) preserves the pre-build acceptance criteria.

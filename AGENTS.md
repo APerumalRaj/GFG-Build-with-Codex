@@ -33,3 +33,9 @@ For **Export evidence**, use only the reviewed records actually available. If th
 - Use a compatible Chromium binary through CRISISROUTE_CHROMIUM or install the Playwright browser where available. Run `npm run test:browser` after building. Use `npm run check` to run the full test, build and browser sequence.
 - For a demo, open the built file, close the Riverbend 5-minute link and compare 60 with 100. Swap arrival order and decrease West capacity to 30. See README.md and docs/VERIFY.md for observations and limits.
 - Preserve the warning on every interactive view and exercise export. Keep raw evidence and optional DRILL_RECORDS output outside the repository. Recheck staging before commits.
+
+## Prototype 0.2 commands verified on 26 December 2026
+
+- The default view is the Velachery exercise. Follow README.md and docs/VELACHERY.md. Use the same npm install, test, build and check commands above. Original drill opens through #classic.
+- Reproduce hour 14 in Access by hour. Centre B with 310 places should change coverage from 670 to 720. At hour 22 both capacities cover 660. Confirm the 2015 warning and the separate street exclusion exercise.
+- Keep PILOT_SHOTS and its parent outside the repository. It generates screenshots and the parent receives example downloads. Preserve the data notices. Retest geometry, replay identity and anchors when changing data.

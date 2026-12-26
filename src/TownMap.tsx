@@ -31,12 +31,12 @@ const valley:Layout={
 const pine:Layout={
   points:[[128,238],[766,96],[768,382],[414,99],[414,379]],
   segments:[
-    ['M128 238 Q218 87 414 99',240,138],
-    ['M128 238 Q240 385 414 379',240,336],
+    ['M128 238 Q218 87 414 99',223,147],
+    ['M128 238 Q240 385 414 379',225,326],
     ['M766 96 Q609 57 414 99',599,78],
     ['M768 382 Q605 430 414 379',604,402],
-    ['M766 96 Q546 155 414 379',629,162],
-    ['M768 382 Q531 318 414 99',632,322]
+    ['M766 96 Q546 155 414 379',602,178],
+    ['M768 382 Q531 318 414 99',606,304]
   ]
 }
 function match(s:Scenario) {
@@ -95,7 +95,6 @@ const Terrain=memo(function Terrain(){
       <path d={river} stroke="#ceeff9" strokeDasharray="39 57 21 11" strokeWidth="1.5" transform="translate(-10 0)"/>
     </g>
     <g fill="#427e8c" opacity=".78" fontSize="13" fontWeight="600" letterSpacing="3">
-      <text transform="translate(550 314) rotate(-12)"> </text>
       <text transform="translate(450 292) rotate(27)">River</text>
     </g>
   </svg>
@@ -115,6 +114,7 @@ export function TownMap({s,toggle,edit,expand,full}:Props){
   return <>
     <div className="terrainBox">
       <Terrain/>
+      <div className="links">
       <svg viewBox="0 0 900 480" preserveAspectRatio="none" aria-hidden="true" className="terrain">
         {layout.segments.map(([d],i)=><g key={i} strokeLinecap="round" fill="none">
           <path d={d} stroke="#577c6c" strokeOpacity=".14" strokeWidth="14" transform="translate(0 1)"/>
@@ -122,16 +122,13 @@ export function TownMap({s,toggle,edit,expand,full}:Props){
           <path d={d} stroke={s.roads[i].closed?'#d64e3a':'#168877'} strokeDasharray={s.roads[i].closed?'13 14':'none'} strokeWidth="6"/>
         </g>)}
       </svg>
-      <span className={'mapStatus float '+(closed?'closed':'')}><i/>{closed?count(closed,'road')+' closed':'All roads open'}</span>
-      <button aria-label={full?'Exit expanded map':'Expand map'} className="expand float" onClick={expand}>{full?<Minimize2/>:<Expand/>}</button>
-      <span className="north"><Compass size={22}/></span>
       {layout.points.map((p,i)=>{
         const village=i<s.villages.length, node=village?s.villages[i]:s.shelters[i-s.villages.length]
         const label=village?'Village '+node.id:node.id+' shelter'
         const sub='people' in node?count(node.people,'person','people'):count(node.places,'place')
         return <button className={'node '+(village?'village':'shelter')} style={at(p)} key={i} onClick={edit} aria-label={'Edit '+label+', '+sub}>
           <span className="marker">{village?<House/>:<Building2/>}</span>
-          <span className="nodeText"><b>{label}</b><span>{sub}</span></span>
+          <span className="nodeText"><b>{village?<>Village {node.id}</>:<>{node.id}<span className="suffix"> shelter</span></>}</b><span>{sub}</span></span>
         </button>
       })}
       {layout.segments.map(([,x,y],i)=>{
@@ -139,6 +136,10 @@ export function TownMap({s,toggle,edit,expand,full}:Props){
         return <button key={i} className={'timeTag '+(r.closed?'closed':'')} aria-label={(r.closed?'Reopen ':'Close ')+r.from+'–'+r.to+', '+r.minutes+' min'}
           style={at([x,y])} onClick={()=>toggle(i)}>{r.closed?<><X/>Closed</>:r.minutes+' min'}</button>
       })}
+      </div>
+      <span className={'mapStatus float '+(closed?'closed':'')}><i/>{closed?count(closed,'road')+' closed':'All roads open'}</span>
+      <button aria-label={full?'Exit expanded map':'Expand map'} className="expand float" onClick={expand}>{full?<Minimize2/>:<Expand/>}</button>
+      <span className="north"><Compass size={22}/></span>
     </div>
     <div className="legend">
       <span><House className="villageInk"/>Village</span><span><Building2 className="teal"/>Shelter</span>

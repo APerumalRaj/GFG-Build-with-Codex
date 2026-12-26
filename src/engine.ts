@@ -216,13 +216,32 @@ export function explain(s:Scenario,a:Result) {
   const unused=s.shelters.flatMap((h,j)=>simple.unused[j]?[simple.unused[j]+' at '+h.id]:[])
   const parts:string[]=[]
   if(!total)return {title:'No demand',body:'Both plans assign zero people. Increase a village population to run the exercise.'}
-  if(gap)parts.push('Nearest-first leaves '+unused.join(' and ')+' unused. Reallocating places lets '+count(gap,'more person','more people')+' fit overall, improving coverage for '+lost.join(', ')+'.')
+  if(gap) {
+    const i=s.villages.findIndex((_,v)=>simple.unmet[v]>optimal.unmet[v])
+    const j=simple.unused.findIndex((space,h)=>space>0&&optimal.unused[h]<space)
+    const k=s.shelters.findIndex((_,h)=>optimal.matrix[i][h]>simple.matrix[i][h])
+    const freed=k<0?-1:s.villages.findIndex((_,v)=>simple.matrix[v][k]>optimal.matrix[v][k] &&
+      j>=0 && simple.matrix[v][j]<optimal.matrix[v][j])
+    const detail=['Nearest-first leaves '+unused.join(' and ')+' unused.']
+    if(j>=0) {
+      const t=trips[i][j]
+      if(!t.eligible)detail.push(t.path.length?'The shortest trip from '+s.villages[i].id+' to '+s.shelters[j].id+' takes '+t.time+' minutes, over the '+s.limit+'-minute limit.':
+        'There is no open path from '+s.villages[i].id+' to '+s.shelters[j].id+'.')
+    }
+    if(freed>=0){
+      const moved=Math.min(simple.matrix[freed][k]-optimal.matrix[freed][k],
+        optimal.matrix[freed][j]-simple.matrix[freed][j],optimal.matrix[i][k]-simple.matrix[i][k])
+      detail.push('Moving '+moved+' from '+s.villages[freed].id+' to '+s.shelters[j].id+' frees '+count(moved,'place')+' at '+s.shelters[k].id+' for '+s.villages[i].id+'.')
+    }else detail.push('Coordinating assignments covers '+count(gap,'more person','more people')+' overall, including gains for '+lost.join(', ')+'.')
+    parts.push(detail.join(' '))
+  }
   if(shortage)parts.push('There are '+capacity+' places for '+total+' people, a shortfall of '+shortage+'.')
   if(access)parts.push('The road network and '+s.limit+'-minute limit leave '+access+' otherwise available '+(access===1?'place':'places')+' out of reach.')
   if(isolated)parts.push(count(isolated,'person has','people have')+' no eligible trip to any shelter.')
   if(!parts.length)parts.push('Every person has a place within '+s.limit+' minutes in both plans. '+(s.roads.some(r=>r.closed)?'Change the arrival order or reduce shelter capacity to test the plan.':'Close a road on the map to see how the two plans respond.'))
   const reasons=[gap>0,shortage>0,access>0||isolated>0].filter(Boolean).length
-  const title=reasons>1?'Mixed constraints':gap?'Arrival order matters':shortage?'Too few places':access?'Access limits coverage':'Everyone has a place'
+  const reverseHelps=gap>0 && nearest({...s,order:[...s.order].reverse()},trips).served>simple.served
+  const title=reasons>1?'Mixed constraints':gap?(reverseHelps?'Arrival order matters':'Allocations can improve'):shortage?'Too few places':access?'Access limits coverage':'Everyone has a place'
   return {title,body:parts.join(' ')}
 }
 export function describeUnmet(i:number,plan:Allocation,trips:Trip[][]) {

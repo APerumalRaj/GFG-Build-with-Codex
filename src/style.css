@@ -108,7 +108,7 @@ svg.chev,.select svg:last-child{width:16px;height:16px}
 .marker svg{height:23px;width:23px;stroke-width:2.1}
 .nodeText{display:grid;gap:3px}
 .nodeText b{font-size:.94rem;letter-spacing:-.02em}
-.nodeText span{font-size:.805rem;color:#465e6e;font-weight:500}
+.nodeText>span{font-size:.805rem;color:#465e6e;font-weight:500}
 .timeTag{font-size:.855rem;border-radius:20px;min-height:32px;gap:3px;padding:0 13px;font-weight:670;color:#135e54;border:1px solid #abd4c7}
 .timeTag:before{content:'';position:absolute;inset:-6px -4px}
 .timeTag.closed{color:white;border-color:white;background:#ba422e}
@@ -210,7 +210,7 @@ dialog .btn{margin:16px 0 0}
   .node{gap:7px;padding:6px 9px 6px 6px}
   .marker{width:34px;height:34px}
   .nodeText b{font-size:.88rem}
-  .nodeText span{font-size:.77rem}
+  .nodeText>span{font-size:.77rem}
   .timeTag{padding:0 10px}
 }
 @media(max-width:1020px){
@@ -285,7 +285,7 @@ dialog .btn{margin:16px 0 0}
   .shelter .marker{border-radius:6px}
   .marker svg{height:16px;width:16px}
   .nodeText{gap:1px}
-  .nodeText b,.nodeText span{font-size:.75rem}
+  .nodeText b,.nodeText>span{font-size:.75rem}
   .timeTag{font-size:.75rem;min-height:27px;padding:0 8px}
   .timeTag svg{width:12px;height:12px}
   .timeTag.closed{padding:0 5px;gap:1px}
@@ -317,12 +317,12 @@ dialog .btn{margin:16px 0 0}
   .score h2 svg{width:17px;height:17px}
   .node{flex-direction:column;gap:3px;text-align:center;padding:5px 8px;min-width:77px}
   .nodeText b{font-size:.75rem}
-  .nodeText span{display:none}
+  .nodeText>span{display:none}
   .marker{width:24px;height:24px}
   .legend{flex-wrap:wrap}
   .stepper,.order{width:135px}
   .legend span{font-size:.75rem}
-  .sizeNote{display:none}
+  .node .suffix{display:none}
 }
 @media(max-width:395px){
   .score{padding:11px 9px}
@@ -338,3 +338,22 @@ dialog .btn{margin:16px 0 0}
   .node{min-width:0;padding:5px 6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.links{position:absolute;inset:0;isolation:isolate}
+@media(max-width:685px){
+  .links{top:36px}
+  .terrainBox,.wide .terrainBox{min-height:335px}
+  .timeTag.closed svg{display:none}
+  .timeTag.closed{padding:0 7px}
+}
+@media(max-width:510px){
+  .node .suffix{display:none}
+  .node{min-width:54px}
+  .timeTag{padding:0 6px}
+}
+@media(max-width:360px){
+  .links{top:40px}
+  .terrainBox,.wide .terrainBox{min-height:369px}
+  .timeTag{padding:0 4px}
+  .timeTag.closed{padding:0 5px}
+  .node{padding:5px}
+}

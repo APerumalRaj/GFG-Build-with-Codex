@@ -435,6 +435,7 @@ export function District() {
         )}
         <div className="dFoot">
           <span>CrisisRoute · 0.3</span>
+          <a href="#">Flood lab</a>
           <a href="#velachery">Velachery</a>
           <a href="#classic">Original drill</a>
           <a href="https://mausam.imd.gov.in/chennai/">IMD Chennai ↗</a>

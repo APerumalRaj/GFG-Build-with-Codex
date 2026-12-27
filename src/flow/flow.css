@@ -1,0 +1,800 @@
+.flow {
+  --edge: #d6e1e5;
+  --muted: #526b79;
+  --teal: #076e65;
+  --navy: #102e41;
+  background: #f3f6f7;
+  min-height: 100vh;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.flow .fWrap {
+  width: min(1190px, 94%);
+  margin: auto;
+}
+.flow main {
+  display: grid;
+  gap: 16px;
+  padding: 16px 0 32px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.flow header {
+  background: #fff;
+  border-bottom: 1px solid var(--edge);
+}
+.flow header .fWrap,
+.flow .fLine,
+.flow .fTitle,
+.flow .fScenario,
+.flow .fTime,
+.flow .fLocal,
+.flow .fRow,
+.flow .fBrand,
+.flow .fKey,
+.flow .fInline,
+.flow nav,
+.flow .fRain,
+.flow .fWarn,
+.flow .fStats span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.flow header .fWrap,
+.flow .fTitle,
+.flow .fLine,
+.flow .fLocal {
+  justify-content: space-between;
+}
+.flow .fBrand {
+  font: 800 21px Manrope;
+  letter-spacing: -0.9px;
+  gap: 8px;
+}
+.flow .fBrand i {
+  display: grid;
+  place-items: center;
+  background: var(--teal);
+  color: #fff;
+  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+}
+.flow .fBrand i svg {
+  width: 23px;
+  height: 23px;
+}
+.flow sup,
+.flow .fPill {
+  border-radius: 6px;
+  background: #e5f2f0;
+  color: #126259;
+  padding: 4px 9px;
+  font: 700 12px Inter;
+  letter-spacing: 0;
+}
+.flow svg {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  flex: none;
+}
+.flow button,
+.flow select,
+.flow input[type='number'],
+.flow .numberField input {
+  background: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #193e4b;
+  font: 650 13px Inter;
+  border: 1px solid #cad8dd;
+  min-height: 38px;
+  border-radius: 9px;
+  padding: 7px 13px;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px #13375408;
+  max-width: 100%;
+}
+.flow select {
+  padding-right: 7px;
+}
+.flow button:not(:disabled):hover,
+.flow button[aria-pressed='true'] {
+  color: var(--teal);
+  background: #e8f5f3;
+  border-color: #63a99e;
+}
+.flow .fPrimary,
+.flow .fPrimary:not(:disabled):hover {
+  color: white;
+  border-color: #06625e;
+  background: var(--teal);
+}
+.flow .fPrimary:hover {
+  filter: brightness(0.93);
+}
+.flow nav button,
+.flow nav button[aria-pressed='true'],
+.flow nav button:not(:disabled):hover {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  padding: 0 13px;
+  height: 68px;
+  font-size: 14px;
+  box-shadow: none;
+}
+.flow nav button[aria-pressed='true'],
+.flow nav button:not(:disabled):hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.flow a {
+  font-weight: 650;
+  color: var(--teal);
+  text-decoration: none;
+}
+.flow a:hover {
+  text-decoration: underline;
+}
+.flow .fWarn {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  flex-wrap: nowrap;
+  color: #875120;
+  gap: 8px;
+  background: #fff5df;
+  border: 1px solid #f3dfb3;
+  padding: 9px 13px;
+  border-radius: 9px;
+}
+.flow .fCap {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.55px;
+  color: #057268;
+  font-weight: 800;
+}
+.flow h1 {
+  font-size: clamp(30px, 3vw, 39px);
+  margin-top: 2px;
+}
+.flow h2,
+.flow h3 {
+  line-height: 1.3;
+  margin: 0;
+}
+.flow h2 {
+  font-size: 20px;
+}
+.flow h3 {
+  font-size: 17px;
+}
+.flow p,
+.flow .fSub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.flow .fSub {
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+.flow .fCard,
+.flow .fStats,
+.flow .fDialog {
+  background: #fff;
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  min-width: 0;
+  box-shadow: 0 2px 4px #1a415408;
+}
+.flow .fCard > :last-child {
+  margin-bottom: 0;
+}
+.flow .fScenario {
+  padding: 13px 18px;
+  gap: clamp(14px, 3.6vw, 56px);
+}
+.flow .fRain {
+  gap: 14px;
+  margin-right: auto;
+}
+.flow .fRain b {
+  font-size: 16px;
+}
+.flow .fRain p {
+  font-size: 12px;
+  margin: 0;
+}
+.flow .fRain svg {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 10px;
+  background: #e4f1ff;
+  color: #295b9e;
+}
+.flow label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.flow .fScenario label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.flow .numberField {
+  display: block;
+  position: relative;
+}
+.flow .numberField input,
+.flow input[type='number'] {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  font-size: 15px;
+  padding: 7px 10px;
+}
+.flow .fScenario .numberField input {
+  width: 77px;
+}
+.flow .numberField small {
+  display: block;
+  color: #ae3447;
+}
+.flow .fStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 18px 0;
+}
+.flow .fStats > div {
+  border-left: 1px solid var(--edge);
+  padding: 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.flow .fStats > div:first-child {
+  border-left: 0;
+}
+.flow .fStats b {
+  display: block;
+  font: 800 clamp(20px, 2.1vw, 28px) / 1.3 Manrope;
+  color: #153749;
+  letter-spacing: -0.7px;
+  margin: 4px 0 2px;
+}
+.flow .fHead b {
+  font-size: clamp(24px, 2.4vw, 33px);
+}
+.flow .fStats span {
+  font-weight: 650;
+  gap: 7px;
+  font-size: 13px;
+}
+.flow .fHead div:last-child b {
+  color: #b44032;
+}
+.flow .fHead div:last-child svg {
+  color: #bb5233;
+}
+.flow .fHead svg,
+.flow h2 svg,
+.flow h3 svg {
+  color: var(--teal);
+}
+.flow .fCard .fStats {
+  margin: 15px 0;
+  background: #f6f9fa;
+  border: 0;
+  border-radius: 11px;
+  box-shadow: none;
+}
+.flow .fTime {
+  padding: 12px 20px;
+  gap: 26px;
+}
+.flow .fTime span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.flow .fChart {
+  flex: 1;
+  min-width: 140px;
+  padding-top: 2px;
+}
+.flow .fChart > div {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 4px;
+  gap: 3px;
+}
+.flow .fChart i {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: #b8d4d6;
+}
+.flow .fChart .past {
+  background: #56a79f;
+}
+.flow .fChart .selected {
+  background: #065a52;
+}
+.flow input[type='range'],
+.flow input[type='checkbox'] {
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.flow input[type='range'] {
+  width: 100%;
+  display: block;
+  margin: 0;
+  height: 17px;
+}
+.flow .fChart > div:last-child {
+  height: 16px;
+  padding: 0;
+}
+.flow .fChart button {
+  min-height: 0;
+  border: none;
+  box-shadow: none;
+  padding: 1px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.flow .fGrid,
+.flow .fTwo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.flow .fTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.flow .fRail {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.flow .fRail .fCard {
+  padding: 19px;
+}
+.flow .fSwitch {
+  display: flex;
+  background: #edf2f4;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+  max-width: 100%;
+}
+.flow .fSwitch button {
+  padding: 6px 11px;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  min-height: 30px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.flow .fSwitch button[aria-pressed='true'] {
+  background: white;
+  color: var(--teal);
+  box-shadow: 0 1px 3px #152f4926;
+}
+.flow .fMap {
+  position: relative;
+  border-radius: 12px;
+  margin: 15px 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+}
+.flow canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+.flow .fZoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  gap: 3px;
+}
+.flow .fZoom button {
+  padding: 7px;
+  min-height: 32px;
+  border-radius: 7px;
+}
+.flow .fScale,
+.flow .fNorth {
+  position: absolute;
+  bottom: 10px;
+  background: #ffffffe0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  font-weight: 700;
+  padding: 2px;
+  pointer-events: none;
+}
+.flow .fScale {
+  left: 12px;
+  border-bottom: 2px solid #174250;
+}
+.flow .fNorth {
+  right: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.flow .fKey {
+  gap: 16px;
+}
+.flow .fKey span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.flow .fKey i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.flow .fRange {
+  display: grid;
+  gap: 9px;
+  margin: 13px 0;
+}
+.flow .fRange label {
+  display: block;
+  font-size: 13px;
+  color: var(--navy);
+}
+.flow .fRange b {
+  float: right;
+  color: var(--teal);
+}
+.flow .fRange input {
+  margin-top: 3px;
+}
+.flow .fLocal {
+  background: #f1f6f8;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 12px;
+  border-radius: 10px;
+}
+.flow .fLocal b {
+  display: block;
+  font-size: 15px;
+  color: var(--navy);
+}
+.flow .fCompare {
+  background: #e2f3f0;
+  border-color: #bddee0;
+}
+.flow .fCompare h2 {
+  margin-top: 5px;
+}
+.flow .fDiff {
+  margin: 12px 0;
+  background: #ffffffac;
+  padding: 8px 13px;
+  border-radius: 10px;
+}
+.flow .fDiff div {
+  display: grid;
+  grid-template-columns: 1fr 58px 20px 58px;
+  gap: 6px;
+  padding: 5px 0;
+  align-items: center;
+  font-size: 13px;
+}
+.flow .fDiff b {
+  text-align: right;
+}
+.flow .fDiff svg {
+  margin: auto;
+  color: var(--teal);
+}
+.flow .fDiff b:last-child {
+  color: var(--teal);
+}
+.flow details {
+  margin-top: 10px;
+}
+.flow summary {
+  color: var(--teal);
+  font-weight: 650;
+  cursor: pointer;
+}
+.flow .fNote {
+  background: #e8f3f9;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 9px;
+}
+.flow .fNote strong svg {
+  margin-right: 6px;
+}
+.flow .fScroll {
+  overflow: auto;
+  margin-top: 14px;
+}
+.flow table {
+  width: 100%;
+  white-space: nowrap;
+  text-align: right;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.flow th,
+.flow td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #e4ebed;
+}
+.flow th {
+  font-weight: 650;
+  font-size: 12px;
+  color: var(--muted);
+  background: #f0f5f6;
+}
+.flow :is(td, th):first-child {
+  text-align: left;
+}
+.flow td button {
+  padding: 4px 8px;
+  min-height: 28px;
+  color: var(--teal);
+  border-color: transparent;
+}
+.flow .fPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flow .fFoot {
+  padding: 14px 0 40px;
+  border-top: 1px solid var(--edge);
+}
+.flow .fDialog {
+  width: min(720px, 94vw);
+  max-height: 90vh;
+  padding: 0 22px 18px;
+  color: var(--navy);
+}
+.flow .fDialog::backdrop {
+  background: #0d283e75;
+}
+.flow .fDialog section {
+  padding: 18px 0;
+  border-top: 1px solid var(--edge);
+}
+.flow .fDialog .fLine:first-child {
+  position: sticky;
+  top: 0;
+  padding: 14px 0;
+  background: #fff;
+  z-index: 4;
+}
+.flow .fFields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.flow .fFields label {
+  display: grid;
+  gap: 5px;
+  align-content: end;
+}
+.flow .fInline,
+.flow .fFields label.fInline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+.flow .fFields label.fInline {
+  margin: 0;
+}
+.flow .fFields input {
+  width: 100%;
+}
+.flow input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.flow .fTwo .fCap {
+  margin-bottom: 6px;
+}
+@media (max-width: 1000px) {
+  .flow .fGrid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .flow .fScenario {
+    gap: 13px;
+  }
+  .flow .fScenario label {
+    display: block;
+  }
+  .flow .fStats > div {
+    padding: 0 13px;
+  }
+  .flow .fTime {
+    gap: 14px;
+  }
+  .flow .fAtlas {
+    position: sticky;
+    top: 8px;
+  }
+}
+@media (max-width: 830px) {
+  .flow header .fWrap {
+    gap: 2px;
+    padding-top: 12px;
+  }
+  .flow header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .flow nav button,
+  .flow nav button[aria-pressed='true'],
+  .flow nav button:not(:disabled):hover {
+    height: 47px;
+    font-size: 13px;
+    padding: 0 6px;
+  }
+  .flow .fGrid,
+  .flow .fTwo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow .fAtlas {
+    position: static;
+  }
+  .flow .fStats:not(.fPair) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+  .flow .fStats > div:nth-child(odd) {
+    border: none;
+  }
+  .flow .fScenario {
+    justify-content: space-between;
+  }
+  .flow .fRain {
+    width: 100%;
+  }
+  .flow .fScenario label {
+    flex: 1;
+  }
+  .flow .fScenario .numberField input {
+    width: 100%;
+  }
+  .flow .fTime > button {
+    order: 2;
+  }
+  .flow .fTime > div:first-child {
+    margin-right: auto;
+  }
+  .flow .fTime .fChart {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .flow .fChart > div {
+    gap: 1px;
+  }
+}
+@media (max-width: 560px) {
+  .flow .fWrap {
+    width: 94%;
+  }
+  .flow .fCard,
+  .flow .fRail .fCard {
+    padding: 14px;
+  }
+  .flow .fStats {
+    padding: 14px 0;
+  }
+  .flow .fStats > div {
+    font-size: 11px;
+    padding: 0 10px;
+  }
+  .flow .fStats span {
+    font-size: 12px;
+    line-height: 1.25;
+    min-height: 30px;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .flow .fStats b {
+    font-size: 20px;
+  }
+  .flow .fBrand {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .flow .fBrand i {
+    width: 30px;
+    height: 30px;
+  }
+  .flow header a {
+    font-size: 11px;
+  }
+  .flow main {
+    gap: 12px;
+    padding-top: 10px;
+  }
+  .flow .fTitle {
+    gap: 7px;
+  }
+  .flow .fRow {
+    gap: 6px;
+  }
+  .flow button,
+  .flow select {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .flow .fSwitch button {
+    padding: 5px 10px;
+  }
+  .flow .fFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flow .fScenario {
+    gap: 10px;
+  }
+  .flow .fScenario label {
+    min-width: 80px;
+  }
+  .flow .fScenario .numberField input {
+    margin-top: 4px;
+  }
+  .flow .fKey {
+    gap: 9px;
+  }
+  .flow .fKey span {
+    font-size: 11px;
+  }
+  .flow .fLocal {
+    padding: 9px;
+    gap: 6px;
+  }
+  .flow .fLocal b {
+    font-size: 13px;
+  }
+  .flow .fDiff div {
+    font-size: 12px;
+    grid-template-columns: 1fr 48px 16px 48px;
+  }
+  .flow .fKey i {
+    width: 9px;
+    height: 9px;
+  }
+  .flow .fDialog {
+    padding: 0 13px 15px;
+  }
+}

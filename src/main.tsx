@@ -1,3 +1,4 @@
+import Flow from './flow/Flow'
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Route, MapPin, RotateCcw, Clock3, House, Users, ChevronDown, Minus, Plus,
@@ -210,6 +211,6 @@ function App(){
   </>
 }
 const root=createRoot(document.getElementById('root')!)
-function route(){root.render(location.hash==='#classic'?<App/>:location.hash==='#velachery'?<Pilot/>:<District/>);window.scrollTo(0,0)}
+function route(){root.render(location.hash==='#classic'?<App/>:location.hash==='#velachery'?<Pilot/>:location.hash==='#district'?<District/>:<Flow/>);window.scrollTo(0,0)}
 addEventListener('hashchange',route)
 route()

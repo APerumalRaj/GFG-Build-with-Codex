@@ -8,7 +8,7 @@ const localDay = (t: number) =>
 const link = pathToFileURL(resolve(process.env.CRISISROUTE_HTML || 'dist/index.html')).href
 const btn = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
 async function go(p: Page) {
-  await p.goto(link)
+  await p.goto(link+'#district')
   await expect(p.locator('h1')).toHaveText('Sholinganallur')
   await expect(p.getByText(WARNING, { exact: true }).first()).toBeVisible()
   await p.evaluate(() => document.fonts.ready.then(() => {}))

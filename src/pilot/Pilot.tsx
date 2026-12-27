@@ -711,7 +711,7 @@ export function Pilot() {
           <span>
             Actual street layout · Simulated demand, centres and traffic · Exposure requires field checks
           </span>
-          <a href="#">Sholinganallur · 0.3</a>
+          <a href="#district">Sholinganallur · 0.3</a>
         </div>
       </main>
       {modal && (

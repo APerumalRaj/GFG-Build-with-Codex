@@ -1,0 +1,16 @@
+{
+  "records": 6,
+  "distinct": 6,
+  "land": 1898,
+  "budget": 379,
+  "routing": {
+    "hits": 2,
+    "nearHits": 5,
+    "nearArea": 1445
+  },
+  "low": {
+    "hits": 2,
+    "nearHits": 6,
+    "nearArea": 617
+  }
+}

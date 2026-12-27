@@ -21,3 +21,9 @@ Compare archived day-minus-one GFS and ECMWF precipitation to the local station 
 ## Workflow verification
 
 Check rainfall validation, exposure accounting, route and capacity restrictions, supply loads, population assumptions, timing, alternative travel scenarios, no-access and bad-data paths, drafts, saved drills, responsive layouts and earlier functionality. These use repeatable synthetic and software checks independently of the event rounds. Exercise input percentages are for sensitivity, not fitted estimates. No official orders or operational route recommendations.
+
+### Added before first spatial evaluation and before testing the second weather season
+
+A separate December 2024 Sentinel-1 interpretation was located after designing the tests. Reserve it for a second independent final spatial check using December 1–15. Raster cell reference rule fixed at 10 or more positive source pixels per pilot cell (roughly a quarter to a third of a cell), no-data remains unknown. For point checks use the containing cell or an immediate neighbour for tolerance. For the 2017 multi-segment reports use a unique street's length midpoint inside the box. No timing is inferred from satellite maps. Replays start with 48 hours of previous rain, real or explicitly assumed. The 0.2 comparator starts with its own daily reset and no location-specific history, same map and ERA5 inputs.
+
+In the 2024 weather development season the two-model mean reduced 72-hour mean absolute error from 25.85 to 24.08 mm. Both missed two of three blocks at or above the illustrative 100 mm mark. Use the mean for the default forecast, keep each model individually selectable and display disagreement. Freeze this choice for the 2025 test. An ensemble range is not a confidence interval.

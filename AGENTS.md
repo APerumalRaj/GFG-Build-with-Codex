@@ -39,3 +39,9 @@ For **Export evidence**, use only the reviewed records actually available. If th
 - The default view is the Velachery exercise. Follow README.md and docs/VELACHERY.md. Use the same npm install, test, build and check commands above. Original drill opens through #classic.
 - Reproduce hour 14 in Access by hour. Centre B with 310 places should change coverage from 670 to 720. At hour 22 both capacities cover 660. Confirm the 2015 warning and the separate street exclusion exercise.
 - Keep PILOT_SHOTS and its parent outside the repository. It generates screenshots and the parent receives example downloads. Preserve the data notices. Retest geometry, replay identity and anchors when changing data.
+
+## Prototype 0.3 verification · 27 December 2026
+
+- The default view is now Sholinganallur. Use #velachery and #classic for earlier drills. Read docs/P3-PROTOCOL.md and docs/P3-RESULTS.md before working on the model. Keep previously assessed events retired for independent validation.
+- Install with npm ci --no-audit --no-fund and build with npm run build. The existing npm run check pipeline runs all software tests. The 0.3 build was verified in stages with npm test, node_modules/.bin/vitest run tests/stress.test.ts, npm run build, npm run test:browser and node_modules/.bin/playwright test tests/district.spec.ts. Use CRISISROUTE_CHROMIUM as above. Optional V3_SHOTS belongs in a private external directory.
+- Open the built file. At H+12 in the default 180 mm manual exercise, compare regular travel with both measures. The overloaded segment count changes from 55 to 3, with 2,299 unmatched shelter requests under both. These counts are hypothetical. Keep all data notices, provisional labels and the warning. Never commit private evidence or user records.

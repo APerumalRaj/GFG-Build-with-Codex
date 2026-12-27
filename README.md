@@ -1,12 +1,33 @@
-# CrisisRoute · Velachery flood exercise
+# CrisisRoute · Sholinganallur district exercise
 
 **Fictional exercise only. Do not use for emergency navigation.**
+
+CrisisRoute 0.3 helps a district team explore how rain, travel demand, road closures and limited shelter places interact. It shows which assumptions drive a proposed response and lets reviewers replace estimates with anonymous field reports. No location tracking, account, API key or dispatch system is built into the exercise. The hosted review remains private.
+
+## First review
+
+1. Open the downloaded **CrisisRoute-V3.html** in a modern browser or use the private site. The default is a manual storm. Select **Validation** first. On two held-out maps the model found 16.0% and 69.2% of reference cells, with respective map precision of 15.9% and 3.9%. It cannot decide whom to evacuate.
+2. In **Operations** move through 48 hours. Choose the map search for a listed area or coordinates inside the Sholinganallur box. Try OMR north at hour 12. Enter a different transfer headcount. Select **Checks** and click a land cell to mark a report or relocate an exercise hub. Manual changes persist across the timeline and source changes. Save your scenario before leaving the view.
+3. Choose **Roads** or click a road in **Access**. Simulate a closure. Inspect the route changes and the shelter gap together. In **Centres** choose a practice site and try adding 50 places. **Supplies** shows assistance, food, drinking water, fleet and distribution assumptions.
+4. Choose **Compare travel**. Switch school or remote work assumptions, compare people and vehicle trips, inaccessible journeys and shelter gaps. Test 75%, 100% and 150% of rain. Zero scaled by any percentage is still zero. Try a manual high-rain case when exploring a missed warning.
+5. **Tomorrow’s rain** requests GFS and ECMWF for the fixed pilot coordinate and tomorrow in IST. Check the date and each total. If the request fails the prior scenario stays in place. **Inputs** supports a dated raw JSON response, scenario replay, percentages, trip limit and strict road exclusions. **Briefing** downloads a draft for review. Nothing is sent to the public.
+6. [Review, model, tests and limitations](docs/P3-RESULTS.md) · [Protocol and iterations](docs/P3-PROTOCOL.md) · [Source credits](data/south/SOURCES.md) · [Population](data/south/POPULATION.md). All 0.3 scenarios use the 2025 projection. The old exercises are still available through the footer.
+
+## Verification summary · 27 December 2026
+
+Across staged runs, 58 distinct automated unit and scenario checks passed, including 24 new synthetic stress configurations. Nineteen legacy browser workflows passed. The first five district browser checks exposed duplicate status text inside a closed dialog. That was fixed and all five passed with new synthetic inputs. Earlier test setup errors involved an asynchronous download path and a JSON dependency in the browser fixture. The final type-check, offline build and clean installation succeeded. A real Open-Meteo JSON import matched an independent total. The direct online request passed in a temporary Chromium test profile with the environment’s configured proxy and certificate bundle, after the default test browser failed to connect. Seven viewport widths from 320 to 1280 pixels were checked for horizontal overflow. These are software checks. The historical findings above are separate.
+
+See **Run the prototype** below to build from source. A local development server starts at the address printed by npm. Optional V3_SHOTS should point outside the repository. The release contains embedded third-party licence notices. Keep the private evidence folder out of version control.
+
+## Previous exercise · Velachery
+
+Select the Velachery footer link or open #velachery. The following notes describe that earlier exercise.
 
 CrisisRoute 0.2 helps a district planning team answer a specific question. If road access changes over a day of rain, when will adding relief places help and when will the team need another access plan? The pilot uses real mapped streets, buildings, a terrain proxy and archived data. Every request, site and travel assumption is for practice. It sends no alerts.
 
 ## Review this build in two minutes
 
-1. Open the standalone CrisisRoute-V2.html in a modern browser. For the hosted version use the private link shared with the reviewer. The 4 December 2023 replay starts at hour 24. Of 1,000 practice requests, 340 lack a place even though 330 places are unused. Click Vijaynagar to see why none of the four centres is reachable in the model.
+1. Open the Velachery view. For the hosted version use the private link shared with the reviewer. The 4 December 2023 replay starts at hour 24. Of 1,000 practice requests, 340 lack a place even though 330 places are unused. Click Vijaynagar to see why none of the four centres is reachable in the model.
 2. Choose **Access by hour** under the map. Choose the change at **hour 14**, then **View hour 14 on map**. Coverage is 670. Open **Centres** for alternatives. Set Centre B to 310 places instead of 260. Coverage rises to 720. Change the replay to hour 22. Coverage drops to 660. At hour 22 the original 260 would also cover 660. The simulated bottleneck has changed.
 3. Reset. Inspect **Roads**, close a street group or add a delay. Select a street on **Routes** or a point on **Exposure**. The magnifier accepts a listed area or a coordinate pair such as 12.978, 80.221. Only points inside this extract are supported. Use the fit icon to see the full boundary. A centre can be moved to a different street node for the exercise.
 4. Switch to **2 Dec 2015** and **2015 reports**. Read the warning. Under the defaults, historical street flooding is missed. **Test reported streets** excludes cells near reports as a separate worst-case exercise. A zero count is never an all-clear.
@@ -21,7 +42,7 @@ CrisisRoute 0.2 helps a district planning team answer a specific question. If ro
 
 ## Run the prototype
 
-The downloadable release is a single self-contained **CrisisRoute-V2.html**. Open that file in a modern browser. The app, data and fonts work offline. Only the optional recent model refresh requires a connection. The source tree's index.html is the development entry. Build the release before opening dist/index.html directly.
+The downloadable release is a single self-contained **CrisisRoute-V3.html**. Open that file in a modern browser. The app, data and fonts work offline. Only the optional weather refresh requires a connection. The source tree's index.html is the development entry. Build the release before opening dist/index.html directly.
 
 For development, install Node.js 22.12 or newer with npm. The verified environment used Node 24.24.0 and npm 11.21.3.
 

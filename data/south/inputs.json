@@ -1,0 +1,92 @@
+[
+  {
+    "name": "osm.xml",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=80.208,12.882,80.244,12.916",
+    "sha256": "6ee66e5d62f263e12cf48cfdc36016c11ed3fa32fe245ff68b9a1430ea85fc7d"
+  },
+  {
+    "name": "era15.json",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9&longitude=80.226&start_date=2015-11-01&end_date=2015-12-07&hourly=precipitation&timezone=Asia%2FKolkata&models=era5",
+    "sha256": "0df925f095872f09210d5a4e606fe6788732b222f451e625fd39e3559a5b7e32"
+  },
+  {
+    "name": "era17.json",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9&longitude=80.226&start_date=2017-10-25&end_date=2017-11-28&hourly=precipitation&timezone=Asia%2FKolkata&models=era5",
+    "sha256": "af7b0763937c82c42df38de186789a7bd959853df168352d6189a948780fac06"
+  },
+  {
+    "name": "era21.json",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9&longitude=80.226&start_date=2021-11-01&end_date=2021-11-20&hourly=precipitation&timezone=Asia%2FKolkata&models=era5",
+    "sha256": "fd0dbc4addec243580ad9442aece6c545eed490a47d6e6d31a2b9305729d9b4d"
+  },
+  {
+    "name": "era23.json",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9&longitude=80.226&start_date=2023-11-19&end_date=2023-12-08&hourly=precipitation&timezone=Asia%2FKolkata&models=era5",
+    "sha256": "009aaaad689d7e321882e73301c96ea40fc3bde3b936cb82dd31a0fc14ec3b12"
+  },
+  {
+    "name": "srg_rain.parquet",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/main/data/srg_rain.parquet",
+    "sha256": "f9bbbf4395581b2f7a546c1d1a0ba3798d6f9ab4e8f5863c513c6e9059e4f903"
+  },
+  {
+    "name": "era05.json",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9&longitude=80.226&start_date=2005-09-28&end_date=2005-11-30&hourly=precipitation&timezone=Asia%2FKolkata&models=era5",
+    "sha256": "18c6fb465c1eb23dd9f728e3b6bd04193a4f8b4ef03b5a36357fc356d703816e"
+  },
+  {
+    "name": "gfs24.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2024-09-29&end_date=2024-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global",
+    "sha256": "78260c068ff18fd517479b2b3d76f671c7addf022a6fd6a3233404e4ac783938"
+  },
+  {
+    "name": "ecmwf24.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2024-09-29&end_date=2024-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=ecmwf_ifs025",
+    "sha256": "4d0ccb55b4ff3ee1e66889f43efbfbf44e78fe9369585834d9a32440f4c1e385"
+  },
+  {
+    "name": "gfs25.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2025-09-29&end_date=2025-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global",
+    "sha256": "7d882dbdcdf4bc7454131d2f10c47e5cf7e7a11ce62b039c9c58215b0951315d"
+  },
+  {
+    "name": "ecmwf25.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2025-09-29&end_date=2025-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=ecmwf_ifs025",
+    "sha256": "bec1f63207ec65d7d8948ccacd80a512fc8a3e64b2bc1fe671d80923c142df24"
+  },
+  {
+    "name": "srtm.hgt.gz",
+    "url": "https://elevation-tiles-prod.s3.amazonaws.com/skadi/N12/N12E080.hgt.gz",
+    "sha256": "562604e3defb7971e7af04c51487d3fe8d190368f6af46250659a578c4f76136"
+  },
+  {
+    "name": "era25.json",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9&longitude=80.226&start_date=2025-11-01&end_date=2025-12-08&hourly=precipitation&timezone=Asia%2FKolkata&models=era5",
+    "sha256": "1f26132280e0da56659548e5fa518a37c21f0abb0b34418fbefbf89c8d10d46c"
+  },
+  {
+    "name": "era24.json",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9&longitude=80.226&start_date=2024-11-20&end_date=2024-12-15&hourly=precipitation&timezone=Asia%2FKolkata&models=era5",
+    "sha256": "d3b1a378bfca9b6d449f5a2d90c6eee7cdb041f4fb0dbd42e60470dd7a2593f0"
+  },
+  {
+    "name": "gfs24summer.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2024-06-30&end_date=2024-09-30&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global",
+    "sha256": "712b9b0801fd868f283daf10d142c187b408128317e5907132e84e2f384de786"
+  },
+  {
+    "name": "gfs25summer.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2025-06-30&end_date=2025-09-30&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global",
+    "sha256": "af9210be09b1719974c61ea4c0f7515de3c845bad466d176998d7c628f3580fe"
+  },
+  {
+    "name": "ecmwf24summer.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2024-06-30&end_date=2024-09-30&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=ecmwf_ifs025",
+    "sha256": "d87b0d4ea21e2c0adfa6a199c16c179ee167b75875b3fd018cd1fb426b4403eb"
+  },
+  {
+    "name": "ecmwf25summer.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9&longitude=80.226&start_date=2025-06-30&end_date=2025-09-30&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=ecmwf_ifs025",
+    "sha256": "78acb793475cfa84fabe1420e35fed3040fa1e628101a9a859e779dbce5df68e"
+  }
+]

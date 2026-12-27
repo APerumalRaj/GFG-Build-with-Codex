@@ -65,7 +65,7 @@ if not dev:
     # Correct changes only. Flat recent readings must retain their starting level.
     reg=Ridge(alpha=.1,fit_intercept=False).fit(sx(tr)[:,1:],tr[120].values-tr[0].values)
     reg.coef_=np.r_[1.,reg.coef_*0.5]
-estimate=np.maximum(0,reg.predict(sx(te)))
+estimate=np.maximum(0,sx(te) @ reg.coef_ + reg.intercept_)
 channel=dict(train=len(tr),test=len(te),base=stage_metrics(te,te[0].values),ai=stage_metrics(te,estimate),
              model=dict(intercept=float(reg.intercept_),weights=reg.coef_.tolist()))
 print(json.dumps(dict(phase=phase,rain=rain,channel=channel),indent=2,allow_nan=False))

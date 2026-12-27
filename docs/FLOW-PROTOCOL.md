@@ -13,3 +13,7 @@ Do not promote if there is no meaningful improvement, too few independent events
 ### Availability amendment before fitting or scoring
 
 Time-of-day availability inspection found only 10:00 to 12:45 IST readings in both final months. No four-hour window exists. Preserve the two-hour horizon but sample at half past each even hour, using exact readings at t−30 min, t−15 min, t and t+2 h. Thus the two evaluation months can each supply at most one example per day. No interpolation. Compare errors in native instrument units, not a depth measurement. Use a regularised lag regression. Availability is itself a release limitation.
+
+### After the first split
+
+On 61 March–April label days there were only two positives. Probability loss improved slightly and the candidate produced the same one hit, one miss and one extra as a direct threshold. Retain logistic regression and expand training through April. On 30 November windows channel ridge error exceeded persistence (0.016743 vs 0.015333). Instead of estimating a level offset at every window, predict a change only from recent changes with no intercept, stronger ridge penalty and half weight. Freeze this revision before opening December. Flat readings cannot justify a predicted rise. Neither candidate is authorised for dispatch.

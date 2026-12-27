@@ -1,0 +1,161 @@
+import { defaults, run, areas, version, cellZones, survey, clamp } from './core'
+import { weather, localDay, round, sum, url, type Forecast } from '../district/weather'
+import { grid } from '../pilot/model'
+import weights from '../../data/flow/final.json'
+export { weather, localDay, round, sum }
+export const dayMs = 86400000
+export const paired = url
+  .replace('forecast_days=3', 'forecast_days=4')
+  .replace('12.9&', '12.98&')
+  .replace('80.226&', '80.22&')
+export const proxy =
+  'https://api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&hourly=precipitation&past_days=7&forecast_days=1&timezone=Asia%2FKolkata&models=best_match'
+export type Issue = {
+  version: string
+  f: Forecast
+  g: number
+  e: number
+  gauge: number
+  weights: number[]
+  counts: number[]
+  areas: { x: number[]; peak: number; p: number; base: number }[]
+  exposed: number
+}
+export type Observation = { day: string; area: number; value: number; stamp: number }
+export type Log = {
+  issues: Issue[]
+  labels: Observation[]
+  proxies: { day: string; total: number; stamp: number }[]
+}
+export const empty = (): Log => ({ issues: [], labels: [], proxies: [] })
+export function forecast(data: any, now: number) {
+  if (Math.abs(data?.latitude - 12.98) > 0.16 || Math.abs(data?.longitude - 80.22) > 0.16)
+    throw Error('Outside pilot')
+  return weather(data, now)
+}
+const dot = (w: number[], x: number[]) => sum(x.map((v, i) => w[i] * v))
+const probability = (w: number[], x: number[]) => 1 / (1 + Math.exp(-dot(w, x)))
+const base = [-2.2, 2.3, 0.8, 0.35, 0.3, 0]
+export function learn(log: Log, now: number) {
+  const w = [...base],
+    counts = [0, 0]
+  const order = log.labels
+    .filter((l) => l.area >= 0 && l.stamp < now)
+    .sort((a, b) => a.stamp - b.stamp || a.area - b.area)
+  for (const l of order) {
+    const a = log.issues.find((i) => i.f.day === l.day)?.areas[l.area]
+    if (!a) continue
+    const error = l.value - probability(w, a.x)
+    const step = 0.16 / Math.sqrt(1 + sum(counts) / 20)
+    w.forEach((_, j) => (w[j] = clamp(w[j] + step * (error * a.x[j] - 0.01 * (w[j] - base[j])), -5, 5)))
+    counts[l.value]++
+  }
+  return { w, counts }
+}
+export function gauge(f: Forecast) {
+  const first = f.gfs.slice(48, 72),
+    second = f.ecmwf.slice(48, 72),
+    g = sum(first),
+    e = sum(second)
+  const z = [g, e, Math.max(...first), Math.max(...second), Math.abs(g - e)].map(Math.log1p)
+  const m = weights.rain.model
+  return { g: round(g), e: round(e), gauge: probability([m.intercept, ...m.weights], [1, ...z]) }
+}
+export function channel(a: number, b: number, c: number) {
+  return Math.max(0, dot(weights.channel.model.weights, [c, c - b, c - a]))
+}
+export function issue(log: Log, f: Forecast): Issue {
+  if (log.issues.some((i) => i.f.day === f.day) || localDay(f.stamp + dayMs) !== f.day || f.imported)
+    throw Error('Duplicate or invalid forecast')
+  const sim = run({ ...defaults(), feed: f, block: 0 }),
+    slots = sim.timing.slice(1, 25)
+  const { w, counts } = learn(log, f.stamp),
+    rain = gauge(f)
+  const peak = cellZones.map((_, j) => Math.max(...slots.map((t) => t.pressure[j])))
+  return {
+    version,
+    f,
+    ...rain,
+    weights: w,
+    counts,
+    exposed: Math.round(Math.max(...slots.map((t) => t.people))),
+    areas: areas.map((a, i) => {
+      const cells = cellZones.map((v, k) => (v === i && !survey.wet[k] ? k : -1)).filter((k) => k >= 0)
+      const h = peak[grid(a.pt)]
+      const x = [
+        1,
+        Math.min(1.5, h / 50),
+        cells.filter((k) => peak[k] >= 30).length / cells.length,
+        Math.min(1, sum(sim.rain.slice(0, 24)) / 100),
+        Math.min(1, sim.prior / 100),
+        Math.min(1, Math.abs(rain.g - rain.e) / 50),
+      ]
+      return { x, peak: round(h), p: probability(w, x), base: probability(base, x) }
+    }),
+  }
+}
+// Only a confirmed full-day field outcome (0 dry, 1 wet) or station total (-1) is accepted.
+export function verify(log: Log, body: any, now: number): Log {
+  const { day, area, value, confirmed } = body || {}
+  if (
+    typeof day !== 'string' ||
+    day >= localDay(now) ||
+    !log.issues.some((i) => i.f.day === day) ||
+    !Number.isInteger(area) ||
+    area < -1 ||
+    area >= areas.length ||
+    confirmed !== true ||
+    !Number.isFinite(value) ||
+    (area === -1 ? value < 0 || value > 1500 : value !== 0 && value !== 1)
+  )
+    throw Error('Enter a verified result for a completed day with a saved forecast.')
+  if (log.labels.some((x) => x.day === day && x.area === area)) throw Error('A result is already recorded.')
+  return { ...log, labels: [...log.labels, { day, area, value, stamp: now }] }
+}
+export function compare(log: Log, data: any, now: number): Log {
+  if (
+    !Number.isFinite(data?.latitude) ||
+    !Number.isFinite(data?.longitude) ||
+    Math.abs(data.latitude - 12.98) > 0.16 ||
+    Math.abs(data.longitude - 80.22) > 0.16 ||
+    data.utc_offset_seconds !== 19800 ||
+    data.hourly_units?.precipitation !== 'mm' ||
+    !Array.isArray(data.hourly?.time) ||
+    !Array.isArray(data.hourly?.precipitation)
+  )
+    throw Error('Incomplete comparison')
+  const proxies = [...log.proxies]
+  for (const { f } of log.issues) {
+    if (f.day >= localDay(now) || proxies.some((p) => p.day === f.day)) continue
+    const k = data.hourly.time.indexOf(f.day + 'T00:00')
+    if (k < 0) continue
+    const v = data.hourly.precipitation.slice(k, k + 24)
+    if (
+      v.length === 24 &&
+      v.every(
+        (mm: number, i: number) =>
+          Number.isFinite(mm) &&
+          mm >= 0 &&
+          mm <= 500 &&
+          data.hourly.time[k + i] === f.day + 'T' + String(i).padStart(2, '0') + ':00',
+      )
+    )
+      proxies.push({ day: f.day, total: round(sum(v)), stamp: now })
+  }
+  return { ...log, proxies }
+}
+export function scores(log: Log) {
+  const mse = (x: number[]) => (x.length ? sum(x) / x.length : null)
+  const wet: number[] = [],
+    fixed: number[] = [],
+    rain: number[] = []
+  for (const l of log.labels) {
+    const i = log.issues.find((i) => i.f.day === l.day)!
+    if (l.area === -1) rain.push((i.gauge - Number(l.value >= 5)) ** 2)
+    else {
+      wet.push((i.areas[l.area].p - l.value) ** 2)
+      fixed.push((i.areas[l.area].base - l.value) ** 2)
+    }
+  }
+  return { n: wet.length, nRain: rain.length, wet: mse(wet), fixed: mse(fixed), rain: mse(rain) }
+}

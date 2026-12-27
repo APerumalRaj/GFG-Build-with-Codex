@@ -1,6 +1,6 @@
 {
   "name": "crisisroute",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "test": "vitest run tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts",
+    "build": "tsc --noEmit && vite build && node scripts/worker.mjs",
+    "test": "vitest run tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts",
     "test:browser": "playwright test",
     "check": "npm test && npm run build && npm run test:browser"
   },
@@ -25,6 +25,7 @@
     "@types/node": "22.19.3",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.7",
     "typescript": "5.9.3",
     "vite": "7.3.1",
     "vitest": "4.0.18",

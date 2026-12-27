@@ -17,7 +17,9 @@ const notices =
   '\n' +
   readFileSync('data/FLOOD-MAP-LICENSE.txt', 'utf8') +
   '\n' +
-  readFileSync('data/SOURCES.md', 'utf8')
+  readFileSync('data/SOURCES.md', 'utf8') + '\n' +
+  readFileSync('data/south/SOURCES.md', 'utf8') + '\n' +
+  readFileSync('data/south/POPULATION.md', 'utf8')
 export default defineConfig({
   base: './',
   plugins: [

@@ -1,0 +1,1043 @@
+.district {
+  --edge: #d9e2e4;
+  --t: #066c5d;
+  --light: #eef7f4;
+  --sub: #566b77;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  background: #f3f6f6;
+  color: #172f3d;
+  min-height: 100vh;
+}
+.district a {
+  color: var(--t);
+  text-underline-offset: 3px;
+}
+.district p {
+  color: var(--sub);
+  font-size: 13px;
+}
+.district h1 {
+  font-size: 30px;
+}
+.district h2 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.district h3 {
+  font-size: 16px;
+}
+.dWrap {
+  width: min(94%, 1312px);
+  margin: auto;
+}
+.dHeader {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+.dNav,
+.dNav nav,
+.dFlex,
+.dLine,
+.dTop,
+.dRain,
+.dTools,
+.dFoot,
+.dWarning,
+.dStats > div > div,
+.dRisk,
+.dItem,
+.dLink,
+.dBtn,
+.dIcon,
+.dLegend,
+.dLegend span,
+.dCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dFlex,
+.dTop,
+.dRain,
+.dLegend,
+.dFoot {
+  flex-wrap: wrap;
+}
+.dLine,
+.dTop,
+.dTools {
+  justify-content: space-between;
+}
+.dNav {
+  min-height: 69px;
+  gap: 4%;
+}
+.dNav nav {
+  align-self: stretch;
+  gap: 26px;
+}
+.dNav nav button {
+  font-weight: 600;
+  height: 100%;
+  border-bottom: 3px solid transparent;
+  padding: 3px 0 0;
+  color: var(--sub);
+}
+.dNav nav button[aria-pressed='true'] {
+  color: var(--t);
+  border-color: var(--t);
+}
+.dNav .dFlex {
+  margin-left: auto;
+}
+.dBtn,
+.dIcon,
+.district select,
+.dSearch,
+.dFind input {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #d2dddf;
+  font-weight: 600;
+  font-size: 13px;
+  max-width: 100%;
+  justify-content: center;
+}
+.dIcon {
+  width: 37px;
+  padding: 0;
+}
+.dBtn:enabled:hover,
+.dIcon:enabled:hover,
+.dSwitch button:enabled:hover,
+.dItem:enabled:hover,
+.dZoom button:enabled:hover {
+  background: var(--light);
+}
+.dBtn.dPrimary {
+  background: var(--t);
+  color: white;
+  border-color: var(--t);
+}
+.dBtn.dPrimary:enabled:hover {
+  background: #075849;
+}
+.dBtn svg,
+.dIcon svg,
+.dLink svg {
+  width: 16px;
+  height: 16px;
+}
+.dLink {
+  font-weight: 650;
+  color: var(--t);
+  font-size: 13px;
+  text-align: left;
+}
+.dLink:hover {
+  text-decoration: underline;
+}
+.dTop {
+  margin: 23px 0 17px;
+  gap: 14px;
+}
+.dCaps {
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--t);
+  font-weight: 750;
+}
+.dTop h1 {
+  margin: 5px 0;
+}
+.dWarning {
+  font-size: 12px;
+  color: #755023;
+  line-height: 1.45;
+  gap: 6px;
+}
+.dWarning svg {
+  width: 15px;
+  height: 15px;
+}
+.dNotice,
+.dRisk,
+.dNote {
+  background: #fff4dc;
+  color: #734c1e;
+  padding: 11px 14px;
+  border-radius: 9px;
+  line-height: 1.55;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.dNotice {
+  border: 1px solid #f4dcae;
+}
+.dRain,
+.dStats,
+.dMapCard,
+.dDesk,
+.dSection {
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 2px 3px #18353b04;
+  min-width: 0;
+}
+.dRain {
+  padding: 11px 20px;
+  border-radius: 14px 14px 0 0;
+  background: #fafdfe;
+  font-weight: 550;
+  color: var(--sub);
+  font-size: 13px;
+}
+.dRain .dFields {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.dRain label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dPolicy {
+  color: var(--t);
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 650;
+}
+.district .numberField input {
+  width: 76px;
+  padding: 6px 9px;
+  border: 1px solid #c8d6da;
+  background: white;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: right;
+}
+.district .numberField input[aria-invalid='true'] {
+  border-color: var(--red);
+  background: #ffefe9;
+}
+.dStats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 16px 0;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  margin: 0 0 16px;
+}
+.dStats > div {
+  padding: 0 21px;
+}
+.dStats > div + div {
+  border-left: 1px solid var(--edge);
+}
+.dStats > div > div {
+  font-size: 13px;
+  font-weight: 600;
+  color: #47616d;
+}
+.dStats svg,
+.dNote svg {
+  color: var(--t);
+  width: 16px;
+  height: 16px;
+}
+.dStats strong {
+  display: block;
+  font: 800 27px/1.24 Manrope;
+  letter-spacing: -0.045em;
+  margin: 5px 0 2px;
+}
+.dStats small,
+.dItem small {
+  display: block;
+  color: var(--sub);
+  font-weight: 450;
+  font-size: 12px;
+}
+.dBoard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(365px, 1fr);
+  gap: 16px;
+}
+.dMapCard,
+.dDesk,
+.dMap {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dMapCard,
+.dDesk {
+  height: clamp(722px, 55vw, 794px);
+}
+.dMap {
+  flex: 1;
+  min-height: 0;
+}
+.dTools {
+  padding: 12px 16px;
+}
+.dSwitch {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.dSwitch button {
+  padding: 9px 13px;
+  color: #526573;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.dSwitch button[aria-pressed='true'] {
+  background: #dcf1ec;
+  color: #005f50;
+}
+.dSheet {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(135deg, #eff3f1, #eff3f1 8px, #e7eeeb 8px, #e7eeeb 9px);
+  border-block: 1px solid var(--edge);
+}
+.dSheet canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.dPin,
+.dHub {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.dPin i {
+  background: #153d52;
+  width: 13px;
+  height: 13px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #23364766;
+}
+.dPin.dPending i {
+  background: #bc3824;
+}
+.dPin span {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: -0.025em;
+  color: #102c39;
+  font-weight: 750;
+  background: #ffffffed;
+  border-radius: 4px;
+  padding: 3px 5px;
+  box-shadow: 0 1px 3px #192d4222;
+  top: 21px;
+}
+.dPin0 span,
+.dPin2 span,
+.dPin3 span,
+.dPin6 span,
+.dPin7 span {
+  top: auto;
+  bottom: 22px;
+}
+.dPin1 span {
+  right: 22px;
+  top: 1px;
+}
+.dPin4 span {
+  left: 7px;
+}
+.dPin7 span {
+  right: 2px;
+}
+.dHub {
+  background: var(--t);
+  border: 2px solid white;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 5px;
+  box-shadow: 0 1px 4px #172b4090;
+}
+.dHub.dOff {
+  background: #733849;
+  text-decoration: line-through;
+}
+.dHub.dSel,
+.dPin.dSel i {
+  outline: 3px solid #232c8c;
+}
+.dPin:hover,
+.dPin.dSel,
+.dPin:focus-visible,
+.dHub:hover {
+  z-index: 2;
+}
+.dPin.dSel span,
+.dPin:hover span {
+  background: #183544;
+  color: white;
+}
+.dZoom {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: grid;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px #28424725;
+  background: white;
+}
+.dZoom button {
+  height: 35px;
+  width: 35px;
+  display: grid;
+  place-items: center;
+}
+.dZoom button + button {
+  border-top: 1px solid var(--edge);
+}
+.dCredit,
+.dScale {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 3px 6px;
+  background: #fffe;
+  font-size: 10px;
+}
+.dScale {
+  left: 12px;
+  right: auto;
+  bottom: 10px;
+  text-align: center;
+  border: 1px solid #193340;
+  border-top: 0;
+  white-space: nowrap;
+  padding: 1px;
+}
+.dFind {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 68px);
+  box-shadow: 0 2px 9px #28373422;
+  background: white;
+  border-radius: 9px;
+  padding: 6px;
+}
+.dFind > div {
+  display: flex;
+  gap: 8px;
+}
+.dFind input {
+  min-width: 0;
+  width: 200px;
+  font-weight: 500;
+}
+.dLegend {
+  gap: 7px 16px;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--sub);
+}
+.dLegend span {
+  gap: 6px;
+}
+.dLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.dTime {
+  padding: 12px 18px;
+  border-top: 1px solid var(--edge);
+  font-size: 11px;
+  color: var(--sub);
+}
+.dTime .dLine:first-child {
+  color: var(--ink);
+  font-size: 12px;
+}
+.dTime b {
+  color: var(--t);
+}
+.dTime p {
+  font-size: 12px;
+  margin-top: 7px;
+}
+.dTime input {
+  display: block;
+  accent-color: var(--t);
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.dBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 32px;
+  margin: 8px 3px 1px;
+}
+.dBars i {
+  background: #b5ded5;
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+}
+.dBars i.active {
+  background: var(--t);
+}
+.dDesk .dSwitch {
+  margin: 12px 16px;
+}
+.dDesk .dSwitch button {
+  flex: 1;
+  padding: 10px 4px;
+}
+.dContent {
+  border-top: 1px solid var(--edge);
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 18px 20px;
+  scrollbar-width: thin;
+}
+.dContent h2,
+.dContent h3 {
+  margin: 4px 0 8px;
+}
+.dContent p,
+.dContent .dLink,
+.dContent > .dFlex {
+  margin: 8px 0 14px;
+}
+.dContent .dLine label,
+.dContent label.dLine {
+  font-weight: 650;
+}
+.dItem {
+  width: 100%;
+  text-align: left;
+  gap: 9px;
+  border-bottom: 1px solid #e8edee;
+  min-height: 59px;
+  font-size: 13px;
+  padding: 9px 2px;
+  font-weight: 640;
+}
+.dItem span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.dItem small {
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+.dItem strong,
+.dItem b {
+  text-align: right;
+  min-width: 52px;
+}
+.dItem svg,
+.dItem i {
+  width: 15px;
+  color: #637d84;
+}
+.dItem.dHead {
+  font-size: 11px;
+  color: var(--sub);
+  min-height: 30px;
+  letter-spacing: 0.02em;
+}
+.dNote {
+  background: var(--light);
+  color: #1b5b51;
+  font-size: 12px;
+}
+.dNote svg {
+  vertical-align: middle;
+}
+.dRows {
+  margin: 13px 0 18px;
+  font-size: 13px;
+}
+.dRows > div {
+  padding: 10px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+}
+.dRows b {
+  text-align: right;
+}
+.dSearch {
+  width: 100%;
+  font-weight: 450;
+}
+.dSection {
+  padding: 26px;
+  margin: 17px 0;
+}
+.dSection p {
+  font-size: 14px;
+  max-width: 1050px;
+  margin: 10px 0 14px;
+}
+.dSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 35px;
+  margin-top: 9px;
+}
+.dSteps p:last-child {
+  grid-column: span 2;
+}
+.dSteps b {
+  display: block;
+  color: var(--t);
+  margin-bottom: 4px;
+}
+.dRisk {
+  margin: 16px 0 10px;
+}
+.dRisk button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.dFoot {
+  gap: 18px;
+  font-size: 12px;
+  padding: 12px 0 35px;
+}
+.dFoot span {
+  margin-right: auto;
+}
+.dTable {
+  overflow: auto;
+  margin: 22px 0;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.dTable table {
+  min-width: 760px;
+}
+.dTable th,
+.dTable td {
+  padding: 15px;
+  text-align: right;
+  font-size: 13px;
+  vertical-align: middle;
+  white-space: normal;
+}
+.dTable th {
+  background: #edf3f5;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.dTable td:first-child,
+.dTable th:first-child {
+  text-align: left;
+  font-weight: 650;
+}
+.dTable .dChosen {
+  background: #e3f6f0;
+}
+.dTable button {
+  font-weight: 700;
+  color: var(--t);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dTwin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin: 28px 0;
+}
+.dTwin > div {
+  padding: 20px 22px;
+  background: #f3f7f7;
+  border-radius: 12px;
+}
+.dTwin p {
+  font-size: 13.5px;
+}
+.dFields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+.dFields label {
+  min-width: 0;
+}
+.dFields .numberField {
+  display: block;
+  margin-top: 6px;
+}
+.dRain .numberField {
+  margin: 0;
+}
+.dFields .numberField input {
+  max-width: 100%;
+}
+.dTwin .dFields {
+  grid-template-columns: repeat(2, 1fr);
+}
+.district dialog {
+  width: min(94vw, 650px);
+}
+.dDialogTop,
+.dDialogEnd {
+  position: sticky;
+  background: white;
+  z-index: 3;
+  top: 0;
+  bottom: auto;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--edge);
+}
+.dDialogEnd {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  top: auto;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.dDialogBody {
+  padding: 20px 22px;
+  line-height: 1.5;
+}
+.dDialogBody pre {
+  font: 13px/1.68 Inter;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dDialogBody p {
+  margin: 10px 0 16px;
+}
+.dForm {
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+}
+.dCheckbox input {
+  accent-color: var(--t);
+}
+@media (max-width: 1060px) {
+  .dNav nav {
+    gap: 16px;
+  }
+  .dStats > div {
+    padding: 0 10px;
+  }
+  .dStats > div > div {
+    font-size: 12px;
+  }
+  .dStats strong {
+    font-size: 24px;
+  }
+  .dSwitch button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .dContent {
+    padding: 14px;
+  }
+  .dRain .dFields {
+    gap: 11px;
+  }
+  .dSteps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 839px) {
+  .dWrap {
+    width: 94%;
+  }
+  .dNav {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 11px;
+  }
+  .dNav nav {
+    order: 3;
+    height: 46px;
+    width: 100%;
+    justify-content: center;
+    gap: 24px;
+    font-size: 13px;
+  }
+  .dTop {
+    margin: 17px 0 13px;
+  }
+  .dBoard,
+  .dTwin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dMapCard {
+    height: auto;
+  }
+  .dMap {
+    flex: none;
+  }
+  .dSheet {
+    flex: none;
+    height: min(85vw, 550px);
+  }
+  .dDesk {
+    height: auto;
+    max-height: 770px;
+    scroll-margin-top: 12px;
+  }
+  .dContent {
+    flex: auto;
+  }
+  .dRain {
+    padding: 12px;
+  }
+  .dStats {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 18px;
+  }
+  .dStats > div:nth-child(4) {
+    border-left: 0;
+  }
+  .dStats > div > div {
+    font-size: 12px;
+  }
+  .dRain label {
+    display: block;
+  }
+  .dRain .numberField {
+    margin-top: 5px;
+  }
+  .dPolicy {
+    margin: 0;
+  }
+  .dTop > .dFlex {
+    width: 100%;
+  }
+  .dTop select {
+    flex: 1;
+    min-width: 0;
+  }
+  .dSection {
+    padding: 17px;
+  }
+  .dRisk {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 580px) {
+  .dNav .brand {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .dNav .logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .dNav .logo svg {
+    width: 19px;
+  }
+  .dBtn,
+  .district select,
+  .dIcon {
+    font-size: 12px;
+    height: 35px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .dIcon {
+    width: 31px;
+  }
+  .dFlex {
+    gap: 5px;
+  }
+  .dTop h1 {
+    font-size: 25px;
+  }
+  .dCaps {
+    font-size: 10px;
+  }
+  .dWarning {
+    font-size: 11px;
+  }
+  .dRain .dFields {
+    gap: 9px;
+    font-size: 11px;
+  }
+  .dStats {
+    padding: 12px 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 13px;
+  }
+  .dStats > div {
+    grid-column: span 2;
+    padding: 0 8px;
+  }
+  .dStats > div:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .dStats > div > div,
+  .dStats small {
+    font-size: 10px;
+  }
+  .dStats > div > div {
+    min-height: 22px;
+    line-height: 1.2;
+    gap: 4px;
+  }
+  .dStats strong {
+    font-size: 21px;
+  }
+  .dStats svg {
+    width: 14px;
+    height: 14px;
+  }
+  .dTools {
+    padding: 8px;
+    gap: 2px;
+  }
+  .dTools .dSwitch {
+    flex: 1;
+    gap: 1px;
+  }
+  .dSwitch button {
+    padding: 8px 5px;
+    font-size: 11px;
+    flex: 1;
+  }
+  .dPin span {
+    font-size: 9px;
+    padding: 2px;
+    top: 19px;
+  }
+  .dPin1 span {
+    right: 19px;
+    top: 3px;
+  }
+  .dPin2 span,
+  .dPin3 span,
+  .dPin0 span,
+  .dPin6 span,
+  .dPin7 span {
+    top: auto;
+    bottom: 18px;
+  }
+  .dHub {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+  .dPin i {
+    width: 11px;
+    height: 11px;
+  }
+  .dZoom {
+    top: 5px;
+    right: 5px;
+  }
+  .dZoom button {
+    width: 28px;
+    height: 29px;
+  }
+  .dLegend {
+    padding: 9px 10px;
+    gap: 6px 9px;
+    font-size: 10px;
+  }
+  .dLegend span {
+    gap: 3px;
+  }
+  .dLegend i {
+    width: 8px;
+    height: 8px;
+  }
+  .dTime {
+    padding: 10px 12px;
+  }
+  .dTime p {
+    font-size: 11px;
+  }
+  .dTime h3 {
+    font-size: 14px;
+  }
+  .dTime b {
+    font-size: 11px;
+  }
+  .dSteps {
+    display: block;
+  }
+  .dDialogBody,
+  .dDialogTop,
+  .dDialogEnd {
+    padding: 13px;
+  }
+  .dFields {
+    gap: 10px;
+  }
+  .dTwin > div {
+    padding: 15px;
+  }
+  .dCredit {
+    font-size: 9px;
+  }
+  .dTable td,
+  .dTable th {
+    padding: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .dNav .dBtn svg,
+  .dStats svg,
+  .dTop .dBtn svg {
+    display: none;
+  }
+  .dTools .dSwitch button {
+    font-size: 10px;
+    padding: 7px 2px;
+  }
+  .dNav nav {
+    gap: 15px;
+  }
+  .dRain .dFields {
+    font-size: 10px;
+    gap: 7px;
+  }
+}

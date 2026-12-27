@@ -8,6 +8,7 @@ import {TownMap} from './TownMap'
 import {Score, Results} from './Results'
 import './style.css'
 import {Pilot} from './pilot/Pilot'
+import {District} from './district/App'
 
 function Stepper({value,change,label,step=1,max=MAX_COUNT,unit=''}:{
   value:number,change:(n:number)=>void,label:string,step?:number,max?:number,unit?:string}){
@@ -99,7 +100,7 @@ function App(){
   return <>
     <header><div className="wrap nav">
       <div className="brand"><span className="logo"><Route/></span>CrisisRoute</div>
-      <div className="brandSubtitle"><a href="#">Back to Velachery</a></div>
+      <div className="brandSubtitle"><a href="#velachery">Back to Velachery</a></div>
       <div className="actions">
         <button className="btn plain" onClick={()=>show('guide')} aria-label="Drill guide"><CircleHelp/><span>Guide</span></button>
         <button className="btn" onClick={()=>file.current?.click()} aria-label="Import exercise"><Upload/><span>Import</span></button>
@@ -172,7 +173,7 @@ function App(){
         <button className="btn" onClick={()=>{setScenario(undo);setUndo(null)}}><Undo2/>Undo</button></div>}
       <Results s={s} a={a} apply={next=>{setUndo(s);setScenario(next)}}/>
     </main>
-    <footer className="wrap"><div className="warning"><ShieldAlert/>{WARNING}</div><a href="#">Back to Velachery · 0.2</a></footer>
+    <footer className="wrap"><div className="warning"><ShieldAlert/>{WARNING}</div><a href="#velachery">Back to Velachery · 0.2</a></footer>
     {screen==='guide'&&<Modal name="Try the two-minute drill" close={close}>
       <ol className="guide">
         <li><strong>Start with Riverbend.</strong> All roads are open. Both plans assign all 100 people.</li>
@@ -209,6 +210,6 @@ function App(){
   </>
 }
 const root=createRoot(document.getElementById('root')!)
-function route(){root.render(location.hash==='#classic'?<App/>:<Pilot/>);window.scrollTo(0,0)}
+function route(){root.render(location.hash==='#classic'?<App/>:location.hash==='#velachery'?<Pilot/>:<District/>);window.scrollTo(0,0)}
 addEventListener('hashchange',route)
 route()

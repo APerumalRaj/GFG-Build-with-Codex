@@ -139,7 +139,8 @@ export function roadState(s: Scenario, levels: number[]) {
   })
 }
 export type Trip = { sec: number; ids: number[]; path: number[]; metres: number }
-function tripTable(costs: number[], targets: number[]): Trip[][] {
+export function tripTable(costs: number[], targets: number[], network={points,edges,origins,outgoing}): Trip[][] {
+  const {points,edges,origins,outgoing}=network
   return origins.map((start) => {
     const dist = points.map(() => Infinity),
       prev = points.map(() => -1),

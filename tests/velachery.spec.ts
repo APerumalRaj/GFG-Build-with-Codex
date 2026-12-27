@@ -24,7 +24,7 @@ test.beforeEach(async ({ page: p }) => {
   p.on('request', (r) => {
     if (/^https?:/.test(r.url())) http.push(r.url())
   })
-  await p.goto(url)
+  await p.goto(url+'#velachery')
   await expect(p.locator('main')).toContainText(WARNING)
   await expect(p.getByTestId('gap')).toHaveText('340')
 })

@@ -1,0 +1,227 @@
+{
+  "space": [
+    {
+      "case": "irs",
+      "nLand": 3500,
+      "maxLoad": 61.92,
+      "baseline": {
+        "flagged": 190,
+        "landPercent": 5.4,
+        "mapped": 990,
+        "matched": 67,
+        "missed": 923,
+        "extra": 123,
+        "precision": 35.3,
+        "recall": 6.8,
+        "iou": 6.0,
+        "topFifthRecall": 21.4
+      },
+      "candidate": {
+        "flagged": 1824,
+        "landPercent": 52.1,
+        "mapped": 990,
+        "matched": 592,
+        "missed": 398,
+        "extra": 1232,
+        "precision": 32.5,
+        "recall": 59.8,
+        "iou": 26.6,
+        "topFifthRecall": 22.9
+      }
+    },
+    {
+      "case": "nrsc",
+      "nLand": 3500,
+      "maxLoad": 60.32,
+      "baseline": {
+        "flagged": 0,
+        "landPercent": 0.0,
+        "mapped": 1043,
+        "matched": 0,
+        "missed": 1043,
+        "extra": 0,
+        "precision": null,
+        "recall": 0.0,
+        "iou": 0.0,
+        "topFifthRecall": 23.9
+      },
+      "candidate": {
+        "flagged": 1050,
+        "landPercent": 30.0,
+        "mapped": 1043,
+        "matched": 167,
+        "missed": 876,
+        "extra": 883,
+        "precision": 15.9,
+        "recall": 16.0,
+        "iou": 8.7,
+        "topFifthRecall": 7.4
+      }
+    },
+    {
+      "case": "sar",
+      "nLand": 3500,
+      "maxLoad": 70.05,
+      "baseline": {
+        "flagged": 0,
+        "landPercent": 0.0,
+        "mapped": 107,
+        "matched": 0,
+        "missed": 107,
+        "extra": 0,
+        "precision": null,
+        "recall": 0.0,
+        "iou": 0.0,
+        "topFifthRecall": null
+      },
+      "candidate": {
+        "flagged": 1917,
+        "landPercent": 54.8,
+        "mapped": 107,
+        "matched": 74,
+        "missed": 33,
+        "extra": 1843,
+        "precision": 3.9,
+        "recall": 69.2,
+        "iou": 3.8,
+        "topFifthRecall": 17.8
+      }
+    }
+  ],
+  "rain": [
+    {
+      "year": 2024,
+      "labelDate": {
+        "gfs": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 25.85,
+          "bias": -16.35,
+          "obs100": 3,
+          "hits": 1,
+          "falseFlags": 0,
+          "worst": 244.1
+        },
+        "pair": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 24.08,
+          "bias": -13.66,
+          "obs100": 3,
+          "hits": 1,
+          "falseFlags": 0,
+          "worst": 235.6
+        },
+        "alwaysZero": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 37.15,
+          "bias": -37.15,
+          "obs100": 3,
+          "hits": 0,
+          "falseFlags": 0,
+          "worst": 282.1
+        }
+      },
+      "ending08": {
+        "gfs": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 27.09,
+          "bias": -16.35,
+          "obs100": 3,
+          "hits": 1,
+          "falseFlags": 0,
+          "worst": 250.5
+        },
+        "pair": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 26.18,
+          "bias": -13.66,
+          "obs100": 3,
+          "hits": 1,
+          "falseFlags": 0,
+          "worst": 245.1
+        },
+        "alwaysZero": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 37.15,
+          "bias": -37.15,
+          "obs100": 3,
+          "hits": 0,
+          "falseFlags": 0,
+          "worst": 282.1
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "labelDate": {
+        "gfs": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 21.58,
+          "bias": -8.42,
+          "obs100": 2,
+          "hits": 0,
+          "falseFlags": 0,
+          "worst": 141.8
+        },
+        "pair": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 20.04,
+          "bias": -9.72,
+          "obs100": 2,
+          "hits": 0,
+          "falseFlags": 0,
+          "worst": 151.1
+        },
+        "alwaysZero": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 29.38,
+          "bias": -29.38,
+          "obs100": 2,
+          "hits": 0,
+          "falseFlags": 0,
+          "worst": 212.8
+        }
+      },
+      "ending08": {
+        "gfs": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 25.11,
+          "bias": -8.42,
+          "obs100": 2,
+          "hits": 0,
+          "falseFlags": 2,
+          "worst": 162.0
+        },
+        "pair": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 22.7,
+          "bias": -9.72,
+          "obs100": 2,
+          "hits": 0,
+          "falseFlags": 0,
+          "worst": 166.9
+        },
+        "alwaysZero": {
+          "blocks": 30,
+          "omitted": 0,
+          "mae": 29.38,
+          "bias": -29.38,
+          "obs100": 2,
+          "hits": 0,
+          "falseFlags": 0,
+          "worst": 212.8
+        }
+      }
+    }
+  ]
+}

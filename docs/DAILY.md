@@ -1,0 +1,19 @@
+# Private forecast book
+
+**Fictional exercise only. Do not use for emergency navigation.**
+
+One owner-private site stores a single JSON file in its server-side bucket. Writes use conditional entity tags. If two requests compete, re-read before retrying. There are no visitor identifiers or field notes in this file. The local HTML uses device storage only and makes no background updates. Do not expose this service publicly without adding separate authorization and reviewing the data terms.
+
+## Daily procedure
+
+Call the private site's POST /api/tick with X-Flow set to 1 and an empty JSON object. Only use supported service access for the same private site or a signed-in owner session. GET /api/log should contain one issue for the next local calendar day in Asia/Kolkata. The first successful write wins. Inspect issues in the response even when the HTTP status is 200. Retry a transient failure once, verify again and flag anything still missing. Never backfill a forecast for a day that has started. For dates in the previous week, the same action tries to append completed 24-hour best-match rainfall sums if available.
+
+Source requests are fixed in src/flow/learn.ts. If the server cannot reach the provider, an unattended service can relay the unaltered fixed-source JSON in future and past fields with X-Weather-Source set to open-meteo. Browser-origin writes cannot use that path. Do not supply synthetic inputs or records from another place. Do not relay access credentials to weather providers. No service task submits field reports, sends alerts or republishes code.
+
+A later weather estimate is diagnostic only. Ground truth is entered by the owner after the local day ends, via Forecast log. Keep missing observations unknown. Area -1 means a verified day total at CHNZ13SRG03, used for scoring only. Other rows are 0 dry with all-day evidence or 1 documented waterlogging at that checkpoint. One result per day and target. The screen requires confirmation. The prototype does not authenticate the underlying field evidence or support record corrections. Export the log separately and retain the original evidence privately.
+
+## Learning contract
+
+An issue records 96 paired hours, a retrieval time, a version, a rain score and eight checkpoint estimates from the default simulation with the local blockage set to zero. The learner sees first-day hourly peak excess at each checkpoint, local share ever flagged, first-day rain, preceding rainfall and inter-model disagreement. Version 1 starts from assumed logistic weights. For each new issue, replay earlier confirmed field pairs once in observed order with regularisation and a decreasing step. Same-time or later observations are excluded. Score existing records against the prediction saved before observation. The model cannot rewrite previous issues. A pending outcome is never considered a confirmed dry day.
+
+Records on the hosted site and on a device do not synchronise. Local clock and storage can be altered. The hosted clock and conditional writes improve integrity, but this is not a signed evidence service. Review access, retention and storage sizing before extending to other owners or cities.

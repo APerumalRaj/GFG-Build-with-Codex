@@ -1,0 +1,38 @@
+[
+  {
+    "name": "srg_rain.parquet",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/main/data/srg_rain.parquet",
+    "size": 4566819,
+    "sha256": "f9bbbf4395581b2f7a546c1d1a0ba3798d6f9ab4e8f5863c513c6e9059e4f903"
+  },
+  {
+    "name": "awlr_waterlevel.parquet",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/main/data/awlr_waterlevel.parquet",
+    "size": 3831905,
+    "sha256": "291db4de0b4ea34615b795da1c92e342d60ee4d194a6f39a9c5e2031867e9f3a"
+  },
+  {
+    "name": "v4-2024-gfs_global.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&start_date=2024-01-01&end_date=2024-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global",
+    "size": 211129,
+    "sha256": "a549b420f1f4f8ad845b993f41a0dfaaf181c56c515efd8a29681c817d05ab25"
+  },
+  {
+    "name": "v4-2025-gfs_global.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&start_date=2025-01-01&end_date=2025-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global",
+    "size": 210551,
+    "sha256": "0257c7aacd2dae2b4977e3a540c379167acdfac87309a4daf636a22c9a1cc7fe"
+  },
+  {
+    "name": "v4-2024-ecmwf_ifs025.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&start_date=2024-01-01&end_date=2024-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=ecmwf_ifs025",
+    "size": 211120,
+    "sha256": "4c1a54f6a5450ad9dd43018a0fbb71a62f198bf01a947d62c68680b6418ed8e6"
+  },
+  {
+    "name": "v4-2025-ecmwf_ifs025.json",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&start_date=2025-01-01&end_date=2025-12-31&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=ecmwf_ifs025",
+    "size": 210540,
+    "sha256": "064e67087de94fb9624ebe4ddecb33f0cc79e1b2a42b7018e0ae2110b82e5322"
+  }
+]

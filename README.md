@@ -1,4 +1,35 @@
-# CrisisRoute · Sholinganallur district exercise
+# CrisisRoute · Velachery flood planning lab
+
+**Fictional exercise only. Do not use for emergency navigation.**
+
+A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
+
+## Run V4
+
+Open CrisisRoute-V4.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+
+~~~sh
+npm ci --no-audit --no-fund
+npm run build
+npm run dev
+~~~
+
+Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## Two-minute review
+
+1. Start at H+3 in the six-hour storm. Inspect Drains for arrows, excluded reaches and outlets. Switch to Access and check who cannot reach a centre. Select a map cell to test a report or road closure.
+2. Open Compare assumptions and see which piece of evidence would change the decision most. Test removing the Vijaynagar blockage and pumping 500 L/s. The default gap changes from 3,056 to 2,477 requests. Neither is an observed count.
+3. Review area assignments and compare school and office travel reductions. Change relief, capacity and drainage assumptions in Inputs. Briefing downloads a draft with the exact controls.
+4. In Validation, reveal a real two-hour channel change. Compare the errors with simple baselines. Forecast log stores dated weather pairs and learns only from verified checkpoint outcomes. Load tomorrow uses the first successful paired forecast for that local date. A later model estimate is kept separate from ground truth.
+
+Read the [validation report](docs/FLOW-RESULTS.md), [daily procedure](docs/DAILY.md) and [source credits](data/flow/SOURCES.md). This is not an alerting or routing authority. Never use the server's shared service boundary on a public site.
+
+## Earlier builds
+
+Open #district for Sholinganallur, #velachery for the original Velachery pilot and #classic for the fictional routing drill. The following notes describe past releases.
+
+## CrisisRoute · Sholinganallur district exercise
 
 **Fictional exercise only. Do not use for emergency navigation.**
 

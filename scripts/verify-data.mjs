@@ -71,4 +71,44 @@ assert(grid.runs.every(g=>g.rows.length===12))
 assert.equal(grid.stress.length,4)
 assert.equal(new Set(grid.stress.map(t=>t.layer+'/'+t.background)).size,4)
 assert(grid.stress.every(t=>t.forecast==='Stress'&&t.mm===100))
+const gauge=read('data/flow/check52.json'),airport=read('data/flow/airportTest52.json')
+const ranks=read('data/flow/ranks52.json')
+assert.equal(gauge.modelHash,hashes['data/flow/gauge52.json'])
+assert.equal(airport.modelHash,hashes['data/flow/airportFit52.json'])
+assert.equal(ranks.land,survey.wet.filter(i=>!i).length)
+assert.equal(ranks.count,Math.floor(ranks.land/5))
+for (const {cells,ties,selectedTies} of Object.values(ranks.sets)) {
+  assert.equal(new Set(cells).size,ranks.count)
+  assert.equal(cells.length,ranks.count)
+  assert(cells.every(k=>cell(k)&&!survey.wet[k])&&ties>=selectedTies&&selectedTies>0)
+}
+const st=gauge.streets
+assert.equal(st.cells.length+st.masked,st.unique)
+assert.equal(new Set(st.cells).size,st.cells.length)
+assert(st.cells.every(k=>cell(k)&&!survey.wet[k]))
+function checkStudy(study,size,positives) {
+  assert(study.low<=study.high&&Number.isFinite(study.gain))
+  for (const v of Object.values(study.methods)) {
+    assert.equal(v.n,size)
+    assert.equal(v.hit+v.miss,positives)
+    assert.equal(v.false+v.tn,size-positives)
+    assert.equal(v.cost,4*v.miss+v.false)
+    assert(v.brier>=0&&v.brier<=1)
+    assert([v.hit,v.miss,v.false,v.tn].every(i=>Number.isInteger(i)&&i>=0))
+    assert.equal(v.bins.reduce((sum,b)=>sum+b.n,0),size)
+    assert.equal(v.bins.reduce((sum,b)=>sum+b.wet,0),positives)
+    assert(v.bins.every(b=>b.wet<=b.n&&(b.n===0?b.mean===null:Number.isFinite(b.mean))))
+  }
+}
+for(const k of ['A','B']){
+  const years=gauge.audit.filter(q=>q.fold===k)
+  checkStudy(gauge.tests[k],years.reduce((s,i)=>s+i.scored,0),years.reduce((s,i)=>s+i.positive,0))
+  const {primary,half,counts:c}=airport.tests[k]
+  assert.equal(c.total,c.n+c.invalidForecast+c.missing)
+  for(const study of [primary,half])checkStudy(study,c.n,c.positive)
+  for(const [name,r] of Object.entries(primary.methods)) {
+    const strict=half.methods[name]
+    assert(r.brier===strict.brier&&r.hit>=strict.hit&&r.false>=strict.false)
+  }
+}
 console.log(JSON.stringify({status:'verified',files:expected.length,cells:n,surveyed:survey.links.length,transfers:survey.links.filter(l=>l.ok&&l.a!==l.b).length,outlets:survey.out.length,manifest:resolve(manifest)}))

@@ -1,6 +1,6 @@
 {
   "name": "crisisroute",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/worker.mjs",
-    "test": "vitest run tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts tests/hydraulics.test.ts tests/review.test.ts",
+    "test": "vitest run tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts tests/hydraulics.test.ts tests/review.test.ts tests/accuracy.test.ts",
     "test:browser": "playwright test",
-    "check": "npm run verify:data && npm run verify:history && npm test && npm run build && npm run test:browser",
+    "check": "npm run verify:data && npm run verify:history && npm run verify:accuracy && npm test && npm run build && npm run test:browser",
     "verify:data": "node scripts/verify-data.mjs",
+    "verify:accuracy": "esbuild scripts/lock52.ts --bundle --platform=node --outfile=verification/lock52.cjs && node verification/lock52.cjs",
     "verify:history": "esbuild scripts/replay51.ts --bundle --platform=node --outfile=verification/replay51.cjs && node verification/replay51.cjs"
   },
   "dependencies": {

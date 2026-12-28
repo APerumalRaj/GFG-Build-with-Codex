@@ -98,7 +98,7 @@ Of 258 test pairs, 194 changed and 64 stayed flat. Three stations improved in Ju
 
 ## Release checks and competition evidence
 
-The tested implementation on main is da6e7d9. All 113 TypeScript tests, seven Python checks and 36 browser workflows passed. All 19 data fingerprints matched, and a deliberately altered weather file was rejected in an isolated copy. The private Worker passed a structural check only. The offline HTML is 2,274,584 bytes. Its SHA-256 is `ceca5f0617a56dac0478251578bf7a139c8756a02c01c9e769a99e074cf4a74c`.
+The tested implementation on main is da6e7d9. All 113 TypeScript tests, seven Python checks and 36 browser workflows passed. All 19 data fingerprints matched, and a deliberately altered weather file was rejected in an isolated copy. The private Worker passed a structural check only. The first clean rebuild caught 1,859 additional bytes of embedded data credits after a documentation edit. Comparing the exact inserted text accounted for every changed byte. The corrected offline HTML is 2,276,443 bytes. Its SHA-256 is `1986a654000f5703f96b9c1c919ebfa03d6c8e8508264706a4bcbddb6da6b016`.
 
 This is an owner review, with no live deployment change. The previous internal assessment of 78/100 and conditional 89/100 is retained with no new marks. The [organizer’s rubric](https://www.geeksforgeeks.org/build-with-codex-access-code) weights lifecycle, Codex use, model and effort discipline, engineering and problem value at 30, 25, 20, 15 and 10. No independent V5.1 score or verified 90+ result is available. Source history and private test evidence accompany the review. The exact Codex selector, reasoning effort and task-specific token use remain unavailable. No score or configuration was inferred from user preferences.
 

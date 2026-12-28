@@ -1,0 +1,74 @@
+# CrisisRoute scorecard · CR-05
+28 December 2026 IST. Internal evidence-based assessment using the organizer's official weights. It is not an organizer-issued score or a forecast of prize placement.
+
+## Frozen baseline
+
+Revision b44715b2d44584b22babacea7dc56fc7e607e2a6 on main, owner-private deployed V4. Clean checkout returned by the source service. Fresh npm run check under Node 24.24.0, Chromium headless: 73 unit/integration cases, 28 browser workflows, exit 0. HTML SHA-256 6f22696da648c9b16f03b69b070021db8670755f30ea8eeb7e245bf9490229c9 exactly matches the previously saved V4 release. Verified prior private archive checksums and Git bundle, and GET/tick/GET readback of one dated paired forecast, no observations and no duplicate. This is a fresh software verification, not a new independent historical experiment.
+
+Rubric verified at https://www.geeksforgeeks.org/build-with-codex-access-code on 28 December 2026 and from the two workshop screenshots named in the competition playbook. The official site specifies one month after the attended workshop; 4 January is the owner's target, exact eligibility date needs owner verification. The private evidence contains screen copies. Internal subdivisions follow the copied playbook.
+
+| Category | Max | Baseline | Conditional target | Missing proof |
+|---|---:|---:|---:|---|
+| Lifecycle | 30 | 24 | 28 | Current model registry, systematic review, triggered CI and monitoring |
+| Codex capabilities | 25 | 22 | 23 | Stronger issue-to-test-to-fix mapping, independent review and CI |
+| Model and effort | 20 | 5 | 17 | Actual per-task model/effort capture, deliberate choices, resource scope |
+| Working result | 15 | 13 | 14 | Field evidence, provenance, failure recovery, accessibility |
+| Problem and originality | 10 | 7 | 9 | Authority feedback, comparison against existing practice and measured value |
+| **Total** | **100** | **71** | **91** | Conditional on the above evidence, not earned |
+
+### Lifecycle breakdown
+| Criterion | Max | Award | Evidence and limitation | Confidence |
+|---|---:|---:|---|---|
+| Understand | 3 | 3 | docs/PLAN.md, FEASIBILITY.md, user selection, concrete allocation problem and constraints; no field interview | High for problem fit |
+| Plan | 4 | 4 | docs/P3-PROTOCOL.md, FLOW-PROTOCOL.md, pre-score commits 2fe9ef6/5d6d7c7/e88c1f1 | High |
+| Build | 4 | 4 | actual diffs, 25-commit verified bundle, matching clean artifact | High |
+| Test | 5 | 4 | current 73+28, frozen historical summaries, no representative paired flood holdout | High for software |
+| Review | 5 | 3 | trial failures and correction in FLOW-RESULTS, real UI and service readback; no independent expert or fresh systematic security review | Medium |
+| Document | 3 | 2 | README, daily workflow, source credits; older plan stale, no live model registry/index | High |
+| Ship | 3 | 3 | previous successful private deployment, current owner boundary and live log read, independently reproducible HTML | High |
+| Automate | 3 | 1 | .github/workflows/ci.yml, active task and authorized writer, scheduled run and actual GitHub CI unobserved | Medium |
+
+### Codex capability breakdown
+| Criterion | Max | Award | Evidence and limitation | Confidence |
+|---|---:|---:|---|---|
+| Repository exploration | 4 | 4 | verified commits, plan and source audits, public data layers | High |
+| Scoped edits | 5 | 4 | commits preserve earlier V1–V3, task-to-acceptance linkage incomplete | High |
+| Terminal tests/debugging | 5 | 5 | real rerun, saved failed browser check, subsequent success | High |
+| Review/security/model validation | 4 | 3 | retained misses and baseline comparisons, chronological splits, limited field review | High for evaluation |
+| Browser/deployment | 4 | 4 | prior screenshots and current headless interaction tests, real service readback | High |
+| Automation/docs/Git | 3 | 2 | history bundle, Git push and retry proof, scheduled task pending and CI not observed | High for history |
+
+### Model and reasoning-effort breakdown
+| Criterion | Max | Award | Evidence and limitation | Confidence |
+|---|---:|---:|---|---|
+| Actual model and effort | 6 | 0 | V4 S001 explicitly unavailable; no retroactive inference | High |
+| Configuration fit | 5 | 1 | task scopes and rationale recorded, no actual selector evidence | Medium |
+| Switching/consistency | 4 | 0 | no verified setting changes or contemporaneous consistent setting | High |
+| Quality/resources | 3 | 2 | linked actual test durations and outcomes, tokens unknown | High |
+| Honest evidence | 2 | 2 | private transcript marked partial, unknown declared | High |
+
+### Working result
+| Criterion | Max | Award | Evidence and limitation | Confidence |
+|---|---:|---:|---|---|
+| End-to-end | 5 | 5 | 28 browser workflows incl default exercise and export, runnable artifact and live log | High |
+| Correctness/security | 4 | 3 | unit checks and conditional writes; field source provenance and persistence validation need work | High for tested scope |
+| Reproducibility | 3 | 3 | clean build identical hash, dependencies locked | High |
+| UX/accessibility | 3 | 2 | prior eight widths and current browser tests, manual keyboard coverage limited | High |
+
+### Problem worth solving
+| Criterion | Max | Award | Evidence and limitation | Confidence |
+|---|---:|---:|---|---|
+| User and need | 4 | 3 | district drill and documented manual workflow; no authority validation | Medium |
+| Distinctive contribution | 3 | 2 | PLAN.md compares capacity allocation, V4 connects rain, water, access and shelter; no exhaustive originality proof | Medium |
+| Measurable improvement | 2 | 1 | repeatable hypothetical comparisons; no observed reduction in flood harm | High for exercise |
+| Practicality | 1 | 1 | one narrow pilot, offline release, human review | High |
+
+## Eligibility and release verdict
+V4 is suitable for owner review as a rehearsal. Contest submission is conditional. Public GitHub repository still requires explicit authorization, the reviewed evidence has incomplete model/effort coverage, the runnable artifact is verified, account/window and form details require owner confirmation. Never expose the forecast book in a public instance. Historical evidence: 2/6 exact GCC hotspots (equal to elevation-only), 0/2 qualifying gauge days (final), 58 level windows tied persistence and missed nine changes. AI remains shadow-only. No street-level accuracy percentage.
+
+## Prioritized improvement plan
+1. Capture actual provider-visible model and effort from future tasks, plus contemporaneous scope and check results. Highest marks available, but owner-controlled settings and prior telemetry cannot be reconstructed.
+2. Fail closed on corrupt stored forecasts/labels, require a non-sensitive evidence reference for new field observations, fix date-boundary issue timestamps. Improve verified safety and auditability.
+3. Build reproducible data/model integrity checks and a release manifest as actual CI steps, keep logs and regression checks. Public GitHub CI is still an eligibility dependency.
+4. Review and document lineage, risk, architecture, decision chain and rollback. Retain failed checks.
+5. Obtain independent wet/dry observations and authority feedback. Do not expand geographies or retune already consumed historical tests. The 95+ stretch is conditional on especially strong verified process and field proof.

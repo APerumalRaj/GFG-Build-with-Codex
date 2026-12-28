@@ -51,3 +51,8 @@ For **Export evidence**, use only the reviewed records actually available. If th
 - The default is the Velachery flood lab. The previous exercise is at #district. See docs/FLOW-PROTOCOL.md, docs/FLOW-RESULTS.md and docs/DAILY.md. Retire the historical splits and GCC inventory after scoring. Keep the online learner experimental.
 - Use Node 24, npm ci --no-audit --no-fund, npm run build and npm run check. Optional FLOW_SHOTS points to a private external directory. At H+3 in the standard storm, inspect the field check order and compare 3,056 unmatched shelter requests with 2,477 after the proposed intervention. These figures are illustrative. Test the separate local forecast book with synthetic fixtures only.
 - Never publish the owner-private log or its service endpoint to a wider audience. The source ZIP builds a portable file independently. No credential, genuine observation log, evidence archive or transcript belongs in the repository. Preserve the warning and source credits.
+
+## Competition operating contract
+Before any project task, read CODEX_COMPETITION_PLAYBOOK.md, the latest project status/plan, relevant source and tests, and the last verified evidence index. Follow its preflight, validation, evidence and evaluation gates. If the task is evaluation-only, perform a read-only audit and do not edit the product. Do not proceed on the basis of memory alone. Preserve private evidence rules; do not change repository visibility or submit without owner approval.
+
+Current navigation: docs/STATUS.md, docs/evidence/INDEX.md, docs/evidence/SCORECARD.md, docs/MODEL-REGISTRY.md and docs/FLOW-RESULTS.md. Read the scope and actual observed settings; unknown telemetry must stay unknown.

@@ -50,3 +50,10 @@ node scripts/validate-artifact.mjs --offline
 - Verified failure paths for duplicate gauge series, invalid weather and unusable observation data. Two pre-implementation missing module failures, a temporary test edit failure, an expected missing helper failure and a deliberately altered-byte rejection are retained privately. Restored tests and rechecked all four fitted and scored files after loader changes. Initial western map clipping corrected and rechecked.
 - Refit and score details appear in [the reproduction notes](../V52-REVIEW.md). A separate computation matched 30 score rows and three spatial comparisons using shared archive parsing. There is no independent field validation.
 - HTML fingerprint 6b021049c677873bae77e9f027bb50e576505b07e2db4044747775c46f8a8e85. Release receipt and clean source comparison live in the private supplement. Rollback uses the previously verified V5.1 offline file. Never replace an existing owner book during rollback.
+
+## CR-10 · V5.3 local checks
+
+- At 6722c44, Node 24.24.0 and Python 3.12.16, npm run check passed with 26 pinned data files, earlier replay gates, 135 tests, production build and 46 browser workflows. The full Python discovery suite passed 26 tests. See final.log. No hosted CI assertion.
+- First archive test and first TypeScript test lacked their modules. A malformed test fixture had two CR bytes. Corrected the fixture. Browser run one passed 4/5. Added explicit accessible form names. Visual review exposed mismatched map colours. A new failing legend check preceded the correction. All 5/5 targeted workflows passed, including three views at seven widths.
+- Fixed protocol, fit and evidence retained. Two later periods failed the joint test. The second solver matched all site, period and subset means. Numerical checks used the same data. The supplementary sensitivity script checked 36 simulations including 495 and 990 nominal places.
+- Use AGENTS.md for local commands and docs/V53-REVIEW.md for study reproduction. Verify portable package, history, privacy checks and digest receipts in the separate owner supplement. No network delivery or field observation is implied by local tests.

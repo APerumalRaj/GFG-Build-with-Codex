@@ -33,3 +33,9 @@ Water data are aggregate training and evaluation summaries from 325 training and
 ## CR-09 · Distinct evidence sources
 
 Station dates, airport weather windows and GCC street locations have different units, time spans and observation mechanisms. See [sources](../data/flow/SOURCES.md) and [review](V52-RESULTS.md). Four pairs of identical station-year sequences were excluded. Missing forecast pairs or incomplete METAR coverage are excluded. Report locations retain cell IDs only. Unreported cells have unknown outcomes. Weather estimates never become verified street labels. No private owner book is embedded. Raw inputs and licences need separate review before publication.
+
+## V5.3 · Instrument study and optional street evidence
+
+Chennai DSS records via UngalSoththu / CashlessConsumer and Open-Meteo fixed-lead precipitation estimates. See data/flow/SOURCES.md, scripts/sources53.json and docs/V53-PROTOCOL.md. Six public level stations, four rain gauges and one shared regional pair of weather series. No timed street labels. Unknown elevation datum, reporting cutoffs, sensor health, aggregation boundaries and catchment membership. 127 of 618 site-days unpaired. Duplicate and invalid values excluded. 33 pairs on qualifying local gauge dates, 31 under the earlier label. Never pool instruments as if comparable or count simultaneous readings as independent storms.
+
+The optional report sheet belongs to its local owner. No upload, persistence or use as a training input. Presence of an evidence ID and confirmation cannot authenticate a report. No personal names, exact home locations, health records or sensor credentials are needed. Public reuse of source datasets and derivatives still requires review.

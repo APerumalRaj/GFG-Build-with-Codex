@@ -57,3 +57,16 @@ Prior evidence archive manifest verified in recovered files. Private supplement 
 | CR09-D | Document | V52-RESULTS.md, README, MODEL-REGISTRY, SCORECARD, session.md, visible-excerpts.md | Partial session, model and effort unverified |
 | CR09-S | Ship | release.json, bundle.log, release-files.sha256, clean.log | Local offline release only. See private receipts for executed outcomes |
 | CR09-A | Automate | 4dece4d, a9f76ff, scripts/verify-data.mjs, scripts/lock52.ts and CI workflow | Local gate executed. Hosted run unverified |
+
+## CR-10 · V5.3
+
+| Stage | Repository record | Private receipts and limits |
+|---|---|---|
+| Understand | V53-PROTOCOL.md, data/flow/SOURCES.md | preflight.log, coverage.log, inputs.log, access.log. Time and location quality reviewed |
+| Plan | 669a234, 9d61350 | fit.log, locked.log. Methods and weights precede scoring |
+| Build | 9d61350, 43cb293, a7c9fdb, 6722c44 | git.log, chronology.txt. Model withheld |
+| Test | test_stations53.py, field.test.ts, flow.spec.ts | first-test.log, reference.log, final.log, sensitivity.log. Software and retrospective checks |
+| Review | V53-REVIEW.md, scripts/reference53.py | archive-red.log, field-red.log, field-first.log, browser1.log, map-red.log, browser2.log, screens |
+| Document | V53-RESULTS.md, MODEL-REGISTRY.md, SCORECARD.md | session.md, visible-excerpts.md. Partial selector and transcript evidence |
+| Ship | README, scripts/release-proof.mjs | release.json, bundle.log, release-files.sha256, clean.log, reproduce.log, privacy.log. Offline only |
+| Automate | scripts/verify-data.mjs, npm run check, Python discovery | Local checks only. No reported hosted workflow or new scheduled run |

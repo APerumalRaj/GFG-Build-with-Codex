@@ -142,3 +142,18 @@ The conditional case requires new verified settings evidence, independent usabil
 | Total | 100 | 78 | 0 | 89 | No verified 90+ score |
 
 Retain the five CR-08 release priorities. Verify eligibility, rights and public-safe history before any publication. Capture authentic future settings where observable. Obtain hosted checks, an independent administrator trial and paired wet/dry evidence. The 4 January 2027 target remains personal. No submission, visibility or live booking change was performed.
+
+## CR-10 · Evidence review · 28 December 2026
+
+**GO for offline owner review. NO-GO for public submission or operational deployment.** Developer estimates use the existing playbook. Application 6722c44. No independent adjudication. Evidence mapping is in INDEX.md.
+
+| Category | Max | Prior | Current | Conditional | Evidence and remaining risk |
+|---|---:|---:|---:|---:|---|
+| Lifecycle | 30 | 27 | 27 | 28 | Frozen test, preserved failures and release verification. External trial and hosted runs pending |
+| Codex capability | 25 | 24 | 24 | 24 | Local test, Git, historical analysis, UI debugging and screenshots. Partial transcript |
+| Model and effort | 20 | 6 | 6 | 14 | Earlier evidence only. CR-10 exact selector and effort unavailable. No retrospective reconstruction |
+| Engineering | 15 | 13 | 13 | 14 | 135 + 26 local tests and 46 browser workflows passed. No street validation |
+| Problem and originality | 10 | 8 | 8 | 9 | Demonstrated capacity versus access in a matched rehearsal. No proven field benefit |
+| Total | 100 | 78 | 78 | 89 | No verified competition score |
+
+Priority order is authentic future settings capture, eligibility and public release clearance with hosted checks, independent timed duty-officer exercise, paired prospective wet/dry validation and verification of the autonomous forecast cycle. Settings capture is low cost and addresses the largest rubric gap. Publishing requires approval and careful review of private material. A timed exercise is feasible before the personal target if a reviewer is available. Storm observations and a complete verified cycle depend on outside events and cannot be promised. No score uplift is booked for feature count or attempted prediction.

@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5.2
+## Run V5.3
 
-Open CrisisRoute-V5.2.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.3.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -15,6 +15,16 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## Field checks in V5.3
+
+Open **Field checks → Sensor study**. Choose Ganesapuram and compare all days with the ≥25 mm dates. Change the period to see why the only average improvement did not qualify. The six Chennai instruments share one regional weather signal. Each has its own reading scale. This lab does not infer centimetres of water above a road.
+
+Open **Drain stress test** at the default H+3 in Velachery. Compare the road exclusions with the shelter shortfall, then map the changes. The same people request shelter in all three cases. Check the estimated full-section flow, assumed availability and outlet path before discussing a reach.
+
+Use **Street reports** to review a completed day at a fixed checkpoint. The starting copy may have no prior forecast. In that case, inspect evidence quality only. Use the empty CSV locally, keep original sources and anonymous IDs private, and never infer that a missing report means dry. The preview writes nothing to the book. Leave the tab to clear it.
+
+See [V5.3 review](docs/V53-RESULTS.md), [pre-score protocol](docs/V53-PROTOCOL.md) and [raw replay instructions](docs/V53-REVIEW.md). For the Python test suite, run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` from the project root. The offline release and unit tests require no raw external records.
 
 ## Accuracy lab in V5.2
 

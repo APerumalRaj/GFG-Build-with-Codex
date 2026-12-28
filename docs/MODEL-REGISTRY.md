@@ -34,3 +34,7 @@ The V5 as-drawn graph is the default exercise. The optional 67 additional inferr
 | Field pairs | As-issued base and adaptive probabilities compared at 50% | Test fixtures only for this task | Read only. No new tuning or operational use |
 
 The [pre-score plans and results](V52-RESULTS.md) cover all studies. The comparison methods and cutoffs in this section are application research choices. Codex development settings are recorded separately when available.
+
+## CR-10 · 24-hour instrument change
+
+Protocol 669a234, fit 9d61350, consumed scores 43cb293, independent solver check a7c9fdb. For each instrument hold the last value, predict its change from recent level history, or add archived forecast rain. Fixed ridge penalty 10 with training-only scaling and 16–30 pairs per site. Short training history and uncertain sensor stability restrict generalization. Weather lost against no change in 11/12 comparisons. Even the one improvement failed the interval test. No site passed the combined gate. Native units only. No operational or online learner change. The separate checkpoint comparison tests frozen forecasts in memory. No actual street score available. See [review](V53-RESULTS.md).

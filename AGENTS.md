@@ -70,3 +70,7 @@ Keep every earlier rule and read the competition playbook at the beginning of ea
 ## V5.2 · CR-09 verification
 
 Read the playbook and existing operating contract first. Continue with docs/V52-PROTOCOL.md, docs/V52-REVIEW.md and docs/V52-RESULTS.md. On Node 24 run npm run check after dependency and Chromium setup. Use `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` for all parser, learning and evaluation tests. The deployed owner service is separate. Keep every V5.2 scored period and inspection point retired. Re-running for reproducibility does not refresh a holdout. Keep field reports, gauge totals, airport codes and estimates separate. The Accuracy lab is a read-only audit. No operational model promotion.
+
+## V5.3 · CR-10 verification
+
+At the start of each development or evaluation task, read CODEX_COMPETITION_PLAYBOOK.md, the operating contract, latest status and evidence index, then docs/V53-PROTOCOL.md, docs/V53-REVIEW.md and docs/V53-RESULTS.md. Retain earlier instructions. Run npm run check and the full Python suite above. Use docs/V53-REVIEW.md to verify the station replay with permissioned inputs. Treat both V5.3 periods as consumed. Preserve the forecast series count, failed site gates, native instrument units and matched demand. Field checks must never write to the private book or label a street from an isolated zero, a gauge total or a simulated outcome. No public deployment or forecast service changes are authorized by this release.

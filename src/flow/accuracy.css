@@ -252,9 +252,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 0;
   }
-  .flow header nav button:last-child {
-    grid-column: 1/-1;
-  }
   .flow header nav button,
   .flow header nav button[aria-pressed='true'],
   .flow header nav button:not(:disabled):hover {

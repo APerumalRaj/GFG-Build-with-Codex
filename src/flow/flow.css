@@ -650,7 +650,7 @@
     top: 8px;
   }
 }
-@media (max-width: 1150px) {
+@media (max-width: 1230px) {
   .flow header .fWrap {
     gap: 2px;
     padding-top: 12px;

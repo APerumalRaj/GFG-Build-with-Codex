@@ -58,7 +58,8 @@ import { DrainPanel } from './DrainPanel'
 import './flow.css'
 import { Review } from './Review'
 import { AccuracyLab } from './AccuracyLab'
-const nav = ['Simulation', 'Forecast log', 'Validation', 'Decision review', 'Accuracy lab']
+import { FieldChecks } from './FieldChecks'
+const nav = ['Simulation', 'Forecast log', 'Validation', 'Decision review', 'Accuracy lab', 'Field checks']
 const storage = 'velachery-forecast-book-v1'
 const hosted = location.protocol === 'https:' && !import.meta.env.DEV
 async function get(url: string, options?: RequestInit) {
@@ -473,7 +474,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V5.2</sup>
+            CrisisRoute <sup>V5.3</sup>
           </div>
           <nav>
             {nav.map((v, i) => (
@@ -502,7 +503,9 @@ export default function Flow() {
             {message}
           </div>
         )}
-        {page === 4 ? (
+        {page === 5 ? (
+          <FieldChecks s={s} r={r} log={bookWarning || pendingRead ? null : log} />
+        ) : page === 4 ? (
           <AccuracyLab log={log} unavailable={!!bookWarning || pendingRead} />
         ) : page === 3 ? (
           <Review

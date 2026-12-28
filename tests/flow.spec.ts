@@ -469,3 +469,185 @@ test('V5.2 inspection pages and expanded calibration fit phone and desktop', asy
     }
   }
 })
+
+test('V5.3 explores errors, dates and heavy rain without a network connection', async ({ page: p }) => {
+  const calls: string[] = []
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) calls.push(r.url())
+  })
+  await click(p, 'Field checks')
+  await expect(p.locator('.stStats')).toContainText('491')
+  await expect(p.locator('.stStats')).toContainText('618')
+  await expect(p.locator('.stPlot .acNote')).toContainText('14.9% lower')
+  await expect(p.locator('.stBar').last()).toContainText('0.00977')
+  await expect(p.locator('.stRain')).toContainText('Adding weather increased error')
+  await shot(p, 'v53-sensors')
+  await p.getByLabel('Compare sensor cases').selectOption('rain')
+  await expect(p.getByRole('status')).toContainText('5 of 54 pairs')
+  await expect(p.locator('.stBar').last()).toContainText('0.01352')
+  await click(p, '3–23 Nov 2025')
+  await p.locator('.stSites button').filter({ hasText: 'Ambattur' }).click()
+  await expect(p.locator('.stPlot .acNote')).toContainText('29.6% higher')
+  await p.locator('.stLab details summary').click()
+  await expect(p.getByText('Incomplete three-day margins')).toHaveCount(2)
+  const exportEvent = p.waitForEvent('download')
+  await click(p, 'Export study')
+  const data = await readFile(await (await exportEvent).path(), 'utf8')
+  for (const label of [WARNING, 'Ganesapuram', '0.00977', '2025-11-03', '2026-02-17'])
+    expect(data).toContain(label)
+  expect(calls).toHaveLength(0)
+})
+test('V5.3 contrasts outlet restrictions at fixed demand and retains the current drill', async ({ page: p }) => {
+  await click(p, 'Field checks')
+  await click(p, 'Drain stress test')
+  const cards = p.locator('.stCases>div')
+  await expect(cards).toHaveCount(3)
+  await expect(cards.first().locator('strong')).toHaveText('2,846')
+  await expect(cards.nth(1)).toContainText('20% outlets')
+  await expect(cards.last()).toContainText('0% blockage')
+  await p.getByLabel('Outlet availability cap').focus()
+  await p.keyboard.press('ArrowLeft')
+  await expect(cards.nth(1)).toContainText('15% outlets')
+  await click(p, 'Map clearing')
+  await expect(p.getByRole('heading', { name: 'Also clear local blockage' })).toBeVisible()
+  await p.locator('.stLab .stDetails summary').click()
+  await expect(p.getByLabel('Local reach')).toBeVisible()
+  await expect(p.getByText(/water balance residual/)).toHaveCount(3)
+  // Path order is unverified, both, removed, added. Compare actual path styles with the legend.
+  const paths = p.locator('.stMap path')
+  for (const [i, position] of [3, 2, 1].entries()) {
+    const legend = await p
+      .locator('.stLegend b')
+      .nth(i)
+      .evaluate((el) => getComputedStyle(el, '::before').borderTopColor)
+    await expect(paths.nth(position)).toHaveCSS('stroke', legend)
+  }
+  await expect(paths.nth(2)).toHaveAttribute('stroke-dasharray', '24 12')
+  await shot(p, 'v53-drains')
+  const d = p.waitForEvent('download')
+  await click(p, 'Export comparison')
+  const data = await readFile(await (await d).path(), 'utf8')
+  expect(data).toContain('15%')
+  expect(data).toContain(WARNING)
+  for (const value of await cards.locator('strong').allInnerTexts())
+    expect(data).toContain('unmatched ' + value.replaceAll(',', ''))
+  await click(p, 'Simulation')
+  await expect(p.locator('.fHead')).toContainText('2,846')
+})
+test('V5.3 holds unsupported dry or unpaired street evidence and erases stale previews', async ({ page: p }) => {
+  await click(p, 'Field checks')
+  await click(p, 'Street reports')
+  await p.getByLabel('Reading time').fill('10:30')
+  await p.getByLabel('Evidence source').selectOption('field')
+  await p.getByLabel('Marker ID').fill('Test-9')
+  await p.getByLabel('Evidence ID').fill('SYNTH-9')
+  await p.getByLabel('Coverage', { exact: true }).selectOption('spot')
+  await p.getByLabel('Water status').selectOption('dry')
+  await p.getByLabel('Road status').selectOption('open')
+  await p.getByLabel('Water above road').fill('0')
+  await p.getByRole('checkbox').check()
+  await click(p, 'Check report')
+  await expect(p.locator('.stAudit')).toContainText('Dry requires full-day evidence')
+  await p.getByLabel('Coverage', { exact: true }).selectOption('day')
+  await expect(p.getByRole('checkbox')).not.toBeChecked()
+  await expect(p.locator('.stAudit')).toHaveCount(0)
+  await p.getByRole('checkbox').check()
+  await click(p, 'Check report')
+  await expect(p.locator('.stAudit')).toContainText('No matching issued forecast')
+  await click(p, 'Clear preview')
+  await expect(p.getByLabel('Marker ID')).toHaveValue('')
+  await p.locator('.stLab .stDetails summary').first().click()
+  await shot(p, 'v53-street')
+  await p
+    .getByLabel('Review CSV')
+    .setInputFiles({ name: 'invalid.csv', mimeType: 'text/csv', buffer: Buffer.from('wrong,column\na,b') })
+  await expect(p.getByRole('alert')).toContainText('unmodified CSV header')
+  expect(await p.evaluate(() => localStorage.getItem('velachery-forecast-book-v1'))).toBeNull()
+})
+test('V5.3 links a private CSV to a frozen simulated issue and exports no evidence identifiers', async ({
+  page: p,
+}) => {
+  await p.clock.setFixedTime(new Date('2026-08-21T11:00:00Z'))
+  const time = Array.from({ length: 96 }, (_, i) =>
+    new Date(Date.parse('2026-08-20') + i * 3600000).toISOString().slice(0, 16),
+  )
+  await p.route('https://api.open-meteo.com/**', (route) =>
+    route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: {
+        latitude: 12.98,
+        longitude: 80.22,
+        utc_offset_seconds: 19800,
+        hourly_units: { precipitation_gfs_global: 'mm', precipitation_ecmwf_ifs025: 'mm' },
+        hourly: {
+          time,
+          precipitation_gfs_global: time.map(() => 1),
+          precipitation_ecmwf_ifs025: time.map(() => 2),
+        },
+      },
+    }),
+  )
+  await click(p, 'Load tomorrow')
+  await expect(p.getByText('2026-08-22 IST', { exact: true })).toBeVisible()
+  await p.clock.setFixedTime(new Date('2026-08-23T03:00:00Z'))
+  await p.reload()
+  const before = await p.evaluate(() => localStorage.getItem('velachery-forecast-book-v1'))
+  expect(before).toBeTruthy()
+  await click(p, 'Field checks')
+  await click(p, 'Street reports')
+  const d = p.waitForEvent('download')
+  await click(p, 'Empty field sheet')
+  const csv = (await readFile(await (await d).path(), 'utf8')).trim().split(/\r?\n/)
+  expect(csv).toHaveLength(9)
+  const columns = csv[0].split(','),
+    input = csv[1].split(',')
+  for (const [key, v] of Object.entries({
+    status: 'wet',
+    verified: 'yes',
+    ref: 'SYNTH-TEMP',
+    marker: 'TEST666',
+    source: 'official',
+    time_ist: '10:20',
+    coverage: 'spot',
+    depth_cm: '42.12',
+    road: 'closed',
+    blocked_pct: '50',
+    stage_cm: '12',
+    datum: 'DatumX',
+  }))
+    input[columns.indexOf(key)] = v
+  const upload = () =>
+    p.getByLabel('Review CSV').setInputFiles({
+      name: 'trial.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from([csv[0], input.join(',')].join('\n')),
+    })
+  await upload()
+  await expect(p.getByRole('status')).toContainText('1 of 1 eligible')
+  await expect(p.locator('.stAudit')).toContainText('Matched · wet')
+  const e = p.waitForEvent('download')
+  await click(p, 'Export totals')
+  const text = await readFile(await (await e).path(), 'utf8')
+  for (const a of [WARNING, 'eligible 1', 'Adaptive', 'drain 1', 'stage 1']) expect(text).toContain(a)
+  for (const s of ['SYNTH-TEMP', '2026-08-22', '42.12', 'TEST666', 'DatumX']) expect(text).not.toContain(s)
+  input[columns.indexOf('issue_ms')] = '123'
+  await upload()
+  await expect(p.locator('.stAudit')).toContainText('No matching issued forecast')
+  expect(await p.evaluate(() => localStorage.getItem('velachery-forecast-book-v1'))).toBe(before)
+})
+test('V5.3 holds mobile layouts across evidence, drains and data entry', async ({ page: p }) => {
+  test.setTimeout(45000)
+  await click(p, 'Field checks')
+  for (const width of [320, 375, 550, 768, 960, 1220, 1280]) {
+    await p.setViewportSize({ width, height: 900 })
+    for (const name of ['Sensor study', 'Drain stress test', 'Street reports']) {
+      await click(p, name)
+      for (const button of await p.locator('.stLab details>summary').all()) await button.click()
+      expect(
+        await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        name + ' at ' + width,
+      ).toBe(true)
+      if (width === 375 && name === 'Sensor study') await shot(p, 'v53-phone')
+    }
+  }
+})

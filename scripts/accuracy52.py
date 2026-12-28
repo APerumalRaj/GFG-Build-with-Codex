@@ -178,9 +178,18 @@ def probabilities(rows, model):
     return results
 
 
-def fit(path):
+def logit(original,n):
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
+    scale=StandardScaler()
+    features=scale.fit_transform([r[1][:n] for r in original])
+    m=LogisticRegression(C=1, solver='lbfgs',max_iter=2000,tol=1e-9).fit(features,[r[2] for r in original])
+    require(m.n_iter_[0]<2000, 'Model did not converge')
+    return dict(mean=scale.mean_.round(10).tolist(),scale=scale.scale_.round(10).tolist(),
+                    coef=m.coef_[0].round(10).tolist(),intercept=round(float(m.intercept_[0]),10))
+
+
+def fit(path):
     table,audit=prepare(path,{'train','tune'})
     original=subset(table,'train')
     tune=subset(table,'tune')
@@ -189,12 +198,7 @@ def fit(path):
         targets=[r[2] for r in original if r[0].month==month]
         model['season'].append(round((sum(targets)+1)/(len(targets)+2),12))
     for key,n in [('local',7),('multi',10)]:
-        scale=StandardScaler()
-        features=scale.fit_transform([r[1][:n] for r in original])
-        m=LogisticRegression(C=1, solver='lbfgs',max_iter=2000,tol=1e-9).fit(features,[r[2] for r in original])
-        require(m.n_iter_[0]<2000, 'Model did not converge')
-        model[key]=dict(mean=scale.mean_.round(10).tolist(),scale=scale.scale_.round(10).tolist(),
-                        coef=m.coef_[0].round(10).tolist(),intercept=round(float(m.intercept_[0]),10))
+        model[key]=logit(original,n)
     for name,p in probabilities(tune,model).items():
         if name not in model['thresholds']:
             model['thresholds'][name]=cutoff([r[2] for r in tune],p)
@@ -206,9 +210,14 @@ def evaluate(rows, model):
     y=[r[2] for r in rows]
     p=probabilities(rows,model)
     result={k:stats(y,v,model['thresholds'][k],[r[3] for r in rows]) for k,v in p.items()}
+    return compare(rows,p,result,'month','multi',14,30)
+
+
+def compare(rows,p,result,ref,new,days,minimum):
+    y=[r[2] for r in rows]
     pairs=defaultdict(list)
-    for (d,_,v,*_),a,b in zip(rows,p['month'],p['multi']):
-        pairs[d.year,(d.timetuple().tm_yday-1)//14].append((v-a)**2-(v-b)**2)
+    for (d,_,v,*_),a,b in zip(rows,p[ref],p[new]):
+        pairs[d.year,(d.timetuple().tm_yday-1)//days].append((v-a)**2-(v-b)**2)
     blocks=[(sum(vals),len(vals)) for vals in pairs.values()]
     rand=random.Random(5209)
     gains=[]
@@ -216,9 +225,9 @@ def evaluate(rows, model):
         draw=rand.choices(blocks,k=len(blocks))
         gains.append(sum(a for a,b in draw)/sum(b for a,b in draw))
     gains.sort()
-    gain=round(result['month']['brier']-result['multi']['brier'],9)
-    screen=(gain>=.02 and gains[49]>0 and min(sum(y),len(y)-sum(y))>=30 and len(blocks)>=30
-            and all(result['multi'][k]<=result['month'][k] for k in ('miss','cost')))
+    gain=round(result[ref]['brier']-result[new]['brier'],9)
+    screen=(gain>=.02 and gains[49]>0 and min(sum(y),len(y)-sum(y))>=30 and len(blocks)>=minimum
+            and all(result[new][k]<=result[ref][k] for k in ('miss','cost')))
     return dict(methods=result,blocks=len(blocks),low=round(gains[49],8),high=round(gains[1949],8),
                 gain=gain,screen=bool(screen))
 

@@ -54,3 +54,26 @@ class Accuracy52(unittest.TestCase):
         a=group_streets(pts,[0,0,2,2],2,2,[0,0,0,1])
         self.assertEqual(a['cells'],[0])
         self.assertEqual((a['masked'],a['ambiguous'],a['matchedRows']),(1,1,6))
+
+class WeatherWindows(unittest.TestCase):
+    def test_rain_requires_all_reports(self):
+        from scripts.airport52 import window_label
+        self.assertEqual(window_label([[0]]*11+[[1]]), 1)
+        self.assertEqual(window_label([[0]]*12), 0)
+        for last in [[],[0,0],[None]]:
+            self.assertIsNone(window_label([[1]]*11+[last]))
+
+    def test_partial_negative_and_nonfinite_windows_rejected(self):
+        from scripts.airport52 import predictors
+        from datetime import datetime
+        for other in [[0]*5,[0]*5+[None],[0]*5+[-.03],[0]*5+[float('inf')]]:
+            self.assertIsNone(predictors(datetime(2024,8,1),[1]*6,other))
+
+    def test_agreement_group_and_separation_of_clock(self):
+        from scripts.airport52 import predictors
+        from datetime import datetime
+        x,g=predictors(datetime(2024,8,1),[1]*6,[1]*6)
+        y,h=predictors(datetime(2024,8,1),[1]*6,[0]*6)
+        self.assertEqual((g,h),(7,4))
+        self.assertEqual(x[:6],y[:6])
+        self.assertNotEqual(x[6:],y[6:])

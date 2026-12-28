@@ -77,3 +77,27 @@ class WeatherWindows(unittest.TestCase):
         self.assertEqual((g,h),(7,4))
         self.assertEqual(x[:6],y[:6])
         self.assertNotEqual(x[6:],y[6:])
+
+class WeatherReproduction52(unittest.TestCase):
+    def test_only_provider_generation_time_can_change(self):
+        from scripts.airport52 import scientific_hash
+        from scripts.accuracy52 import encode
+        def key(t, mm, latitude=12.98):
+            return scientific_hash(encode(dict(generationtime_ms=t,latitude=latitude,hourly={'rain':[mm]})).encode())
+        self.assertEqual(key(1,0),key(2.1,0))
+        self.assertNotEqual(key(1,0),key(1,1))
+        self.assertNotEqual(key(1,0),key(2,0,12.99))
+        for bad in (None, -1, '1', True):
+            with self.assertRaises(ValueError):
+                key(bad,1)
+    def test_mismatch_fails_closed_before_public_file_is_written(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from scripts import accuracy52
+        with TemporaryDirectory() as td, patch.dict(accuracy52.SOURCES,{'trial':('https://example.invalid','absent')}):
+            with patch('scripts.accuracy52.urllib.request.urlopen') as net:
+                net.return_value.__enter__.return_value.read.return_value=b'wrong data'
+                with self.assertRaises(ValueError):
+                    accuracy52.load(Path(td),'trial',True)
+            self.assertFalse((Path(td)/'trial').exists())

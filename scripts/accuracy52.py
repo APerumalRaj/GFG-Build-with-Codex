@@ -40,16 +40,24 @@ def encode(obj):
     return json.dumps(obj, separators=(',', ':'), sort_keys=True, allow_nan=False) + '\n'
 
 
-def load(raw, name, fetch):
+def load(raw, name, fetch, alternate=None):
     path = raw / name
     url, expected = SOURCES[name]
+    def check(content):
+        actual=sha256(content).hexdigest()
+        if actual == expected:
+            return
+        require(alternate is not None and alternate(content), 'Source mismatch '+name)
+        print('Verified normalized weather input',name,'raw SHA-256',actual)
     if fetch and not path.exists():
         raw.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(url, timeout=60) as stream:
             content = stream.read()
-        require(sha256(content).hexdigest() == expected, 'Unexpected upstream revision')
-        path.write_bytes(content)
-    require(sha256(path.read_bytes()).hexdigest() == expected, 'Source mismatch '+name)
+        check(content)
+        with path.open('xb') as dst:
+            dst.write(content)
+    else:
+        check(path.read_bytes())
     return path
 
 

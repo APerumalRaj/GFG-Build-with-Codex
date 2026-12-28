@@ -36,7 +36,24 @@ def predictors(start, g, e):
     return x,2*sum((a+b)/2>=v for v in (.1,1,5))+both
 
 
-def load(raw,fetch,folds):
+# Confirmed against the original raw SHA-256 identities in inputs.json.
+# Strict byte equality remains the default.
+NORMALIZED = {
+    "v4-2024-ecmwf_ifs025.json": "54e49572d841ed06f468c845d5090ef55d86326638e3cb6d536f3dbb139c15dd",
+    "v4-2024-gfs_global.json": "9583bd230ad523887d54aa53c248d12ef612ceaa55f54f5f46bbbc0577dbee9a",
+    "v4-2025-ecmwf_ifs025.json": "fdc0d2e753c3576b2b2a643d7aa653e96c00c255860e2c3e200b5b737dbb7a23",
+    "v4-2025-gfs_global.json": "4d5217555ae955d15ab830dac204d04ff31632fb5b72fe28099b75c09966b247"
+}
+
+
+def scientific_hash(content):
+    obj=json.loads(content)
+    duration=obj.pop('generationtime_ms',None)
+    lab.require(type(duration) in (int,float) and math.isfinite(duration) and duration>=0,'Invalid provider timer')
+    return sha256(lab.encode(obj).encode()).hexdigest()
+
+
+def load(raw,fetch,folds,allow_timer=False):
     lab.SOURCES[IEM]=(IEM_URL,'dd7bbed9d2c53795cc13ddee54929b3502858ac0b0d12534367414fda96addcb')
     inputs=json.loads((lab.HERE/'data/flow/inputs.json').read_bytes())
     series={'g':{},'e':{}}
@@ -44,7 +61,8 @@ def load(raw,fetch,folds):
         name=source['name']
         if name.startswith(('v4-2024-','v4-2025-')):
             lab.SOURCES[name]=(source['url'],source['sha256'])
-            path=lab.load(raw,name,fetch)
+            match=(lambda data: scientific_hash(data)==NORMALIZED[name]) if allow_timer else None
+            path=lab.load(raw,name,fetch,match)
             values=weather_file(path,'lead',name[3:7]+'-01-01')
             series[name[8]].update(values)
     limits={k:(datetime.fromisoformat(SPLITS[k][0]),datetime.fromisoformat(SPLITS[k][1])+24*HOUR) for k in folds}
@@ -117,9 +135,11 @@ if __name__=='__main__':
     parser.add_argument('raw',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--fetch',action='store_true')
+    parser.add_argument('--allow-timer-change',action='store_true',
+                        help='Permit reserialized Open-Meteo JSON with the same data except generationtime_ms')
     opt=parser.parse_args()
     if opt.stage=='fit':
-        result=fit(load(opt.raw,opt.fetch,['train','development']))
+        result=fit(load(opt.raw,opt.fetch,['train','development'],opt.allow_timer_change))
         print(result['train'],result['development']['counts'])
     else:
         freeze=lab.HERE/'data/flow/airportFit52.json'
@@ -127,7 +147,7 @@ if __name__=='__main__':
         lab.require(stamp==json.loads((lab.HERE/'data/release-inputs.sha256.json').read_bytes())['data/flow/airportFit52.json'],'Changed model')
         model=json.loads(freeze.read_bytes())
         result={'modelHash':stamp,'tests':{}}
-        for k,(rows,counts) in load(opt.raw,opt.fetch,['A','B']).items():
+        for k,(rows,counts) in load(opt.raw,opt.fetch,['A','B'],opt.allow_timer_change).items():
             result['tests'][k]=dict(counts=counts,**evaluate(rows,model))
             print(k,counts)
     with opt.output.open('x') as file:

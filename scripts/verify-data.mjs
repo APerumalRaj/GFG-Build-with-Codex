@@ -111,4 +111,33 @@ for(const k of ['A','B']){
     assert(r.brier===strict.brier&&r.hit>=strict.hit&&r.false>=strict.false)
   }
 }
+const trained=read('data/flow/levelsFit53.json')
+const study=read('data/flow/levelsTest53.json')
+assert.equal(study.fitHash,hashes['data/flow/levelsFit53.json'])
+assert.equal(Object.keys(trained).length,6)
+assert.equal(new Set(Object.values(trained).map(s=>s.weather)).size,1)
+const vector=(v,n)=>n>0?Array.isArray(v)&&v.length===3&&v.every(t=>Number.isFinite(t)&&t>=0):v===null
+for(const [id,s] of Object.entries(trained)){
+  assert(s.location.length===2&&s.location.every(Number.isFinite)&&s.km>=0&&s.km<=5)
+  assert.equal(s.n+s.bad.issue+s.bad.target+s.bad.forecast,41)
+  assert(s.n>=12&&s.changed>0&&s.changed<=s.n)
+  assert.deepEqual(s.models.map(m=>m.coef.length),[2,5])
+  for(const m of s.models){
+    assert(m.center.length===m.coef.length&&m.scale.length===m.coef.length)
+    assert(m.scale.every(positive)&&m.coef.every(Number.isFinite)&&m.center.every(Number.isFinite)&&Number.isFinite(m.constant))
+  }
+  for(const [period,days] of [['A',21],['B',82]]){
+    const f=study.periods[period],v=f.sites[id]
+    assert.equal(v.n+v.bad.issue+v.bad.target+v.bad.forecast,days)
+    assert.equal(v.n,v.rawPairs)
+    assert(v.gaugePairs<=v.n&&v.earlierKnown<=v.n&&v.heavy<=v.gaugePairs&&v.earlier<=v.earlierKnown)
+    assert(v.changed<=v.n&&vector(v.mae,v.n)&&vector(v.changedMae,v.changed)&&vector(v.heavyMae,v.heavy))
+    assert(v.interval.length===2&&v.interval.every(Number.isFinite)&&v.interval[0]<=v.interval[1])
+    assert.equal(v.events.length,f.groups.length)
+    assert.equal(v.heavy,v.events.reduce((n,x)=>n+x.pairs,0))
+    assert(v.events.every(x=>x.pairs>=x.changed&&vector(x.mae,x.pairs)))
+    assert.equal(v.groups,v.events.filter((x,j)=>x.pairs>0&&f.groups[j].complete).length)
+    assert.equal(v.passed,v.n>=12&&v.changed>=5&&v.mae[0]>0&&v.mae[2]<=.9*v.mae[0]&&v.mae[2]<=v.mae[1]&&v.interval[0]>0&&v.changedMae[2]<=v.changedMae[0])
+  }
+}
 console.log(JSON.stringify({status:'verified',files:expected.length,cells:n,surveyed:survey.links.length,transfers:survey.links.filter(l=>l.ok&&l.a!==l.b).length,outlets:survey.out.length,manifest:resolve(manifest)}))

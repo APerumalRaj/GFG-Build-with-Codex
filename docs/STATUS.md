@@ -12,3 +12,9 @@ Local acceptance achieved: 77 software tests, 29 browser workflows (including th
 
 ## CR-06 submission preparation
 Owner supplied a strict V4 independent score of 69/100 and conditional 88. This is distinct from V4.1's internal 78; no fresh independent score. Keep V4.1 unchanged as the deployed rehearsal. Address release gates in docs/evidence/RELEASE-READINESS.md and recruit genuine independent tabletop reviewers using docs/REVIEWER-TRIAL.md. Unknown dataset redistribution terms and project/storage identifiers in Git history block public push until reviewed and owner-authorized. Actual hosted CI, autonomous task execution and exact Codex settings remain unverified. No public release or contest submission.
+
+## CR-07 · V5 offline review candidate · 28 December 2026 IST
+
+The latest implementation is f8cb05d. The main view now uses named as-drawn drain routing with finite storage. Switch to inferred links or the frozen V4.1 grid model. See V5-PROTOCOL.md, V5-RESULTS.md and evidence/CHECKS.md. Verified 17 data files, 95 software tests, 32 Chromium workflows and a byte-identical clean rebuild. The original source data and historical splits stayed unchanged. The independent engine comparison covers a single steady reach only.
+
+Owner-only site remains at the previous release. No service writes, permission changes, publication or submission. Exact current Codex selector and effort unavailable. Existing public release gates in evidence/RELEASE-READINESS.md remain. Next, verify drainage continuity and the background removal assumption, freeze a fresh paired-event protocol and gather genuinely independent evidence. The original V4.1 reviewer trial remains a distinct protocol.

@@ -19,3 +19,7 @@ Input versions and attribution in data/flow/inputs.json and data/flow/SOURCES.md
 Rainfall timing, storage, soil, slope, directed drain capacity and local blockage have causal relevance to the physical exercise. Their observational availability varies. Land use and travel proxies are used only in scenario assumptions. Separate fitted features in MODEL-REGISTRY.md use before-outcome data. A verified drainage-network hydraulic model, tailwater, field levels/extent and actual site availability are higher value than additional user sliders. No new fit or ad hoc ablation uses the consumed test dates. One-variable UI sensitivity is a scenario contrast, not statistical feature ablation.
 
 Corrections retain the original attestation and subsequent private references. Evaluation uses the latest effective result and counts withdrawals as unknown. Training uses only effective results available before each new issue. Archive timestamped exports for reproducible as-of scoring. References are attestations, not authenticated field data.
+
+## V5 amendments
+
+data/flow/network.json contains 189 length joins for the original eligible reaches and 68 connection candidates with provenance. Two outlet-source conflicts are filtered at graph compilation, one from each set. The final graphs have 188 and 255 active links. SHA-256 and geometry checks in scripts/prepare-network.py apply to the pinned sources. The derivative is included in the 17-file JSON integrity manifest. See data/flow/SOURCES.md. No new outcome data or identities are ingested.

@@ -89,3 +89,20 @@ The new code preserves the numerical physical model, prior statistical weights a
 Reassessment is not official judging and remains conditional on successful private deployment verification. Do not add points for intended tests or unobserved outcomes. The 91 target is still possible only if the gaps are closed with authentic evidence. A 95 stretch would require near-complete, genuinely documented lifecycle, model settings and demonstration quality. In particular the 20-point model/effort category cannot be recovered by inventing screenshots, or by adding statistical models to the product. Preserve settings for future genuine work. Do not use prior failed holdouts to obtain a more attractive accuracy number.
 
 Next priorities: (1) authentic per-task model/effort selection records and public-safe GitHub submission readiness (owner approval), (2) observed hosted automation and real CI result, (3) independent stakeholder usability review and measured task completion, (4) new matched field observations and hydraulic validation under the prospective protocol. Given the 4 January target, prioritize the evidence that can actually be verified and complete the rehearsable demo. Never imply these actions have already occurred.
+
+## V5 local release review · CR-07
+
+28 December 2026 IST. Frozen implementation f8cb05db1d445d7fd0de5b284a0967586ce3c422. Internal review by the developer using the [organizer weights](https://www.geeksforgeeks.org/build-with-codex-access-code). No independent V5 judge or organizer result. The V4.1 subcriterion awards above are retained. The controlled comparison and source integrity work strengthen the evidence for those marks. They leave the main unmet criteria open.
+
+| Category | Max | Current | Change vs V4.1 | Conditional | Evidence and confidence |
+|---|---:|---:|---:|---:|---|
+| Lifecycle | 30 | 27 | 0 | 28 | High for local plan, red/green sequence, UI correction, package and checks. Hosted CI and independent automation still unverified. |
+| Codex capabilities | 25 | 24 | 0 | 24 | High for source review, pinned preprocessing, model reference, tests, browser and Git. Partial session coverage. |
+| Model and effort | 20 | 6 | 0 | 14 | Low for configuration. Earlier model-family evidence only. No credit for assumed historic effort, owner preferences or switching. |
+| Working result | 15 | 13 | 0 | 14 | High for 95 + 32, data reproduction and clean rebuild. Low for true hydraulic skill. |
+| Problem and originality | 10 | 8 | 0 | 9 | Decision tradeoffs shown on identical inputs. No evidence of a real decision maker improving. |
+| Total | 100 | 78 | 0 | 89 | Internal estimate with the same scoring convention. |
+
+The conditional case requires new verified settings evidence, independent usability results and successful automation. It assumes less recovery of missing configuration proof than the old 91 target. It is neither a guarantee nor a ceiling. The earlier independent 69 applied to V4. There is no verified 90+ score.
+
+**Ready for owner review. Hold submission.** Highest priorities before the target date are to confirm the personal deadline and publication rights, capture authentic model settings during remaining consequential work, verify a public-safe repository and hosted CI after authorization, complete an independent user trial, and obtain prospective sensor/field comparisons with a defensible baseline. Preserve genuine history, evidence pack, AGENTS.md and the runnable offline release. Keep the forecast service and private history out of the public package. No assumed result for any of these pending items.

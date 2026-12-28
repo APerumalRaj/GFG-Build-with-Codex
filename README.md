@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V4.1
+## Run V5
 
-Open CrisisRoute-V4.1.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -18,14 +18,17 @@ Open dist/index.html after building, or use the development URL. Install Chromiu
 
 ## Two-minute review
 
-1. Start at H+3 in the six-hour storm. Inspect Drains for arrows, excluded reaches and outlets. Switch to Access and check who cannot reach a centre. Select a map cell to test a report or road closure.
-2. Open Compare assumptions and see which piece of evidence would change the decision most. Test removing the Vijaynagar blockage and pumping 500 L/s. The default gap changes from 3,056 to 2,477 requests. Neither is an observed count.
-3. Review area assignments and compare school and office travel reductions. Change relief, capacity and drainage assumptions in Inputs. Briefing downloads a draft with the exact controls.
-4. In Validation, reveal a real two-hour channel change. Compare the errors with simple baselines. Forecast log stores dated weather pairs and learns only from verified checkpoint outcomes. Load tomorrow uses the first successful paired forecast for that local date. A later model estimate is kept separate from ground truth.
+1. Keep the 120 mm storm at H+3. Open **Compare drainage**. As drawn gives 2,846 unmatched requests. Adding 67 hypothetical links gives 2,792 and changes 24 individual road exclusions. The original V4.1 option reproduces 3,056. Verify the assumed background drainage first. Setting it to zero in the as-drawn case gives 4,203 unmatched.
+2. In **Drains**, choose **Locate highest return** to see where the downstream network needs checking. Follow another branch or select a reach from the list. Choose **Access** to inspect mapped exclusions. A missing continuation cannot establish flooding or safety.
+3. Reset the drill and compare assumptions. In the V5 as-drawn scenario, clearing the assumed Vijaynagar blockage and pumping at 500 L/s from the start changes the gap from 2,846 to 2,372. Both are simulated.
+4. Review area assignments and compare school and office travel reductions. Change relief, capacity and drainage assumptions in Inputs. Briefing downloads a draft with the exact controls.
+5. In Validation, reveal a real two-hour channel change. Compare the errors with simple baselines. Forecast log stores dated weather pairs and learns only from verified checkpoint outcomes. Load tomorrow uses the first successful paired forecast for that local date. A later model estimate is kept separate from ground truth.
 
-V4.1 adds provenance references, date and book-integrity gates, and append-only outcome correction or withdrawal. Frozen old predictions and numerical model files are preserved. See [current status](docs/STATUS.md) and the [competition audit](docs/evidence/SCORECARD.md).
+Read the [V5 scenario report and numerical checks](docs/V5-RESULTS.md) and [frozen protocol](docs/V5-PROTOCOL.md). The named drain network stores water in individual reaches. The daily book continues to issue and replay V4.1 to keep the record comparable. Switch to V5 on the same weather to try a new scenario. No score or observation changes when switching models.
 
-Read the [validation report](docs/FLOW-RESULTS.md), [daily procedure](docs/DAILY.md) and [source credits](data/flow/SOURCES.md). This is not an alerting or routing authority. Never use the server's shared service boundary on a public site.
+V4.1 introduced provenance references, date and book-integrity gates, and append-only outcome correction or withdrawal. Frozen old predictions and numerical model files are preserved. See [current status](docs/STATUS.md) and the [competition audit](docs/evidence/SCORECARD.md).
+
+Read the [earlier model validation report](docs/FLOW-RESULTS.md), [daily procedure](docs/DAILY.md) and [source credits](data/flow/SOURCES.md). This is not an alerting or routing authority. Never use the server's shared service boundary on a public site.
 
 ## Earlier builds
 

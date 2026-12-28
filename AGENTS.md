@@ -56,3 +56,9 @@ For **Export evidence**, use only the reviewed records actually available. If th
 Before any project task, read CODEX_COMPETITION_PLAYBOOK.md, the latest project status/plan, relevant source and tests, and the last verified evidence index. Follow its preflight, validation, evidence and evaluation gates. If the task is evaluation-only, perform a read-only audit and do not edit the product. Do not proceed on the basis of memory alone. Preserve private evidence rules; do not change repository visibility or submit without owner approval.
 
 Current navigation: docs/STATUS.md, docs/evidence/INDEX.md, docs/evidence/SCORECARD.md, docs/MODEL-REGISTRY.md and docs/FLOW-RESULTS.md. Read the scope and actual observed settings; unknown telemetry must stay unknown.
+
+## Prototype 0.5 verification · 28 December 2026
+
+- Keep all earlier project and competition instructions. Start with the playbook and current status. Read docs/V5-PROTOCOL.md and docs/V5-RESULTS.md for the hydraulic assumptions, acceptance and replication steps. The default is V5 as drawn. The inferred network is a separately labelled scenario. Never silently promote either to the dated book. Keep the V4.1 daily issue fixture stable.
+- Verify with Node 24, npm ci --no-audit --no-fund and npm run check with Chromium. Use node scripts/validate-artifact.mjs --offline for the portable package. Run the optional isolated SWMM check per the results document after changing drain calculations. Preserve the prior protocol, historical holdouts, model register and source credits.
+- With 120 mm over six hours, H+3 should give 2,846 unmatched as drawn, 2,792 with inferred links and 3,056 in V4.1. Check that 24 road segments change exclusion status between V5 maps. Never infer real clearance or street flooding from these exercises. Keep the owner-only site and records separate from portable releases.

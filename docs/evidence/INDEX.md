@@ -21,3 +21,14 @@ All entries refer to public-safe paths or private records delivered separately. 
 | CR06-S1 | Test/Ship | scripts/validate-artifact.mjs --offline, local private portable-check/retry logs | Clean portable build, 77 tests + 29 browser workflows, unchanged offline artifact SHA; missing browser initial setup corrected; malformed HTML rejected | No deployed change or hosted CI run |
 
 Prior evidence archive manifest verified in recovered files. Private supplement contains check logs and actual times, not imagined telemetry. See docs/MODEL-REGISTRY.md for expected model record.
+
+## V5 · CR-07 · 28 December 2026 IST
+
+| ID | Stage and rubric | Verification and evidence | Limit |
+|---|---|---|---|
+| CR07-U/P | Understand, Plan · lifecycle, problem | 956f154 to f5f7a64, V5-PROTOCOL.md, prior drainage audit, pinned geometry | No independent planning interview |
+| CR07-B/T | Build, Test · engineering, Codex | 44b0d44, scripts/prepare-network.py, src/flow/drainage.ts, tests/hydraulics.test.ts, private red.log and green2.log | Assumed inlet, blocked outlets and missing downstream links |
+| CR07-R | Review · scientific reliability | f8cb05d, scripts/v5-experiment.ts, scripts/v5-reference.py, V5-RESULTS.md, private experiment.json and reference.log | Synthetic steady benchmark only |
+| CR07-UI | Build, Review · usefulness | f8cb05d, Atlas, DrainPanel and flow.spec.ts, private browser1.log and briefing-retry.log | One first-run test failure corrected, mobile emulation |
+| CR07-S | Ship, Automate · engineering | f8cb05d, CHECKS.md, private full.log and clean.log, offline SHA-256 and release receipt | Local 95 + 32, no V5 deployment or hosted Actions |
+| CR07-D | Document · model discipline | V5-RESULTS.md, MODEL-REGISTRY.md, private partial session and selected visible turns | Exact model selector, effort and tokens unavailable |

@@ -1,0 +1,48 @@
+{
+  "amb.json": {
+    "normalized": "d289fd55cd64e483d6d4afaf20acfe7ef35fe38fb175ad6b7a2fd5a22c1013ea",
+    "sha256": "5954d466a551cd064ef57bf13ffe80defd326da91d6527ce097fe955984a6716",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.10294&longitude=80.14945&start_date=2025-09-01&end_date=2026-02-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "awlr_44.parquet": {
+    "sha256": "d7820caa790755a967b0d2fbdaed6900aca2c5666cb6b3113edb3fc67de161db",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/stations/awlr_44.parquet"
+  },
+  "awlr_waterlevel.parquet": {
+    "sha256": "291db4de0b4ea34615b795da1c92e342d60ee4d194a6f39a9c5e2031867e9f3a",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/data/awlr_waterlevel.parquet"
+  },
+  "gan.json": {
+    "normalized": "eeaeb2356951ac54bc9901ddd3435ad0f51edea4ae7cae9c3106cbb3eb1433f5",
+    "sha256": "2efda5650ff4eccd8c84e9abf137c1f143c26d1c3286ebdf3f2404613ea86ec0",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.109278&longitude=80.259778&start_date=2025-09-01&end_date=2026-02-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "kor.json": {
+    "normalized": "67b8339c25577d0088aee805d27990d5d957f00871662c81323fbde377fb1f33",
+    "sha256": "555e4d94b2de3261e76cbd88790fd5c238f3f34c155b521a496de516211fcd6e",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.118818&longitude=80.185283&start_date=2025-09-01&end_date=2026-02-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "mgr.json": {
+    "normalized": "eeaeb2356951ac54bc9901ddd3435ad0f51edea4ae7cae9c3106cbb3eb1433f5",
+    "sha256": "05340b93fcf7fb915bf54bbf56c4e8c9ab9368d51953865901769bd8202bee6c",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.026415&longitude=80.207704&start_date=2025-09-01&end_date=2026-02-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "pad.json": {
+    "normalized": "67b8339c25577d0088aee805d27990d5d957f00871662c81323fbde377fb1f33",
+    "sha256": "d9950a7f7f8c0242301ce9d76e1059ce34f3d1428bfc5cf9081208257afe7cc0",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.07482&longitude=80.19044&start_date=2025-09-01&end_date=2026-02-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "srg.parquet": {
+    "sha256": "680d5a3514c23953e2a796b7eef21f48340522323cc80e385e8fae3941fa83e3",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/stations/srg.parquet"
+  },
+  "srg_rain.parquet": {
+    "sha256": "f9bbbf4395581b2f7a546c1d1a0ba3798d6f9ab4e8f5863c513c6e9059e4f903",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/data/srg_rain.parquet"
+  },
+  "vil.json": {
+    "normalized": "67b8339c25577d0088aee805d27990d5d957f00871662c81323fbde377fb1f33",
+    "sha256": "fdb76df5b1abdfa8f4287915c65d7d8eb43907994f7a05178f51930e1ef1d725",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.11036&longitude=80.20657&start_date=2025-09-01&end_date=2026-02-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  }
+}

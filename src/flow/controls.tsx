@@ -83,7 +83,7 @@ export function Settings({ s, edit, close }: Editor & { close: () => void }) {
       {!s.feed && (
         <div className="fFields">
           {field('Prior 48 h mm', s.prior, 1000, (v) => edit({ prior: v }))}
-          {field('Burst strength', s.delayPeak, 9, (v) => edit({ delayPeak: v }))}
+          {!s.replay && field('Burst strength', s.delayPeak, 9, (v) => edit({ delayPeak: v }))}
         </div>
       )}
       {sections.map(([title, note, fields]) => (

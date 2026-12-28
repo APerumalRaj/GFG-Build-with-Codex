@@ -56,7 +56,8 @@ import Atlas from './Atlas'
 import { field, Settings, download, type Editor } from './controls'
 import { DrainPanel } from './DrainPanel'
 import './flow.css'
-const nav = ['Simulation', 'Forecast log', 'Validation']
+import { Review } from './Review'
+const nav = ['Simulation', 'Forecast log', 'Validation', 'Decision review']
 const storage = 'velachery-forecast-book-v1'
 const hosted = location.protocol === 'https:' && !import.meta.env.DEV
 async function get(url: string, options?: RequestInit) {
@@ -469,7 +470,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V5</sup>
+            CrisisRoute <sup>V5.1</sup>
           </div>
           <nav>
             {nav.map((v, i) => (
@@ -498,7 +499,15 @@ export default function Flow() {
             {message}
           </div>
         )}
-        {page === 2 ? (
+        {page === 3 ? (
+          <Review
+            load={(scenario) => {
+              change(scenario)
+              jump(19)
+              tab(0)
+            }}
+          />
+        ) : page === 2 ? (
           <Validation />
         ) : page === 1 ? (
           <Records
@@ -546,15 +555,39 @@ export default function Flow() {
                 </button>
               </div>
             </div>
+            {s.replay?.notice && (
+              <div className="fWarn" role="status">
+                <ShieldAlert />
+                {s.replay.notice}
+              </div>
+            )}
             <div className="fCard fScenario">
               <div className="fRain">
                 <CloudRain />
                 <div>
-                  <b>{s.feed ? s.feed.day + ' IST' : 'Manual storm'}</b>
-                  <p>{s.feed ? '48 h input · Open-Meteo' : 'Rain over the study area'}</p>
+                  <b>{s.replay ? s.replay.label : s.feed ? s.feed.day + ' IST' : 'Manual storm'}</b>
+                  <p>
+                    {s.replay
+                      ? 'Start ' + s.replay.start + ' IST · editable exercise'
+                      : s.feed
+                        ? '48 h input · Open-Meteo'
+                        : 'Rain over the study area'}
+                  </p>
                 </div>
               </div>
-              {s.feed ? (
+              {s.replay ? (
+                <>
+                  <b>{round(sum(sim.rain.slice(0, 19)))} mm through H+19</b>
+                  <button
+                    onClick={() => {
+                      change(defaults())
+                      jump(3)
+                    }}
+                  >
+                    Use manual
+                  </button>
+                </>
+              ) : s.feed ? (
                 <>
                   <select
                     aria-label="Weather model"

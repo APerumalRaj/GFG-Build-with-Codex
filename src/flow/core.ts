@@ -65,7 +65,7 @@ export const defaults = (drainMode: DrainMode = 'survey') => ({
   closed: [] as number[],
   override: Array(8).fill(-1) as number[],
   feed: null as Forecast | null,
-  replay: null as null | { label: string; start: string; rain: number[] },
+  replay: null as null | { label: string; start: string; rain: number[]; notice?: string },
   method: 'mean' as 'mean' | 'gfs' | 'ecmwf',
 })
 export type Setup = ReturnType<typeof defaults>
@@ -447,6 +447,7 @@ export function bulletin(s: Setup, r: Assessment) {
           : 'Manual exercise') +
       ' · ' +
       modeLabels[s.drainMode],
+    ...(s.replay?.notice ? [s.replay.notice] : []),
     ...(d && s.drainMode !== 'legacy'
       ? [
           'Drainage through H+' +

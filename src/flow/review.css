@@ -1,0 +1,299 @@
+.flow .rv,
+.flow .rv label {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.flow .rv label {
+  gap: 5px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 12px;
+}
+.flow .rv input[type='date'] {
+  font: inherit;
+  border: 1px solid #cad8dd;
+  border-radius: 9px;
+  color: var(--navy);
+  padding: 8px 12px;
+  min-height: 40px;
+  background: white;
+  min-width: 0;
+}
+.rv .fCap {
+  margin-bottom: 7px;
+}
+.flow .rv a {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.flow .rv a svg {
+  width: 14px;
+  height: 14px;
+}
+.rvSummary,
+.rvChoices,
+.rvScenario,
+.rvAudit,
+.rvPeriods,
+.rvBand,
+.rvSensors {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rvSummary {
+  background: var(--edge);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  gap: 1px;
+  overflow: hidden;
+}
+.rvSummary > div {
+  padding: 21px;
+  background: white;
+}
+.rvSummary > div:first-child {
+  background: #ecf5f5;
+}
+.rvSummary > div b {
+  font-size: 13px;
+}
+.rvSummary .rvCaution {
+  background: #fff5e1;
+}
+.rvCaution .fCap,
+.rvCaution h2,
+.rvCaution strong {
+  color: #824713;
+}
+.rvCaution strong {
+  font-size: 13px;
+  display: block;
+  margin-top: 8px;
+}
+.rvLesson {
+  display: flex;
+  gap: 15px;
+  background: var(--navy);
+  border-radius: 14px;
+  color: #fff;
+  padding: 20px;
+}
+.flow .rvLesson svg {
+  color: #9aebd6;
+  width: 22px;
+  height: 22px;
+}
+.flow .rvLesson p {
+  color: #d3e5eb;
+  margin: 5px 0;
+}
+.rvLesson strong {
+  color: #9aebd6;
+  font-weight: 650;
+  font-size: 13px;
+}
+.rvChoices,
+.rvPeriods,
+.rvBand,
+.rvSensors {
+  margin: 16px 0;
+}
+.rvChoices article,
+.rvPeriods > div,
+.rvAudit > div + div,
+.rvSensors article {
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  padding: 16px;
+  background: #f8fafb;
+}
+.rvChoices .rvBest {
+  border-color: #76b9b0;
+  background: #eff9f7;
+}
+.rvChoices dl {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.rvChoices dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 5px 0;
+}
+.rvChoices dt {
+  color: var(--muted);
+}
+.rvChoices dd {
+  font-weight: 700;
+  margin: 0;
+}
+.flow .rv .rvWarning {
+  border-left: 3px solid #d89049;
+  padding: 7px 14px;
+  background: #fff7e7;
+  color: #723e11;
+}
+.rvScenario {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+  margin-top: 17px;
+}
+.rvAudit {
+  grid-template-columns: 1.8fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.rvPeriods {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rvPeriods h3 {
+  font-size: 22px;
+  letter-spacing: -0.3px;
+}
+.rvPeriods b {
+  color: var(--teal);
+  font-size: 13px;
+}
+.rvSensors,
+.rvBand {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rvBand {
+  background: var(--navy);
+  color: #d5e6eb;
+  padding: 21px;
+  border-radius: 12px;
+  font-size: 13px;
+  gap: 16px;
+}
+.rvBand b {
+  display: block;
+  font: 750 clamp(18px, 2vw, 25px) Manrope;
+  color: white;
+  margin-top: 3px;
+}
+.rvBand > div:last-child b {
+  color: #92e3ce;
+}
+.rvLight {
+  background: #edf6f5;
+  color: var(--muted);
+}
+.rvLight b,
+.rvLight > div:last-child b {
+  color: var(--teal);
+}
+.rvSensors article > div {
+  border-top: 1px solid var(--edge);
+  padding: 3px 0;
+}
+.rvSensors article h3 {
+  overflow-wrap: anywhere;
+}
+.rv details {
+  padding-top: 10px;
+}
+.rv summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--teal);
+  font-size: 13px;
+}
+.flow .rv .fPill {
+  white-space: normal;
+}
+.flow .rv :is(a, button, select, summary, input):focus-visible {
+  outline: 3px solid #1d728c;
+  outline-offset: 2px;
+}
+@media (max-width: 990px) {
+  .flow header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .flow header .fWrap {
+    padding-top: 11px;
+    gap: 3px;
+  }
+  .flow header nav button,
+  .flow header nav button[aria-pressed='true'],
+  .flow header nav button:not(:disabled):hover {
+    height: 44px;
+    padding: 0 5px;
+    font-size: 13px;
+  }
+  .rvSensors,
+  .rvBand {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rvSummary > div {
+    padding: 16px;
+  }
+  .rvScenario {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .rvChoices,
+  .rvSummary,
+  .rvAudit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rvAudit {
+    gap: 13px;
+  }
+  .rvChoices dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+}
+@media (max-width: 580px) {
+  .rvPeriods,
+  .rvScenario,
+  .rvSensors,
+  .rvChoices dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rvBand,
+  .rvLesson {
+    padding: 15px;
+  }
+  .flow .rv .fRow {
+    gap: 6px;
+  }
+  .flow .rv button {
+    white-space: normal;
+    padding: 7px 10px;
+  }
+  .flow .rv select {
+    width: 100%;
+    padding-left: 6px;
+  }
+}
+@media (max-width: 475px) {
+  .flow header nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 5px;
+  }
+  .flow .fScenario .fRain {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .flow .rv .fTitle .fRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}

@@ -179,6 +179,34 @@ export function review(trials: Trial[], limit: number, reported: number | null, 
         : choice.preferred === reported
           ? 'Consistent with the exercise rule'
           : 'Review an alternative'
+  const delta = (key: keyof Plan) => {
+    if (reported === null || choice.preferred === null) return null
+    const preference = choice.preferred
+    const diffs = trials.map((t) => t.plans[preference][key] - t.plans[reported][key])
+    return [Math.min(...diffs), Math.max(...diffs)]
+  }
+  const describeDelta = (key: keyof Plan, metric: string) => {
+    const [lo, hi] = delta(key)!
+    if (lo === 0 && hi === 0) return 'no change in ' + metric
+    if (hi <= 0) return range([-hi, -lo]) + ' fewer ' + metric
+    if (lo >= 0) return range([lo, hi]) + ' more ' + metric
+    return metric + ' changing by ' + lo + ' to +' + hi
+  }
+  const tradeoff =
+    reported === null || choice.preferred === null
+      ? 'No matched plan comparison available.'
+      : reported === choice.preferred
+        ? 'The traffic test selected the reported plan. The comparison cannot establish its effect.'
+        : 'Relative to the reported plan, the traffic choice would mean ' +
+          describeDelta('removed', 'cancelled trips') +
+          ', ' +
+          describeDelta('over', 'overloaded segments') +
+          ' and ' +
+          describeDelta('stranded', 'trips without a route') +
+          ' in this exercise.'
+  const notice = veto
+    ? 'Original replay withheld. The model missed reported waterlogging in AGS Colony. Do not infer safe access.'
+    : 'Original replay lacks matching local observations or complete evidence of actual journeys. No safe access is established.'
   const lesson = veto
     ? 'Withhold the traffic result. Check school approaches and water levels with independent, time-stamped field reports before relying on a low forecast. Review initial water storage and missed rain.'
     : reported === null
@@ -191,6 +219,8 @@ export function review(trials: Trial[], limit: number, reported: number | null, 
   return {
     ...choice,
     flags,
+    tradeoff,
+    notice,
     veto,
     status,
     lesson,
@@ -272,9 +302,11 @@ export function exportReview(item: (typeof cases)[number], trials: Trial[], limi
     'Archive · 12 variants, two forecasts and their mean across two drain maps and two background allowances.',
     ...r.options.map(describe),
     'Model screen before later evidence · ' + optionName(r.preferred),
+    r.tradeoff,
+    r.notice,
     'Evidence check · ' + r.status + '. ' + item.outcome,
     'Improvement · ' + r.lesson,
-    '1 Dec 2015 · CAG, chapter 6, section 6.4.1. First state contact on 1 December against a three-day notice benchmark. Calendar shortfall ' +
+    '1 Dec 2015 · CAG, chapter 6, section 6.4.1. State contact with the NDRF director on 1 December against a three-day notice benchmark. Calendar shortfall ' +
       audit.shortfall +
       ' days relative to 1 December. Prepare earlier notice and confirm receipt. Deployment time and prevented harm unresolved.',
     auditSource,

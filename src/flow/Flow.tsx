@@ -49,6 +49,7 @@ import {
   type Log,
   type Issue,
 } from './learn'
+import { readBook } from './book'
 import { Validation, Records } from './Records'
 import Atlas from './Atlas'
 import { field, Settings, download, type Editor } from './controls'
@@ -341,19 +342,22 @@ export default function Flow() {
     [open, settings] = useState(false)
   const [log, update] = useState<Log>(empty),
     [busy, wait] = useState(false),
-    [message, say] = useState('')
+    [message, say] = useState(''),
+    [bookWarning, warnBook] = useState('')
   const edit = (v: Partial<Setup>) => change((old) => ({ ...old, ...v }))
   useEffect(() => {
     if (hosted)
       get('/api/log')
-        .then((x) => update(x.log))
-        .catch(() => say('Could not retrieve the site log. The simulation is still available.'))
+        .then((x) => update(readBook(x.log)))
+        .catch(() =>
+          warnBook('Could not retrieve the site log. Record status is unknown. The simulation is still available.'),
+        )
     else
       try {
         const str = localStorage.getItem(storage)
-        if (str) update(JSON.parse(str))
+        if (str) update(readBook(JSON.parse(str)))
       } catch {
-        say('Local records unavailable. The simulation remains available.')
+        warnBook('Local records unavailable. Record status is unknown. The simulation remains available.')
       }
   }, [])
   const sim = useMemo(() => run(s), [s]),
@@ -388,9 +392,11 @@ export default function Flow() {
           headers: { 'x-flow': '1', 'Content-Type': 'application/json' },
           body: JSON.stringify(body || {}),
         })
-        a = ret.log
+        a = readBook(ret.log)
         msg = ret.issues.join('. ')
       } else {
+        const persisted = localStorage.getItem(storage)
+        if (persisted) a = readBook(JSON.parse(persisted))
         if (body) a = verify(a, body, now)
         else {
           if (a.issues.some((i) => i.f.day < localDay(now) && !a.proxies.some((p) => p.day === i.f.day)))
@@ -409,9 +415,15 @@ export default function Flow() {
               msg += ' A complete paired forecast could not be retrieved.'
             }
         }
+        if (localDay(Date.now()) !== localDay(now)) throw Error('Local date changed. Retry.')
+        readBook(a)
+        // If another tab changed the book during a network request, do not overwrite it.
+        if (localStorage.getItem(storage) !== persisted)
+          throw Error('Another browser tab saved a record. Reload and retry.')
         localStorage.setItem(storage, JSON.stringify(a))
       }
       update(a)
+      warnBook('')
       const target = a.issues.find((i) => i.f.day === day)
       if (show && target) replay(target)
       say(
@@ -427,6 +439,8 @@ export default function Flow() {
       return true
     } catch (e) {
       say('Could not save. ' + (e as Error).message)
+      if ((e as Error).message.includes('integrity') || (e as Error).name === 'SyntaxError')
+        warnBook('Forecast records unavailable. Existing stored data was preserved.')
       return false
     } finally {
       wait(false)
@@ -459,6 +473,11 @@ export default function Flow() {
           <ShieldAlert />
           {WARNING}
         </div>
+        {bookWarning && (
+          <div className="fNote" role="alert">
+            {bookWarning}
+          </div>
+        )}
         {message && (
           <div className="fNote" role="status">
             {message}
@@ -469,6 +488,7 @@ export default function Flow() {
         ) : page === 1 ? (
           <Records
             log={log}
+            unavailable={!!bookWarning}
             hosted={hosted}
             write={(body) => save(body)}
             loading={busy}

@@ -798,3 +798,14 @@
     padding: 0 13px 15px;
   }
 }
+
+.flow .fFields input[type='text'] {
+  font: inherit;
+  min-height: 38px;
+  border: 1px solid #cad8dd;
+  border-radius: 9px;
+  padding: 7px 10px;
+  min-width: 0;
+  background: white;
+  color: #193e4b;
+}

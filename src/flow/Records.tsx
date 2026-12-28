@@ -4,6 +4,7 @@ import { WARNING } from '../engine'
 import { areas, fmt } from './core'
 import { coords } from '../pilot/model'
 import { channel, localDay, learn, scores, sum, round, type Log, type Issue } from './learn'
+import { validEvidence, type Evidence } from './book'
 import { download } from './controls'
 import dev from '../../data/flow/develop.json'
 import test from '../../data/flow/final.json'
@@ -18,6 +19,7 @@ export function Records({
   write,
   load,
   hosted,
+  unavailable,
 }: {
   log: Log
   refresh: () => void
@@ -25,11 +27,15 @@ export function Records({
   write: (body: object) => Promise<boolean>
   load: (i: Issue) => void
   hosted: boolean
+  unavailable: boolean
 }) {
   const [choice, pick] = useState(''),
     [area, focus] = useState(5),
     [val, set] = useState(''),
-    [confirmed, confirm] = useState(false)
+    [confirmed, confirm] = useState(false),
+    [source, setSource] = useState<'field' | 'official'>('field'),
+    [ref, setRef] = useState('')
+  const evidence: Evidence = { kind: area === -1 ? 'gauge' : source, ref }
   const today = localDay(Date.now()),
     i = log.issues.find((j) => j.f.day === choice) ?? log.issues.at(-1)
   const { counts } = learn(log, Date.now()),
@@ -38,6 +44,8 @@ export function Records({
   const proxy = log.proxies.find((l) => l.day === i?.f.day)
   function reset() {
     set('')
+    setRef('')
+    setSource('field')
     confirm(false)
   }
   return (
@@ -210,7 +218,14 @@ export function Records({
                   </select>
                   {area !== -1 && <span>{coords(areas[area].pt)}</span>}
                   {observed(area) ? (
-                    <b>Recorded · locked</b>
+                    <div>
+                      <b>Recorded · locked</b>
+                      <p>
+                        {observed(area)?.evidence
+                          ? observed(area)!.evidence!.kind + ' · ' + observed(area)!.evidence!.ref
+                          : 'Earlier attestation · evidence reference unavailable'}
+                      </p>
+                    </div>
                   ) : area === -1 ? (
                     <input
                       aria-label="Station total mm"
@@ -241,15 +256,54 @@ export function Records({
                 </div>
                 {!observed(area) && (
                   <>
+                    <p>
+                      Use an opaque ID for the underlying private record, such as CHECK-001. Keep supporting
+                      material outside the site. Avoid names, addresses or personal information. This is an owner
+                      attestation.
+                    </p>
+                    <div className="fFields">
+                      {area !== -1 && (
+                        <label>
+                          Evidence source
+                          <select
+                            aria-label="Evidence source"
+                            value={source}
+                            onChange={(e) => {
+                              setSource(e.target.value as 'field' | 'official')
+                              confirm(false)
+                            }}
+                          >
+                            <option value="field">Field observation</option>
+                            <option value="official">Official report</option>
+                          </select>
+                        </label>
+                      )}
+                      <label>
+                        Evidence ID
+                        <input
+                          aria-label="Evidence ID"
+                          type="text"
+                          maxLength={48}
+                          value={ref}
+                          placeholder="CHECK-001"
+                          onChange={(e) => {
+                            setRef(e.target.value)
+                            confirm(false)
+                          }}
+                        />
+                      </label>
+                    </div>
                     <label className="fInline">
                       <input type="checkbox" checked={confirmed} onChange={(e) => confirm(e.target.checked)} />I
                       checked the source, location and date. This will permanently lock the result.
                     </label>
                     <button
                       className="fPrimary"
-                      disabled={loading || !confirmed || !val || +val < 0 || +val > 1500}
+                      disabled={
+                        loading || !confirmed || !validEvidence(evidence, area) || !val || +val < 0 || +val > 1500
+                      }
                       onClick={async () => {
-                        if (await write({ day: i.f.day, area, value: +val, confirmed })) reset()
+                        if (await write({ day: i.f.day, area, value: +val, confirmed, evidence })) reset()
                       }}
                     >
                       Save verified outcome
@@ -262,8 +316,12 @@ export function Records({
         </>
       ) : (
         <div className="fCard">
-          <h2>No forecast saved here yet</h2>
-          <p>Save tomorrow’s paired weather input first. A manual storm never becomes a forecast record.</p>
+          <h2>{unavailable ? 'Forecast availability unknown' : 'No forecast saved here yet'}</h2>
+          <p>
+            {unavailable
+              ? 'Resolve the storage or connection issue before adding observations. Existing records are preserved.'
+              : 'Save tomorrow’s paired weather input first. A manual storm never becomes a forecast record.'}
+          </p>
         </div>
       )}
     </>

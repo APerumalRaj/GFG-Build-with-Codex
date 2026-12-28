@@ -1,6 +1,6 @@
 {
   "name": "crisisroute",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build && node scripts/worker.mjs",
     "test": "vitest run tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts",
     "test:browser": "playwright test",
-    "check": "npm test && npm run build && npm run test:browser"
+    "check": "npm run verify:data && npm test && npm run build && npm run test:browser",
+    "verify:data": "node scripts/verify-data.mjs"
   },
   "dependencies": {
     "react": "19.2.3",

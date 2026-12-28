@@ -1,4 +1,5 @@
 import { empty, verify, forecast, issue, compare, proxy, paired, localDay, dayMs, type Log } from './learn'
+import { readBook } from './book'
 import { WARNING } from '../engine'
 declare const __HTML__: string
 export interface Bucket {
@@ -13,7 +14,11 @@ async function read(url: string) {
   if (!r.ok) throw Error('Weather unavailable')
   return r.json()
 }
-export async function handle(req: Request, bucket: Bucket, now = Date.now()) {
+export async function handle(req: Request, bucket: Bucket, time: number | (() => number) = Date.now) {
+  const clock = typeof time === 'function' ? time : () => time
+  const now = clock()
+  const rollover = () => localDay(clock()) !== localDay(now)
+  const retry = () => respond({ error: 'Local date changed. Retry to save the next day.' }, 409)
   const { pathname: path, origin } = new URL(req.url)
   if (path === '/' || path === '/index.html') {
     const stream = new Blob([Uint8Array.from(atob(__HTML__), (c) => c.charCodeAt(0))])
@@ -32,7 +37,12 @@ export async function handle(req: Request, bucket: Bucket, now = Date.now()) {
   )
     return respond({ error: 'Invalid request' }, 403)
   const stored = await bucket.get(file)
-  let log = stored ? await stored.json() : empty()
+  let log: Log
+  try {
+    log = stored ? readBook(await stored.json()) : empty()
+  } catch {
+    return respond({ error: 'Forecast book failed integrity checks. Existing records preserved.' }, 503)
+  }
   if (view) return respond({ log })
   const body = await req.text()
   if (body.length > 50000) return respond({ error: 'Too large' }, 413)
@@ -46,7 +56,8 @@ export async function handle(req: Request, bucket: Bucket, now = Date.now()) {
     issues: string[] = []
   if (path === '/api/verify') {
     try {
-      log = verify(log, obj, now)
+      if (rollover()) return retry()
+      log = verify(log, obj, clock())
     } catch (e) {
       return respond({ error: (e as Error).message }, 422)
     }
@@ -62,7 +73,9 @@ export async function handle(req: Request, bucket: Bucket, now = Date.now()) {
     )
     if (needs)
       try {
-        log = compare(log, relay && obj.past ? obj.past : await read(proxy), now)
+        const raw = relay && obj.past ? obj.past : await read(proxy)
+        if (rollover()) return retry()
+        log = compare(log, raw, clock())
         if (
           log.issues.some(
             (i) =>
@@ -77,14 +90,16 @@ export async function handle(req: Request, bucket: Bucket, now = Date.now()) {
       }
     if (!log.issues.some((i) => i.f.day === tomorrow))
       try {
-        const f = forecast(relay && obj.future ? obj.future : await read(paired), now)
-        if (localDay(Date.now()) !== localDay(now) && Math.abs(Date.now() - now) < 60000)
-          throw Error('Retry at date change')
+        const raw = relay && obj.future ? obj.future : await read(paired)
+        if (rollover()) return retry()
+        const f = forecast(raw, clock())
         log.issues.push({ ...issue(log, f), ...{ source: relay && obj.future ? 'relayed' : 'direct' } })
       } catch {
         issues.push('No complete forecast for tomorrow')
       }
   }
+  if (rollover()) return retry()
+  readBook(log)
   const changed = before !== JSON.stringify(log)
   if (changed) {
     const ok = await bucket.put(file, JSON.stringify(log), {

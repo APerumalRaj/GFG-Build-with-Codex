@@ -2,6 +2,7 @@ import { defaults, run, areas, version, cellZones, survey, clamp } from './core'
 import { weather, localDay, round, sum, url, type Forecast } from '../district/weather'
 import { grid } from '../pilot/model'
 import weights from '../../data/flow/final.json'
+import { validEvidence, type Evidence } from './book'
 export { weather, localDay, round, sum }
 export const dayMs = 86400000
 export const paired = url
@@ -21,7 +22,7 @@ export type Issue = {
   areas: { x: number[]; peak: number; p: number; base: number }[]
   exposed: number
 }
-export type Observation = { day: string; area: number; value: number; stamp: number }
+export type Observation = { day: string; area: number; value: number; stamp: number; evidence?: Evidence }
 export type Log = {
   issues: Issue[]
   labels: Observation[]
@@ -96,7 +97,7 @@ export function issue(log: Log, f: Forecast): Issue {
 }
 // Only a confirmed full-day field outcome (0 dry, 1 wet) or station total (-1) is accepted.
 export function verify(log: Log, body: any, now: number): Log {
-  const { day, area, value, confirmed } = body || {}
+  const { day, area, value, confirmed, evidence } = body || {}
   if (
     typeof day !== 'string' ||
     day >= localDay(now) ||
@@ -105,12 +106,13 @@ export function verify(log: Log, body: any, now: number): Log {
     area < -1 ||
     area >= areas.length ||
     confirmed !== true ||
+    !validEvidence(evidence, area) ||
     !Number.isFinite(value) ||
     (area === -1 ? value < 0 || value > 1500 : value !== 0 && value !== 1)
   )
     throw Error('Enter a verified result for a completed day with a saved forecast.')
   if (log.labels.some((x) => x.day === day && x.area === area)) throw Error('A result is already recorded.')
-  return { ...log, labels: [...log.labels, { day, area, value, stamp: now }] }
+  return { ...log, labels: [...log.labels, { day, area, value, stamp: now, evidence }] }
 }
 export function compare(log: Log, data: any, now: number): Log {
   if (

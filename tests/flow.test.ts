@@ -133,7 +133,7 @@ describe('forward-only learning', () => {
       initial = JSON.stringify(i)
     const log = { ...empty(), issues: [i] },
       after = now + 2 * dayMs
-    const a = { day: f.day, area: 3, value: 1, confirmed: true }
+    const a = { day: f.day, area: 3, value: 1, confirmed: true, evidence: { kind: 'field', ref: 'SYNTH-001' } }
     for (const alt of [
       { value: 2 },
       { area: 8 },
@@ -154,7 +154,11 @@ describe('forward-only learning', () => {
     expect(JSON.stringify(i)).toBe(initial)
     expect(scores(more).n).toBe(2)
     expect(scores(more).fixed).toBe(scores(more).wet)
-    const station = verify(more, { ...a, area: -1, value: 7.2 }, after + 200)
+    const station = verify(
+      more,
+      { ...a, area: -1, value: 7.2, evidence: { kind: 'gauge', ref: 'SYNTH-GAUGE' } },
+      after + 200,
+    )
     expect(scores(station).nRain).toBe(1)
     expect(learn(station, after + 500)).toEqual(learn(more, after + 500))
   })
@@ -195,7 +199,13 @@ it('persists daily updates once, rejects foreign writes and handles a compare-an
     expect((await handle(request(), b, now)).status).toBe(200)
     expect((await (await handle(request(), b, now)).json()).changed).toBe(false)
     expect(writes).toBe(1)
-    const body = { confirmed: true, day: '2026-09-04', area: 6, value: 0 }
+    const body = {
+      confirmed: true,
+      day: '2026-09-04',
+      area: 6,
+      value: 0,
+      evidence: { kind: 'official', ref: 'SYNTH-002' },
+    }
     conflict = true
     expect((await handle(request('verify', body), b, now + 2 * dayMs)).status).toBe(409)
     conflict = false
@@ -206,4 +216,104 @@ it('persists daily updates once, rejects foreign writes and handles a compare-an
   } finally {
     vi.unstubAllGlobals()
   }
+})
+
+describe('competition reliability gate', () => {
+  const req = (path: string, body = {}) =>
+    new Request(
+      'https://owner.test/api/' + path,
+      path === 'log' ? {} : { method: 'POST', headers: { 'x-flow': '1' }, body: JSON.stringify(body) },
+    )
+  it('requires a bounded private evidence identifier for new field and gauge labels', () => {
+    const log = { ...empty(), issues: [issue(empty(), forecast(pair(), now))] }
+    const date = now + 2 * dayMs
+    const base = { day: '2026-09-04', area: 4, value: 1, confirmed: true }
+    expect(() => verify(log, base, date)).toThrow()
+    for (const evidence of [
+      { kind: 'gauge', ref: 'FIELD-01' },
+      { kind: 'field', ref: 'user@example.org' },
+      { kind: 'field', ref: 'a'.repeat(49) },
+    ]) {
+      expect(() => verify(log, { ...base, evidence }, date)).toThrow()
+    }
+    const evidence = { kind: 'field', ref: 'CHECKPOINT-0001' }
+    const recorded = verify(log, { ...base, evidence }, date)
+    expect(recorded.labels[0]).toMatchObject({ evidence, stamp: date })
+    expect(() => verify(log, { ...base, area: -1, evidence }, date)).toThrow()
+    expect(
+      verify(log, { ...base, area: -1, value: 12, evidence: { kind: 'gauge', ref: 'GAUGE-0001' } }, date).labels,
+    ).toHaveLength(1)
+  })
+  it('rejects corrupt durable records before any API result or attempted write', async () => {
+    const i = issue(empty(), forecast(pair(), now))
+    const l = {
+      day: i.f.day,
+      area: 2,
+      value: 1,
+      stamp: now + 2 * dayMs,
+      evidence: { kind: 'field', ref: 'CHECK-002' },
+    }
+    const valid = { ...empty(), issues: [i], labels: [l] }
+    let writes = 0
+    for (const bad of [
+      { ...valid, issues: [i, i] },
+      { ...valid, issues: [{ ...i, f: { ...i.f, gfs: [1, 2] } }] },
+      { ...valid, labels: [l, l] },
+      { ...valid, labels: [{ ...l, stamp: now }] },
+      { ...valid, labels: [{ ...l, area: 80 }] },
+      { ...valid, labels: [{ ...l, evidence: { kind: 'field', ref: 'https://example.org' } }] },
+      { ...valid, proxies: [{ day: i.f.day, total: -1, stamp: now + 2 * dayMs }] },
+    ]) {
+      const b: Bucket = {
+        async get() {
+          return { etag: 'test', json: async () => bad as any }
+        },
+        async put() {
+          writes++
+          return {}
+        },
+      }
+      expect((await handle(req('log'), b, now + 2 * dayMs)).status).toBe(503)
+      expect((await handle(req('tick'), b, now + 2 * dayMs)).status).toBe(503)
+    }
+    expect(writes).toBe(0)
+  })
+  it('keeps the actual retrieval timestamp and rejects a request spanning midnight IST', async () => {
+    const start = Date.parse('2026-10-07T23:59:59+05:30')
+    let clock = start,
+      writes = 0,
+      data = ''
+    const b: Bucket = {
+      async get() {
+        return data ? { etag: 'one', json: async () => JSON.parse(data) } : null
+      },
+      async put(_, v) {
+        writes++
+        data = v
+        return {}
+      },
+    }
+    vi.stubGlobal('fetch', async () => {
+      clock = start + 2000
+      return Response.json(pair(start))
+    })
+    try {
+      const rollover = await handle(req('tick'), b, () => clock)
+      expect(rollover.status).toBe(409)
+      expect(writes).toBe(0)
+      clock = start - 30000
+      vi.stubGlobal('fetch', async () => {
+        clock += 2000
+        return Response.json(pair(clock))
+      })
+      const done = await handle(req('tick'), b, () => clock)
+      expect(done.status).toBe(200)
+      const saved = JSON.parse(data).issues[0]
+      expect(saved.f.stamp).toBe(clock)
+      expect(saved.f.day).toBe('2026-10-08')
+      expect(writes).toBe(1)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })

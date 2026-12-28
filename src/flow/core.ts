@@ -1,3 +1,4 @@
+import { networks, router, modeLabels, priority, type DrainMode, type DrainStats } from './drainage'
 import survey from '../../data/flow/survey.json'
 import {
   areas,
@@ -22,7 +23,9 @@ import { WARNING } from '../engine'
 export { survey, areas, centre, cellZones }
 export type Region = number
 export const version = 'velachery-flow-1'
-export const defaults = () => ({
+export const defaults = (drainMode: DrainMode = 'survey') => ({
+  drainMode,
+  inlet: 20,
   mm: 120,
   duration: 6,
   prior: 24,
@@ -113,7 +116,8 @@ export function inputs(s: Setup) {
   }
   return { prior, rain: rain.map((v) => (v * s.scale) / 100) }
 }
-export function run(s: Setup) {
+export const forecastSetup = (feed: Forecast): Setup => ({ ...defaults('legacy'), feed, block: 0 })
+export function run(s: Setup, drainSeconds = 60) {
   const { prior, rain } = inputs(s)
   const store = new Float64Array(cells),
     next = new Float64Array(cells),
@@ -128,6 +132,7 @@ export function run(s: Setup) {
     pumping: number
     boundary: number
     stored: number
+    drain: DrainStats | null
     through: number
     delta: number
     pressure: number[]
@@ -142,6 +147,11 @@ export function run(s: Setup) {
   const free = wet.map((w) => ((w ? s.pond : s.storage) * area) / 1000)
   const factor = cellZones.map((g) => (g === s.focus ? 1 + s.skew / 100 : 1))
   const sink = cellZones.map((g) => (g === s.focus ? 1 - s.block / 100 : 1))
+  const drains =
+    s.drainMode === 'legacy'
+      ? null
+      : router(networks[s.drainMode], s.rough / 1000, sink, s.outfall / 100, drainSeconds)
+  if (drains && !(s.inlet >= 0 && s.inlet <= 150)) throw Error('Invalid inlet limit')
   const local = land.filter((i) => cellZones[i] === s.focus)
   let raw = 0,
     loss = 0,
@@ -165,7 +175,12 @@ export function run(s: Setup) {
         if (first[i] < 0) first[i] = t
       }
     })
-    const stored = store.reduce((a, b) => a + b, 0)
+    const drain = drains?.stats() ?? null
+    if (drain) {
+      through = drain.through
+      discharge = drain.released
+    }
+    const stored = store.reduce((a, b) => a + b, 0) + (drain?.held ?? 0)
     timing.push({
       t,
       raw,
@@ -174,6 +189,7 @@ export function run(s: Setup) {
       pumping,
       boundary,
       stored,
+      drain,
       through,
       delta: raw - loss - discharge - pumping - boundary - stored,
       pressure,
@@ -188,6 +204,9 @@ export function run(s: Setup) {
     if (q <= 0) return
     store[i] -= q
     next[j] += q
+    record(i, j, q)
+  }
+  function record(i: number, j: number, q: number) {
     if (cellZones[i] !== cellZones[j]) {
       left[cellZones[i]] += q
       entered[cellZones[j]] += q
@@ -223,22 +242,35 @@ export function run(s: Setup) {
         pumping += v
         if (bucket <= 0) break
       }
-    for (const i of outCells) {
-      const q = Math.min(store[i], ((step * 0.25 * s.outfall) / 100) * sink[i])
-      store[i] -= q
-      discharge += q
-    }
-    // One simultaneous transfer per quarter hour. All downstream receipts become available next step.
-    vol.fill(0)
-    for (const l of usable) vol[l.a] += (l.q * step * sink[l.a] * 16) / s.rough
-    const available = store.slice()
-    for (const l of usable) {
-      const i = l.a,
-        cap = (l.q * step * sink[i] * 16) / s.rough
-      if (!vol[i]) continue
-      const q = Math.min(store[i], cap, (available[i] * cap) / vol[i])
-      send(i, l.b, q)
-      through += q
+    if (drains) {
+      // One cap per land cell irrespective of how many inlet nodes lie in it.
+      // A return cannot enter another inlet until the following surface step.
+      vol.fill(0)
+      for (const i of drains.sources) {
+        if (wet[i]) continue
+        const q = Math.min(Math.max(0, store[i] - free[i]), ((s.inlet * area) / 4000) * sink[i])
+        store[i] -= q
+        vol[i] = q
+      }
+      drains.advance(vol, next, record)
+    } else {
+      for (const i of outCells) {
+        const q = Math.min(store[i], ((step * 0.25 * s.outfall) / 100) * sink[i])
+        store[i] -= q
+        discharge += q
+      }
+      // One simultaneous transfer per quarter hour. All downstream receipts become available next step.
+      vol.fill(0)
+      for (const l of usable) vol[l.a] += (l.q * step * sink[l.a] * 16) / s.rough
+      const available = store.slice()
+      for (const l of usable) {
+        const i = l.a,
+          cap = (l.q * step * sink[i] * 16) / s.rough
+        if (!vol[i]) continue
+        const q = Math.min(store[i], cap, (available[i] * cap) / vol[i])
+        send(i, l.b, q)
+        through += q
+      }
     }
     for (let i = 0; i < cells; i++) {
       const movable = (Math.max(0, store[i] - free[i]) * s.mobility) / 100
@@ -290,7 +322,9 @@ export function assess(s: Setup, sim: Simulation, hour: number) {
   const demand = moved.map((m) => Math.round((m * s.uptake) / 100))
   const people = sum(moved),
     assisted = sum(moved.map((m) => Math.round((m * s.assist) / 100)))
-  const sites = s.capacity.map((v, j) => (level[grid(points[hubs[j]])] === 3 || wet[grid(points[hubs[j]])] ? 0 : v))
+  const sites = s.capacity.map((v, j) =>
+    level[grid(points[hubs[j]])] === 3 || wet[grid(points[hubs[j]])] ? 0 : v,
+  )
   const state = roadState(
     { ...initial(), closed: s.closed, exclusions: s.reports, history: false, avoidHistory: false, traffic: 1 },
     level,
@@ -313,7 +347,8 @@ export function assess(s: Setup, sim: Simulation, hour: number) {
   )
   const ratios = loads.map(
     (v, k) =>
-      ((v / ([1200, 850, 420, 230][roadsForLoad[edges[k].road]] * (state[k].level === 2 ? 0.55 : 1))) * s.through) /
+      ((v / ([1200, 850, 420, 230][roadsForLoad[edges[k].road]] * (state[k].level === 2 ? 0.55 : 1))) *
+        s.through) /
       100,
   )
   const routes = tripTable(
@@ -372,6 +407,8 @@ const roadsForLoad = roads.map((r) => r[1])
 export type Assessment = ReturnType<typeof assess>
 export function bulletin(s: Setup, r: Assessment) {
   const f = r.ranked[0]
+  const d = r.t.drain,
+    top = d && priority(d)
   return [
     WARNING,
     'Velachery · H+' +
@@ -379,7 +416,51 @@ export function bulletin(s: Setup, r: Assessment) {
       ' · ' +
       (s.feed ? 'Weather input ' + s.feed.day + ' IST' : 'Manual exercise') +
       ' · ' +
-      version,
+      modeLabels[s.drainMode],
+    ...(d && s.drainMode !== 'legacy'
+      ? [
+          'Drainage through H+' +
+            r.t.t +
+            ' · ' +
+            networks[s.drainMode].connected +
+            ' of ' +
+            networks[s.drainMode].links.length +
+            ' reaches have an outlet path. ' +
+            (s.drainMode === 'extended' ? 'Inferred connections are hypothetical. ' : '') +
+            'Unresolved ends return water to the surface.',
+          'Assumed inlet ' +
+            s.inlet +
+            ' mm/h · background ' +
+            s.bypass +
+            ' mm/h · local blockage ' +
+            s.block +
+            '% in ' +
+            areas[s.focus].name +
+            ' · outlet availability ' +
+            s.outfall +
+            '% · pump ' +
+            s.pump +
+            ' L/s.',
+          'Drain balance in m³ · ' +
+            fmt(d.captured) +
+            ' entered, ' +
+            fmt(d.held) +
+            ' held, ' +
+            fmt(d.released) +
+            ' released, ' +
+            fmt(d.returned) +
+            ' returned at unresolved ends, ' +
+            fmt(d.overflow) +
+            ' overflow. Water may recirculate.',
+          top
+            ? 'Inspect downstream continuity at ' +
+              top[0] +
+              ' · ' +
+              fmt(top[1]) +
+              ' m³ of simulated returns. This is a data gap, not a confirmed blockage.'
+            : 'No simulated returns at unresolved ends.',
+        ]
+      : ['Original grid transfers · ' + version + ' · no separate conduit storage.']),
     'Check local levels, pump operation, underpasses, occupied places and accessibility before any action.',
     'Screening only. Depth, traffic, population and accessibility remain unverified.',
     'First field check · ' + f.name + ' · ' + fmt(f.gap) + ' requests unmatched here.',

@@ -1,4 +1,4 @@
-import { defaults, run, areas, version, cellZones, survey, clamp } from './core'
+import { forecastSetup, run, areas, version, cellZones, survey, clamp } from './core'
 import { weather, localDay, round, sum, url, type Forecast } from '../district/weather'
 import { grid } from '../pilot/model'
 import weights from '../../data/flow/final.json'
@@ -96,7 +96,7 @@ export function channel(a: number, b: number, c: number) {
 export function issue(log: Log, f: Forecast): Issue {
   if (log.issues.some((i) => i.f.day === f.day) || localDay(f.stamp + dayMs) !== f.day || f.imported)
     throw Error('Duplicate or invalid forecast')
-  const sim = run({ ...defaults(), feed: f, block: 0 }),
+  const sim = run(forecastSetup(f)),
     slots = sim.timing.slice(1, 25)
   const { w, counts } = learn(log, f.stamp),
     rain = gauge(f)

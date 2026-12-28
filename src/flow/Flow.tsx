@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { WARNING } from '../engine'
 import {
+  forecastSetup,
   defaults,
   run,
   assess,
@@ -336,7 +337,7 @@ function ResponsePlan({ r, s, edit, sim }: Editor & { r: Assessment; sim: Simula
 }
 
 export default function Flow() {
-  const [s, change] = useState(defaults),
+  const [s, change] = useState(()=>defaults()),
     [hour, jump] = useState(3),
     [page, go] = useState(0),
     [open, settings] = useState(false)
@@ -369,7 +370,7 @@ export default function Flow() {
     window.scrollTo(0, 0)
   }
   function replay(i: Issue) {
-    const next = { ...defaults(), block: 0, feed: i.f }
+    const next = forecastSetup(i.f)
     change(next)
     jump(
       run(next)

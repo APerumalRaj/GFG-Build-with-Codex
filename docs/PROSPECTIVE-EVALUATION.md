@@ -9,3 +9,5 @@ Recorded on 28 December 2026 before new checkpoint observations. This is a propo
 6. If the gate fails or evidence is incomplete, retain the fixed scenario engine, keep learned estimates shadow-only, record limitations and collect new independent evidence. Do not adjust a held-out threshold and score the same dates as fresh. For hydraulic validation, compare measured depths and verified closures at matched times before affecting route decisions.
 
 This plan deliberately avoids arbitrary multi-city expansion. Calibrated street depth would require better terrain, connected hydraulic network, tailwater and appropriately sampled observations. These cannot be inferred from a successful software test.
+
+For a corrected or withdrawn observation, record both source IDs, receipt dates and reason privately. Use frozen predictions and a timestamped evaluation export; report correction and missingness counts. Do not reissue an older prediction with information obtained later.

@@ -396,7 +396,7 @@ export default function Flow() {
         msg = ret.issues.join('. ')
       } else {
         const persisted = localStorage.getItem(storage)
-        if (persisted) a = readBook(JSON.parse(persisted))
+        a = persisted ? readBook(JSON.parse(persisted)) : empty()
         if (body) a = verify(a, body, now)
         else {
           if (a.issues.some((i) => i.f.day < localDay(now) && !a.proxies.some((p) => p.day === i.f.day)))

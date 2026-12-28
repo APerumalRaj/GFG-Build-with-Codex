@@ -12,6 +12,17 @@ export function validEvidence(e: unknown, area: number): e is Evidence {
     /^[A-Za-z0-9][A-Za-z0-9_-]{2,47}$/.test(v.ref)
   )
 }
+export const amendmentReasons = ['incorrect-value', 'wrong-target', 'insufficient-evidence'] as const
+export type AmendmentReason = (typeof amendmentReasons)[number]
+export type Amendment = Omit<Observation, 'value' | 'evidence'> & {
+  value: number | null
+  evidence: Evidence
+  reason: AmendmentReason
+}
+export function validReason(v: unknown): v is AmendmentReason {
+  return amendmentReasons.some((r) => r === v)
+}
+export const recordKey = (r: { day: string; area: number }) => r.day + '/' + r.area
 const finite = (v: unknown, min: number, max: number): v is number =>
   typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
 const stamp = (v: unknown): v is number => finite(v, 1, 4102444800000) && Number.isSafeInteger(v)
@@ -77,5 +88,25 @@ export function readBook(raw: unknown): Log {
     return bad()
   if (!v.proxies.every((p) => mature(p) && finite(p.total, 0, 12000)) || !unique(v.proxies.map((p) => p.day)))
     return bad()
+  if (v.amendments !== undefined) {
+    if (!Array.isArray(v.amendments)) return bad()
+    const latest = new Map(v.labels.map((l) => [recordKey(l), l.stamp]))
+    const seen = new Set(v.labels.filter((l) => l.evidence).map((l) => recordKey(l) + '/' + l.evidence!.ref))
+    for (const a of v.amendments) {
+      if (
+        !mature(a) ||
+        !Number.isInteger(a.area) ||
+        !validEvidence(a.evidence, a.area) ||
+        !validReason(a.reason) ||
+        (a.value !== null && (a.area === -1 ? !finite(a.value, 0, 1500) : a.value !== 0 && a.value !== 1))
+      )
+        return bad()
+      const key = recordKey(a)
+      const ref = key + '/' + a.evidence.ref
+      if (!latest.has(key) || a.stamp <= latest.get(key)! || seen.has(ref)) return bad()
+      latest.set(key, a.stamp)
+      seen.add(ref)
+    }
+  }
   return v
 }

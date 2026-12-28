@@ -72,3 +72,20 @@ V4 is suitable for owner review as a rehearsal. Contest submission is conditiona
 3. Build reproducible data/model integrity checks and a release manifest as actual CI steps, keep logs and regression checks. Public GitHub CI is still an eligibility dependency.
 4. Review and document lineage, risk, architecture, decision chain and rollback. Retain failed checks.
 5. Obtain independent wet/dry observations and authority feedback. Do not expand geographies or retune already consumed historical tests. The 95+ stretch is conditional on especially strong verified process and field proof.
+
+## V4.1 candidate reassessment (CR-05A/B)
+
+The new code preserves the numerical physical model, prior statistical weights and all historical holdout files. CR-05A and CR-05B address verifiable engineering and documentation gaps.
+
+| Category | Max | V4 | V4.1 internal candidate | Evidence of delta |
+|---|---:|---:|---:|---|
+| Lifecycle | 30 | 24 | 27 | Review 3→4 (observed red/green checks and separate-pass integrity findings); document 2→3 (registry, data card, status, evaluation protocol); automate 1→2 (executable hash gate and repeatable local release proof). No triggered GitHub run or scheduled run claimed. |
+| Codex capabilities | 25 | 22 | 24 | Scoped edits 4→5 (two bounded acceptance loops with failure retained); automation/docs/Git 2→3 (reproducible evidence tooling and disciplined source history). External expert review remains absent. |
+| Model and effort | 20 | 5 | 6 | Actual configuration 0→1 for the current identified assistant family only. Exact effort, selector and older sessions remain unknown. No switch invented. |
+| Working result | 15 | 13 | 13 | Book integrity, correction and timestamp safety improved; retain conservative existing marks since underlying field truth and real-world safety remain unverified. |
+| Problem/originality | 10 | 7 | 8 | Distinctive contribution 2→3 for documented comparisons against flood forecasting, hydraulic models and shelter planning. No operational uniqueness or measured authority adoption claimed. |
+| **Total** | **100** | **71** | **78** | Internal, evidence-linked estimate. |
+
+Reassessment is not official judging and remains conditional on successful private deployment verification. Do not add points for intended tests or unobserved outcomes. The 91 target is still possible only if the gaps are closed with authentic evidence. A 95 stretch would require near-complete, genuinely documented lifecycle, model settings and demonstration quality. In particular the 20-point model/effort category cannot be recovered by inventing screenshots, or by adding statistical models to the product. Preserve settings for future genuine work. Do not use prior failed holdouts to obtain a more attractive accuracy number.
+
+Next priorities: (1) authentic per-task model/effort selection records and public-safe GitHub submission readiness (owner approval), (2) observed hosted automation and real CI result, (3) independent stakeholder usability review and measured task completion, (4) new matched field observations and hydraulic validation under the prospective protocol. Given the 4 January target, prioritize the evidence that can actually be verified and complete the rehearsable demo. Never imply these actions have already occurred.

@@ -17,3 +17,5 @@ Input versions and attribution in data/flow/inputs.json and data/flow/SOURCES.md
 
 ## Feature decision
 Rainfall timing, storage, soil, slope, directed drain capacity and local blockage have causal relevance to the physical exercise. Their observational availability varies. Land use and travel proxies are used only in scenario assumptions. Separate fitted features in MODEL-REGISTRY.md use before-outcome data. A verified drainage-network hydraulic model, tailwater, field levels/extent and actual site availability are higher value than additional user sliders. No new fit or ad hoc ablation uses the consumed test dates. One-variable UI sensitivity is a scenario contrast, not statistical feature ablation.
+
+Corrections retain the original attestation and subsequent private references. Evaluation uses the latest effective result and counts withdrawals as unknown. Training uses only effective results available before each new issue. Archive timestamped exports for reproducible as-of scoring. References are attestations, not authenticated field data.

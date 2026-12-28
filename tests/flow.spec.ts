@@ -82,7 +82,11 @@ test('tomorrow, reload, proxy, verification and next lock on a simulated clock',
         latitude: 12.98,
         longitude: 80.22,
         utc_offset_seconds: 19800,
-        hourly_units: { precipitation_gfs_global: 'mm', precipitation_ecmwf_ifs025: 'mm', precipitation: 'mm' },
+        hourly_units: {
+          precipitation_gfs_global: 'mm',
+          precipitation_ecmwf_ifs025: 'mm',
+          precipitation: 'mm',
+        },
         hourly: {
           time,
           precipitation_gfs_global: time.map(() => 1.1),
@@ -113,10 +117,38 @@ test('tomorrow, reload, proxy, verification and next lock on a simulated clock',
   await p.getByLabel('Saved day').selectOption('2026-08-22')
   await expect(p.getByText('12 mm', { exact: true })).toBeVisible()
   await expect(p.getByText(/0 field checks at issue/)).toBeVisible()
+  await p.clock.setFixedTime(new Date('2026-08-23T12:04:00Z'))
+  await click(p, 'Amend outcome')
+  await p.getByLabel('Field outcome').selectOption('0')
+  await p.getByLabel('Evidence ID').fill('SYNTH-UI-02')
+  await p.getByRole('checkbox', { name: /I checked the source/ }).check()
+  await click(p, 'Save correction')
+  await expect(p.getByText('Recorded · amended')).toBeVisible()
+  await expect(p.getByText('field · SYNTH-UI-02')).toBeVisible()
+  await p.clock.setFixedTime(new Date('2026-08-23T12:05:00Z'))
+  await click(p, 'Amend outcome')
+  await p.getByLabel('Correction reason').selectOption('insufficient-evidence')
+  await p.getByLabel('Withdraw as unknown').check()
+  await p.getByLabel('Evidence ID').fill('SYNTH-UI-03')
+  await p.getByRole('checkbox', { name: /I checked the source/ }).check()
+  await click(p, 'Save correction')
+  await expect(p.getByText('Withdrawn · unknown')).toBeVisible()
+  const saved = JSON.parse((await p.evaluate(() => localStorage.getItem('velachery-forecast-book-v1')))!)
+  expect(saved.labels).toHaveLength(1)
+  expect(saved.labels[0].value).toBe(1)
+  expect(saved.amendments.map((a: any) => a.value)).toEqual([0, null])
+  expect(saved.issues[1].counts).toEqual([0, 1])
+  await p.reload()
+  await click(p, 'Forecast log')
+  await p.getByLabel('Saved day').selectOption('2026-08-22')
+  await expect(p.getByText('Withdrawn · unknown')).toBeVisible()
 })
 test('invalid feed keeps the running exercise and does not make a record', async ({ page: p }) => {
   await p.route('https://api.open-meteo.com/**', (r) =>
-    r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { hourly: null } }),
+    r.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: { hourly: null },
+    }),
   )
   await click(p, 'Load tomorrow')
   await expect(p.getByRole('status')).toContainText('Scenario unchanged')

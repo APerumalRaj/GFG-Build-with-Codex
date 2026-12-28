@@ -3,8 +3,8 @@ import { ArrowRight, Database, RotateCcw, FlaskConical, Download, ArrowDownToLin
 import { WARNING } from '../engine'
 import { areas, fmt } from './core'
 import { coords } from '../pilot/model'
-import { channel, localDay, learn, scores, sum, round, type Log, type Issue } from './learn'
-import { validEvidence, type Evidence } from './book'
+import { channel, localDay, learn, scores, effectiveLabels, sum, round, type Log, type Issue } from './learn'
+import { validEvidence, amendmentReasons, type AmendmentReason, type Evidence } from './book'
 import { download } from './controls'
 import dev from '../../data/flow/develop.json'
 import test from '../../data/flow/final.json'
@@ -34,19 +34,28 @@ export function Records({
     [val, set] = useState(''),
     [confirmed, confirm] = useState(false),
     [source, setSource] = useState<'field' | 'official'>('field'),
-    [ref, setRef] = useState('')
+    [ref, setRef] = useState(''),
+    [amending, setAmending] = useState(false),
+    [withdraw, setWithdraw] = useState(false),
+    [reason, setReason] = useState<AmendmentReason>('incorrect-value')
   const evidence: Evidence = { kind: area === -1 ? 'gauge' : source, ref }
   const today = localDay(Date.now()),
     i = log.issues.find((j) => j.f.day === choice) ?? log.issues.at(-1)
   const { counts } = learn(log, Date.now()),
     score = scores(log)
-  const observed = (area: number) => log.labels.find((l) => l.day === i?.f.day && l.area === area)
+  const effective = effectiveLabels(log)
+  const observed = (area: number) => effective.find((l) => l.day === i?.f.day && l.area === area)
+  const original = log.labels.find((l) => l.day === i?.f.day && l.area === area)
+  const amendments = (log.amendments ?? []).filter((l) => l.day === i?.f.day && l.area === area)
   const proxy = log.proxies.find((l) => l.day === i?.f.day)
   function reset() {
     set('')
     setRef('')
     setSource('field')
     confirm(false)
+    setAmending(false)
+    setWithdraw(false)
+    setReason('incorrect-value')
   }
   return (
     <>
@@ -62,7 +71,11 @@ export function Records({
               download(
                 'forecast-log.json',
                 JSON.stringify(
-                  { warning: WARNING, source: 'Open-Meteo CC BY 4.0, modified. Field outcomes as entered.', log },
+                  {
+                    warning: WARNING,
+                    source: 'Open-Meteo CC BY 4.0, modified. Field outcomes as entered.',
+                    log,
+                  },
                   null,
                   2,
                 ),
@@ -100,12 +113,13 @@ export function Records({
           What changes after a mistake?
         </h2>
         <p>
-          The daily run saves both forecast sources, simulation inputs, model weights and eight checkpoint scores.
-          When a day ends, the log can compare rainfall with a later weather estimate. Only a confirmed wet or dry
-          field check updates the experimental classifier. Lower Brier loss means smaller probability errors.
+          The daily run saves both forecast sources, simulation inputs, model weights and eight checkpoint scores. When
+          a day ends, the log can compare rainfall with a later weather estimate. Only a confirmed wet or dry field
+          check updates the experimental classifier. Lower Brier loss means smaller probability errors.
         </p>
         <p>
-          Old predictions stay frozen. Experimental models have no influence on routes or allocations.{' '}
+          Corrections preserve original outcomes and only affect future learning. Scores use the latest effective
+          outcome. Old predictions stay frozen. Experimental models have no influence on routes or allocations.{' '}
           {hosted
             ? 'The first successful save for each date is shared across your private site.'
             : 'The offline file needs internet for weather. Open it to save and check forecasts. Local records remain separate from the hosted log.'}
@@ -135,9 +149,13 @@ export function Records({
               </button>
             </div>
             <p>
-              Saved {new Date(i.f.stamp).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST · {i.version} ·{' '}
-              {sum(i.counts)} field check{sum(i.counts) === 1 ? '' : 's'} at issue · {fmt(i.exposed)} maximum
-              simultaneous exposure in the first 24 h. Default settings with no local blockage.
+              Saved{' '}
+              {new Date(i.f.stamp).toLocaleString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+              })}{' '}
+              IST · {i.version} · {sum(i.counts)} field check
+              {sum(i.counts) === 1 ? '' : 's'} at issue · {fmt(i.exposed)} maximum simultaneous exposure in the first 24
+              h. Default settings with no local blockage.
             </p>
             <div className="fStats">
               <div>
@@ -150,15 +168,16 @@ export function Records({
                 Rain ≥5 mm · experimental<b>{pct(i.gauge)}</b>Anna University gauge target
               </div>
               <div>
-                Later model estimate<b>{proxy ? proxy.total + ' mm' : 'Pending'}</b>
+                Later model estimate
+                <b>{proxy ? proxy.total + ' mm' : 'Pending'}</b>
                 {proxy
                   ? 'Mean forecast minus estimate ' + round((i.g + i.e) / 2 - proxy.total) + ' mm'
                   : 'Excluded from training'}
               </div>
             </div>
             <p>
-              Gauge result · {observed(-1) ? observed(-1)!.value + ' mm' : 'Unknown'}. The later Open-Meteo estimate
-              is a model comparison only. An incomplete day may remain unknown.
+              Gauge result · {observed(-1) ? observed(-1)!.value + ' mm' : 'Unknown'}. The later Open-Meteo estimate is
+              a model comparison only. An incomplete day may remain unknown.
             </p>
             <div className="fScroll">
               <table>
@@ -185,8 +204,8 @@ export function Records({
               </table>
             </div>
             <p>
-              Scores are uncalibrated estimates of waterlogging at the checkpoint at any time that day. They start
-              from assumed coefficients. They do not describe household risk.
+              Scores are uncalibrated estimates of waterlogging at the checkpoint at any time that day. They start from
+              assumed coefficients. They do not describe household risk.
             </p>
           </section>
           <section className="fCard">
@@ -197,8 +216,8 @@ export function Records({
               <>
                 <p>
                   Use the station’s local-day total or records covering the named checkpoint. A wet result needs
-                  documented waterlogging. A dry result needs reliable all-day coverage. Missing or uncertain
-                  records stay unknown.
+                  documented waterlogging. A dry result needs reliable all-day coverage. Missing or uncertain records
+                  stay unknown.
                 </p>
                 <div className="fRow">
                   <select
@@ -217,15 +236,39 @@ export function Records({
                     ))}
                   </select>
                   {area !== -1 && <span>{coords(areas[area].pt)}</span>}
-                  {observed(area) ? (
+                  {original && !amending ? (
                     <div>
-                      <b>Recorded · locked</b>
+                      <b>
+                        {observed(area)
+                          ? amendments.length
+                            ? 'Recorded · amended'
+                            : 'Recorded · locked'
+                          : 'Withdrawn · unknown'}
+                      </b>
                       <p>
                         {observed(area)?.evidence
                           ? observed(area)!.evidence!.kind + ' · ' + observed(area)!.evidence!.ref
-                          : 'Earlier attestation · evidence reference unavailable'}
+                          : observed(area)
+                            ? 'Earlier attestation · evidence reference unavailable'
+                            : 'No effective outcome'}
                       </p>
+                      {amendments.length > 0 && (
+                        <p>
+                          {amendments.length} correction
+                          {amendments.length === 1 ? '' : 's'} · original preserved
+                        </p>
+                      )}
+                      <button
+                        onClick={() => {
+                          reset()
+                          setAmending(true)
+                        }}
+                      >
+                        Amend outcome
+                      </button>
                     </div>
+                  ) : amending && withdraw ? (
+                    <span>Withdraw result to unknown</span>
                   ) : area === -1 ? (
                     <input
                       aria-label="Station total mm"
@@ -254,13 +297,45 @@ export function Records({
                     </select>
                   )}
                 </div>
-                {!observed(area) && (
+                {(!original || amending) && (
                   <>
                     <p>
-                      Use an opaque ID for the underlying private record, such as CHECK-001. Keep supporting
-                      material outside the site. Avoid names, addresses or personal information. This is an owner
-                      attestation.
+                      Use an opaque ID for the underlying private record, such as CHECK-001. Keep supporting material
+                      outside the site. Avoid names, addresses or personal information. This is an owner attestation.
                     </p>
+                    {amending && (
+                      <div className="fFields">
+                        <label>
+                          Reason
+                          <select
+                            aria-label="Correction reason"
+                            value={reason}
+                            onChange={(e) => {
+                              setReason(e.target.value as AmendmentReason)
+                              confirm(false)
+                            }}
+                          >
+                            {amendmentReasons.map((r) => (
+                              <option key={r} value={r}>
+                                {r.replaceAll('-', ' ')}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label className="fInline">
+                          <input
+                            type="checkbox"
+                            checked={withdraw}
+                            onChange={(e) => {
+                              setWithdraw(e.target.checked)
+                              confirm(false)
+                            }}
+                          />{' '}
+                          Withdraw as unknown
+                        </label>
+                        <button onClick={reset}>Cancel correction</button>
+                      </div>
+                    )}
                     <div className="fFields">
                       {area !== -1 && (
                         <label>
@@ -294,19 +369,32 @@ export function Records({
                       </label>
                     </div>
                     <label className="fInline">
-                      <input type="checkbox" checked={confirmed} onChange={(e) => confirm(e.target.checked)} />I
-                      checked the source, location and date. This will permanently lock the result.
+                      <input type="checkbox" checked={confirmed} onChange={(e) => confirm(e.target.checked)} />I checked
+                      the source, location and date. This appends a dated record and preserves original history.
                     </label>
                     <button
                       className="fPrimary"
                       disabled={
-                        loading || !confirmed || !validEvidence(evidence, area) || !val || +val < 0 || +val > 1500
+                        loading ||
+                        !confirmed ||
+                        !validEvidence(evidence, area) ||
+                        (!(amending && withdraw) && (!val || +val < 0 || +val > 1500))
                       }
                       onClick={async () => {
-                        if (await write({ day: i.f.day, area, value: +val, confirmed, evidence })) reset()
+                        if (
+                          await write({
+                            day: i.f.day,
+                            area,
+                            value: amending && withdraw ? null : +val,
+                            confirmed,
+                            evidence,
+                            ...(amending ? { action: 'amend', reason } : {}),
+                          })
+                        )
+                          reset()
                       }}
                     >
-                      Save verified outcome
+                      {amending ? 'Save correction' : 'Save verified outcome'}
                     </button>
                   </>
                 )}
@@ -349,8 +437,8 @@ export function Validation() {
         </h2>
         <p>
           No consistent advantage appeared. The new rain model missed both qualifying days on the final split. The
-          revised channel model slightly underperformed a no-change prediction. No statistical model controls the
-          map, access or public advice.
+          revised channel model slightly underperformed a no-change prediction. No statistical model controls the map,
+          access or public advice.
         </p>
         <div className="fScroll">
           <table>
@@ -399,10 +487,9 @@ export function Validation() {
           </table>
         </div>
         <p>
-          Rain uses Brier loss vs training frequency for ≥5 mm at Anna University, 25% flag cutoff. The gauge is
-          about 3.6 km away. 21 days were unusable in May–June. Rain-hour alignment is uncertain. Channel uses mean
-          absolute error in native readings at Veerangal Odai vs persistence over two hours. Lower is better within
-          each row.
+          Rain uses Brier loss vs training frequency for ≥5 mm at Anna University, 25% flag cutoff. The gauge is about
+          3.6 km away. 21 days were unusable in May–June. Rain-hour alignment is uncertain. Channel uses mean absolute
+          error in native readings at Veerangal Odai vs persistence over two hours. Lower is better within each row.
         </p>
       </section>
       <div className="fTwo">
@@ -478,10 +565,10 @@ export function Validation() {
       <section className="fCard">
         <h2>Where would we inspect first?</h2>
         <p>
-          With the same budget of {spatial.budget} of {spatial.land} land cells, the 120 mm exercise and low
-          elevation each found {spatial.routing.hits} of {spatial.records} GCC 2020 hotspots. Counting immediate
-          neighbours found five for the simulation but covered 1,445 of 1,980 cells. Low elevation found six across
-          617 cells. These are reported hotspots only. Street-level precision and flood accuracy remain unknown.
+          With the same budget of {spatial.budget} of {spatial.land} land cells, the 120 mm exercise and low elevation
+          each found {spatial.routing.hits} of {spatial.records} GCC 2020 hotspots. Counting immediate neighbours found
+          five for the simulation but covered 1,445 of 1,980 cells. Low elevation found six across 617 cells. These are
+          reported hotspots only. Street-level precision and flood accuracy remain unknown.
         </p>
       </section>
     </>

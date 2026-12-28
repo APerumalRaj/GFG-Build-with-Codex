@@ -1,3 +1,4 @@
+import { readBook } from '../src/flow/book'
 import { it, expect, describe, vi } from 'vitest'
 import { defaults, run, assess, survey, areas, moving, bulletin, hubs, cellZones } from '../src/flow/core'
 import {
@@ -25,7 +26,11 @@ function pair(stamp = now) {
     latitude: 12.97,
     longitude: 80.22,
     utc_offset_seconds: 19800,
-    hourly_units: { precipitation_gfs_global: 'mm', precipitation_ecmwf_ifs025: 'mm', precipitation: 'mm' },
+    hourly_units: {
+      precipitation_gfs_global: 'mm',
+      precipitation_ecmwf_ifs025: 'mm',
+      precipitation: 'mm',
+    },
     hourly: {
       time,
       precipitation_gfs_global: time.map((_, i): number => (i === 60 ? 68 : 0)),
@@ -71,14 +76,27 @@ describe('connected water', () => {
     expect(a.entered.some((n) => n > 1)).toBe(true)
   })
   it('propagates between cells without creating new rain', () => {
-    const a = run({ ...defaults(), mm: 36, duration: 1, bypass: 0, block: 100, outfall: 0, absorb: 0 })
+    const a = run({
+      ...defaults(),
+      mm: 36,
+      duration: 1,
+      bypass: 0,
+      block: 100,
+      outfall: 0,
+      absorb: 0,
+    })
     expect(a.timing[24].stored).toBeCloseTo(a.timing[1].stored, 4)
     expect(a.timing[24].pressure).not.toEqual(a.timing[1].pressure)
   })
 })
 describe('assignments', () => {
   it('keeps unmet demand visible even on a zero-capacity network', () => {
-    const s = { ...defaults(), mm: 55, capacity: [0, 0, 0, 0], override: areas.map(() => 14) }
+    const s = {
+      ...defaults(),
+      mm: 55,
+      capacity: [0, 0, 0, 0],
+      override: areas.map(() => 14),
+    }
     const r = assess(s, run(s), 11)
     expect(r.gap).toBe(r.request)
     expect(r.gap).toBeGreaterThan(0)
@@ -133,14 +151,14 @@ describe('forward-only learning', () => {
       initial = JSON.stringify(i)
     const log = { ...empty(), issues: [i] },
       after = now + 2 * dayMs
-    const a = { day: f.day, area: 3, value: 1, confirmed: true, evidence: { kind: 'field', ref: 'SYNTH-001' } }
-    for (const alt of [
-      { value: 2 },
-      { area: 8 },
-      { area: -1, value: -1 },
-      { confirmed: false },
-      { day: '2026-07-01' },
-    ])
+    const a = {
+      day: f.day,
+      area: 3,
+      value: 1,
+      confirmed: true,
+      evidence: { kind: 'field', ref: 'SYNTH-001' },
+    }
+    for (const alt of [{ value: 2 }, { area: 8 }, { area: -1, value: -1 }, { confirmed: false }, { day: '2026-07-01' }])
       expect(() => verify(log, { ...a, ...alt }, after)).toThrow()
     expect(() => verify(log, a, now + dayMs)).toThrow()
     expect(() => issue(log, f)).toThrow()
@@ -156,7 +174,12 @@ describe('forward-only learning', () => {
     expect(scores(more).fixed).toBe(scores(more).wet)
     const station = verify(
       more,
-      { ...a, area: -1, value: 7.2, evidence: { kind: 'gauge', ref: 'SYNTH-GAUGE' } },
+      {
+        ...a,
+        area: -1,
+        value: 7.2,
+        evidence: { kind: 'gauge', ref: 'SYNTH-GAUGE' },
+      },
       after + 200,
     )
     expect(scores(station).nRain).toBe(1)
@@ -213,6 +236,22 @@ it('persists daily updates once, rejects foreign writes and handles a compare-an
     const result = await (await handle(new Request('https://local.test/api/log'), b)).json()
     expect(result.log.labels[0].value).toBe(0)
     expect((await handle(request('verify', body), b, now + 2 * dayMs)).status).toBe(422)
+    const amendment = {
+      ...body,
+      action: 'amend',
+      value: 1,
+      reason: 'incorrect-value',
+      evidence: { kind: 'official', ref: 'SYNTH-API-EDIT' },
+    }
+    conflict = true
+    expect((await handle(request('verify', amendment), b, now + 2 * dayMs + 1)).status).toBe(409)
+    conflict = false
+    expect((await handle(request('verify', amendment), b, now + 2 * dayMs + 1)).status).toBe(200)
+    const corrected = (await (await handle(new Request('https://local.test/api/log'), b)).json()).log
+    expect(corrected.labels).toEqual(result.log.labels)
+    expect(corrected.issues).toEqual(result.log.issues)
+    expect(corrected.amendments[0].value).toBe(1)
+    expect((await handle(request('verify', amendment), b, now + 2 * dayMs + 2)).status).toBe(422)
   } finally {
     vi.unstubAllGlobals()
   }
@@ -222,7 +261,13 @@ describe('competition reliability gate', () => {
   const req = (path: string, body = {}) =>
     new Request(
       'https://owner.test/api/' + path,
-      path === 'log' ? {} : { method: 'POST', headers: { 'x-flow': '1' }, body: JSON.stringify(body) },
+      path === 'log'
+        ? {}
+        : {
+            method: 'POST',
+            headers: { 'x-flow': '1' },
+            body: JSON.stringify(body),
+          },
     )
   it('requires a bounded private evidence identifier for new field and gauge labels', () => {
     const log = { ...empty(), issues: [issue(empty(), forecast(pair(), now))] }
@@ -241,7 +286,16 @@ describe('competition reliability gate', () => {
     expect(recorded.labels[0]).toMatchObject({ evidence, stamp: date })
     expect(() => verify(log, { ...base, area: -1, evidence }, date)).toThrow()
     expect(
-      verify(log, { ...base, area: -1, value: 12, evidence: { kind: 'gauge', ref: 'GAUGE-0001' } }, date).labels,
+      verify(
+        log,
+        {
+          ...base,
+          area: -1,
+          value: 12,
+          evidence: { kind: 'gauge', ref: 'GAUGE-0001' },
+        },
+        date,
+      ).labels,
     ).toHaveLength(1)
   })
   it('rejects corrupt durable records before any API result or attempted write', async () => {
@@ -261,8 +315,14 @@ describe('competition reliability gate', () => {
       { ...valid, labels: [l, l] },
       { ...valid, labels: [{ ...l, stamp: now }] },
       { ...valid, labels: [{ ...l, area: 80 }] },
-      { ...valid, labels: [{ ...l, evidence: { kind: 'field', ref: 'https://example.org' } }] },
-      { ...valid, proxies: [{ day: i.f.day, total: -1, stamp: now + 2 * dayMs }] },
+      {
+        ...valid,
+        labels: [{ ...l, evidence: { kind: 'field', ref: 'https://example.org' } }],
+      },
+      {
+        ...valid,
+        proxies: [{ day: i.f.day, total: -1, stamp: now + 2 * dayMs }],
+      },
     ]) {
       const b: Bucket = {
         async get() {
@@ -316,4 +376,78 @@ describe('competition reliability gate', () => {
       vi.unstubAllGlobals()
     }
   })
+})
+
+it('corrects or withdraws a confirmed outcome without rewriting history or leaking future information', () => {
+  const i = issue(empty(), forecast(pair(), now))
+  const after = now + 2 * dayMs
+  const a = {
+    day: i.f.day,
+    area: 3,
+    value: 1,
+    confirmed: true,
+    evidence: { kind: 'field', ref: 'SYNTH-ORIGINAL' },
+  }
+  const wet = verify({ ...empty(), issues: [i] }, a, after)
+  const later = issue(wet, forecast(pair(after + 10), after + 10))
+  const original = { ...wet, issues: [i, later] }
+  const correction = {
+    ...a,
+    action: 'amend',
+    value: 0,
+    reason: 'incorrect-value',
+    evidence: { kind: 'official', ref: 'SYNTH-CORRECTION' },
+  }
+  const fixed = verify(original, correction, after + 20)
+  expect(fixed.labels).toEqual(original.labels)
+  expect(fixed.issues).toEqual(original.issues)
+  expect(learn(fixed, after + 10)).toEqual(learn(original, after + 10))
+  expect(learn(fixed, after + 21).counts).toEqual([1, 0])
+  expect(scores(fixed).wet).toBeCloseTo(i.areas[3].p ** 2)
+  expect(() => verify(fixed, correction, after + 30)).toThrow()
+  expect(() => verify(fixed, { ...correction, area: 7 }, after + 30)).toThrow()
+  const withdrawn = verify(
+    fixed,
+    {
+      ...correction,
+      value: null,
+      reason: 'insufficient-evidence',
+      evidence: { kind: 'official', ref: 'SYNTH-WITHDRAWAL' },
+    },
+    after + 30,
+  )
+  expect(scores(withdrawn).n).toBe(0)
+  expect(learn(withdrawn, after + 31).counts).toEqual([0, 0])
+  const restored = verify(
+    withdrawn,
+    {
+      ...correction,
+      value: 1,
+      evidence: { kind: 'field', ref: 'SYNTH-RESTORE' },
+    },
+    after + 40,
+  )
+  expect(scores(restored).n).toBe(1)
+  expect(learn(restored, after + 41).counts).toEqual([0, 1])
+  expect(restored.labels).toEqual(original.labels)
+  expect(restored.amendments).toHaveLength(3)
+  expect(readBook(restored)).toEqual(restored)
+  expect(() =>
+    readBook({
+      ...restored,
+      amendments: [...restored.amendments!, restored.amendments![0]],
+    }),
+  ).toThrow()
+  expect(() =>
+    readBook({
+      ...restored,
+      amendments: [{ ...restored.amendments![0], area: 7 }],
+    }),
+  ).toThrow()
+  expect(() =>
+    readBook({
+      ...restored,
+      amendments: [{ ...restored.amendments![0], stamp: after }],
+    }),
+  ).toThrow()
 })

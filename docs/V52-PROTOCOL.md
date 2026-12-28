@@ -28,3 +28,7 @@ The gauge source is already cached in the project, first used for different stat
 ## C · Acceptance
 
 Quarantine proxies, gauge-only reports, unattributed observations, pending days and withdrawn records from checkpoint scores. Compare as-issued base and experimental probabilities at a declared 0.5 review threshold. Count unattributed entries separately. A dry-day entry remains an owner's attestation. Automated verification of that coverage and independent storm grouping remain unresolved. Aggregate export contains no evidence references. No automatic promotion. Test invalid inputs, temporal isolation, degenerate metrics, year coverage, frozen predictions, unique cells, coverage denominators, book corrections, UI and export consistency. Run existing offline regression suite, fresh build, evidence checks and release comparison. Preserve failures.
+
+### Quality exception before fitting or opening tests
+
+The initial guard stopped on a duplicated year. An audit of training and calibration only found identical Nungambakkam and Mylapore records throughout 1988–1991. The cause is unknown. Quarantine a whole year if any two site series are identical or one site is all zero or missing. Log skipped years and reasons. Keep every other split, feature, threshold-selection method and test rule unchanged. Tests remain unopened.

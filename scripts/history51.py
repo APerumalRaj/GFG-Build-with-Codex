@@ -37,6 +37,11 @@ for model in NAMES.values():
             f"https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&run={dt}T00:00&hourly=precipitation&models={model}")
 
 
+SOURCES['iemVOCI.csv'] = SOURCES['iem2026.csv'].replace("VOMM","VOCI")
+for model in NAMES.values():
+    SOURCES[f"kochi-{model}.json"] = SOURCES[f"lead-{model}.json"].replace("12.98&longitude=80.22","10.152&longitude=76.392")
+
+
 def check(ok, reason):
     if not ok:
         raise ValueError(reason)
@@ -46,25 +51,28 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def weather_file(path, mode, date):
+def weather_file(path, mode, date, lat=12.98, lon=80.22):
     obj = json.loads(path.read_bytes())
     col = "precipitation_previous_day1" if mode == "lead" else "precipitation"
     hours = obj["hourly"]["time"]
     values = obj["hourly"][col]
     check(obj["utc_offset_seconds"] == (19800 if mode == "lead" else 0), "offset")
     check(obj["hourly_units"][col] == "mm", "units")
-    check(abs(obj["latitude"]-12.98) <= .16 and abs(obj["longitude"]-80.22) <= .16, "location")
+    check(abs(obj["latitude"]-lat) <= .16 and abs(obj["longitude"]-lon) <= .16, "location")
     check(len(hours) == len(values) and len(hours) >= (8376 if mode == "lead" else 56), "shape")
     for i, (label, amount) in enumerate(zip(hours, values)):
         check(datetime.fromisoformat(label) == datetime.fromisoformat(date) + HOUR*i, "invalid timestamps")
+        if mode == 'lead' and type(amount) in (float,int) and math.isfinite(amount) and amount<0:
+            values[i]=None
+            continue
         check(amount is None or (type(amount) in (float, int) and math.isfinite(amount) and amount >= 0), "rain value")
     return dict(zip(hours, values)) if mode == "lead" else values[8:56]
 
 
-def read_report(raw, code, when):
+def read_report(raw, code, when, station="VOMM"):
     # Forecast trends such as TEMPO ... RA never count as current rain.
     tokens = re.split(r"\b(?:NOSIG|BECMG|TEMPO|RMK|PROB30|PROB40)\b", raw)[0].split()
-    if not tokens or tokens[0] != 'VOMM' or when.strftime("%d%H%MZ") not in tokens[:3]:
+    if not tokens or tokens[0] != station or when.strftime("%d%H%MZ") not in tokens[:3]:
         return None
     if "NIL" in tokens or "///" in tokens or not any(re.fullmatch(r'Q\d{4}', t) for t in tokens):
         return None
@@ -78,24 +86,26 @@ def read_report(raw, code, when):
     return int(now) if now == rain(code.split()) else None
 
 
-def prepare_weather(raw):
-    days = {k: weather_file(raw / f"lead-{m}.json", "lead", "2026-01-01") for k,m in NAMES.items()}
+def prepare_weather(raw,kochi=False):
+    coords = (10.152,76.392) if kochi else (12.98,80.22)
+    lead,station,csv_name = ("kochi","VOCI","iemVOCI.csv") if kochi else ("lead","VOMM","iem2026.csv")
+    days = {k: weather_file(raw / f"{lead}-{m}.json", "lead", "2026-01-01",*coords) for k,m in NAMES.items()}
     archive = []
-    for init in RUNS:
+    for init in ([] if kochi else RUNS):
         event = {"init": init, "day": str((datetime.fromisoformat(init)+24*HOUR).date())}
         for k,m in NAMES.items():
             event[k] = weather_file(raw / f"{init}-{m}.json", "run", init)
             check(None not in event[k], "Incomplete forecast run")
         archive.append(event)
     obs = defaultdict(list)
-    with (raw / "iem2026.csv").open(encoding="utf8") as file:
+    with (raw / csv_name).open(encoding="utf8") as file:
         for r in csv.DictReader(file):
-            check(r["station"] == "VOMM", "station mismatch")
+            check(r["station"] == station, "station mismatch")
             utc = datetime.strptime(r["valid"], "%Y-%m-%d %H:%M")
             local = utc + timedelta(minutes=330)
             if local.minute in (0,30):
-                obs[local].append(read_report(r["metar"], r["wxcodes"], utc))
-    rows = []
+                obs[local].append(read_report(r["metar"], r["wxcodes"], utc, station))
+    rows,excluded = [],[]
     start = datetime(2026,1,2)
     while start < datetime(2026,12,15):
         record = {"start": start.isoformat(timespec='minutes')}
@@ -103,12 +113,15 @@ def prepare_weather(raw):
         record["y"] = int(any(r[0] for r in reports)) if all(len(r)==1 and r[0] is not None for r in reports) else None
         for k, forecast in days.items():
             rain = [forecast[(start+HOUR*i).isoformat(timespec='minutes')] for i in range(1,7)]
-            check(None not in rain, "missing window forecast")
+            if None in rain:
+                excluded.append(record["start"])
+                break
             record[k] = round(sum(rain), 5)
-        rows.append(record)
+        else:
+            rows.append(record)
         start += HOUR*6
     print("Six-hour window count",len(rows),"unknown",sum(x['y'] is None for x in rows))
-    return dict(windows=rows, runs=archive)
+    return dict(windows=rows, runs=archive,invalidForecast=excluded)
 
 
 def fit(pairs):
@@ -171,5 +184,8 @@ if __name__ == '__main__':
     check(digest(args.raw / 'awlr_waterlevel.parquet')=='291db4de0b4ea34615b795da1c92e342d60ee4d194a6f39a9c5e2031867e9f3a','DSS archive changed')
     data = prepare_weather(args.raw)
     data["water"] = prepare_water(args.raw)
+    other=prepare_weather(args.raw,True)
+    data["kochi"]=other["windows"]
+    data["invalidKochi"]=other["invalidForecast"]
     args.output.write_text(json.dumps(data,sort_keys=True,allow_nan=False,separators=(',',':'))+'\n')
     print("Result", digest(args.output))

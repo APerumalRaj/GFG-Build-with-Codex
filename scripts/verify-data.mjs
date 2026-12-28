@@ -45,4 +45,30 @@ assert(f.rain.model.weights.every(Number.isFinite))
 assert(Number.isFinite(f.rain.model.intercept))
 assert.equal(f.channel.model.weights.length,3)
 assert(f.channel.model.weights.every(Number.isFinite))
+const hist=read('data/flow/history51.json')
+for (const [rows,rejected] of [[hist.windows,hist.invalidForecast],[hist.kochi,hist.invalidKochi]]) {
+  const times=[...rows.map(r=>r.start),...rejected].sort()
+  assert.equal(times.length,1388)
+  times.forEach((s,i)=>assert.equal(s,new Date(Date.UTC(2026,0,2,6*i)).toISOString().slice(0,16)))
+  assert(rows.every(r=>[r.g,r.e].every(v=>Number.isFinite(v)&&v>=0)&&[0,1,null].includes(r.y)))
+}
+assert.equal(hist.water.length,4)
+assert.equal(new Set(hist.water.map(w=>w.name)).size,4)
+for(const water of hist.water){
+  assert(Math.abs(water.slope)<=1)
+  for(const slice of [water.june,water.later]){
+    assert(slice.all.n>=slice.changed.n)
+    for(const m of [slice.all,slice.changed]){
+      assert(m.n>=m.better+m.worse)
+      assert([m.unchanged,m.learned].every(v=>Number.isFinite(v)&&v>=0))
+    }
+  }
+}
+const grid=read('data/flow/decisions51.json')
+assert.deepEqual(hist.runs.map(r=>r.day),['2026-10-21','2026-10-23','2026-11-02'])
+assert.deepEqual(grid.runs.map(r=>r.day),hist.runs.map(r=>r.day))
+assert(grid.runs.every(g=>g.rows.length===12))
+assert.equal(grid.stress.length,4)
+assert.equal(new Set(grid.stress.map(t=>t.layer+'/'+t.background)).size,4)
+assert(grid.stress.every(t=>t.forecast==='Stress'&&t.mm===100))
 console.log(JSON.stringify({status:'verified',files:expected.length,cells:n,surveyed:survey.links.length,transfers:survey.links.filter(l=>l.ok&&l.a!==l.b).length,outlets:survey.out.length,manifest:resolve(manifest)}))

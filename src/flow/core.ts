@@ -65,6 +65,7 @@ export const defaults = (drainMode: DrainMode = 'survey') => ({
   closed: [] as number[],
   override: Array(8).fill(-1) as number[],
   feed: null as Forecast | null,
+  replay: null as null | { label: string; start: string; rain: number[] },
   method: 'mean' as 'mean' | 'gfs' | 'ecmwf',
 })
 export type Setup = ReturnType<typeof defaults>
@@ -102,7 +103,11 @@ const residents = areas.map((_, i) => sum(pop.filter((_, k) => cellZones[k] === 
 export function inputs(s: Setup) {
   let prior = s.prior
   let rain = Array.from({ length: 48 }, (_, i) => (i < s.duration ? s.mm / s.duration : 0))
-  if (s.feed) {
+  if (s.replay) {
+    if (s.feed || s.replay.rain.length !== 48 || s.replay.rain.some((v) => !Number.isFinite(v) || v < 0))
+      throw Error('Invalid archived scenario')
+    rain = s.replay.rain
+  } else if (s.feed) {
     const f = s.feed
     const series = s.method === 'mean' ? f.gfs.map((v, k) => (v + f.ecmwf[k]) / 2) : f[s.method]
     prior = sum(series.slice(0, 48))
@@ -423,9 +428,7 @@ export function accessDifference(a: Assessment, b: Assessment) {
     const name = roadName(edges[i].road)
     changed.set(name, (changed.get(name) ?? 0) + 1)
   })
-  const roads = [...changed]
-    .sort((a, b) => b[1] - a[1])
-    .map(([name, total]) => ({ name, total }))
+  const roads = [...changed].sort((a, b) => b[1] - a[1]).map(([name, total]) => ({ name, total }))
   return { both, onlyDrawn, onlyInferred, roads }
 }
 export function bulletin(s: Setup, r: Assessment) {
@@ -437,7 +440,11 @@ export function bulletin(s: Setup, r: Assessment) {
     'Velachery · H+' +
       r.t.t +
       ' · ' +
-      (s.feed ? 'Weather input ' + s.feed.day + ' IST' : 'Manual exercise') +
+      (s.replay
+        ? s.replay.label + ' · start ' + s.replay.start + ' IST · scenario only'
+        : s.feed
+          ? 'Weather input ' + s.feed.day + ' IST'
+          : 'Manual exercise') +
       ' · ' +
       modeLabels[s.drainMode],
     ...(d && s.drainMode !== 'legacy'

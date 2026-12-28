@@ -13,6 +13,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Check archive parsing and sensor updates
+        run: python3 -B -m unittest discover -s tests -p test_history51.py -v
       - run: npx playwright install --with-deps chromium
       - name: Verify data, tests and offline build
         run: |

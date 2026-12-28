@@ -168,7 +168,17 @@ export function review(trials: Trial[], limit: number, reported: number | null, 
   )
     throw Error('Incomplete archive grid')
   const choice = choose(trials, limit)
-  const flags = local === 'positive' ? trials.filter((t) => t.ags).length : null
+  const positive = trials.filter((t) => t.ags)
+  const flags = local === 'positive' ? positive.length : null
+  const signal = positive.length + '/12 flagged AGS Colony by 10:30 IST.'
+  const uncertain = positive.length > 0 && positive.length < trials.length
+  const pattern =
+    uncertain && positive.every((t) => t.background === 0)
+      ? 'Only variants assuming no background removal raised a flag. Check local drainage and route access.'
+      : uncertain
+        ? 'The variants disagree. Verify local water levels and access.'
+        : ''
+  const modelCheck = signal + (pattern ? ' ' + pattern : '')
   const veto = flags !== null && flags !== trials.length
   const status = veto
     ? 'Local evidence conflicts'
@@ -204,9 +214,10 @@ export function review(trials: Trial[], limit: number, reported: number | null, 
           ' and ' +
           describeDelta('stranded', 'trips without a route') +
           ' in this exercise.'
-  const notice = veto
+  const baseNotice = veto
     ? 'Original replay withheld. The model missed reported waterlogging in AGS Colony. Do not infer safe access.'
     : 'Original replay lacks matching local observations or complete evidence of actual journeys. No safe access is established.'
+  const notice = modelCheck + ' ' + baseNotice
   const lesson = veto
     ? 'Withhold the traffic result. Check school approaches and water levels with independent, time-stamped field reports before relying on a low forecast. Review initial water storage and missed rain.'
     : reported === null
@@ -219,6 +230,7 @@ export function review(trials: Trial[], limit: number, reported: number | null, 
   return {
     ...choice,
     flags,
+    modelCheck,
     tradeoff,
     notice,
     veto,
@@ -304,6 +316,7 @@ export function exportReview(item: (typeof cases)[number], trials: Trial[], limi
     'Model screen before later evidence · ' + optionName(r.preferred),
     r.tradeoff,
     r.notice,
+    'Unverified local outcomes stay unknown. The 10:30 check is distinct from the 07:30 traffic snapshot.',
     'Evidence check · ' + r.status + '. ' + item.outcome,
     'Improvement · ' + r.lesson,
     '1 Dec 2015 · CAG, chapter 6, section 6.4.1. State contact with the NDRF director on 1 December against a three-day notice benchmark. Calendar shortfall ' +
@@ -312,11 +325,7 @@ export function exportReview(item: (typeof cases)[number], trials: Trial[], limi
     auditSource,
     ...(r.flags === null
       ? []
-      : [
-          r.flags + '/12 flag AGS Colony by 10:30 IST. Model confidence withheld if any miss.',
-          agsSource,
-          secondSource,
-        ]),
+      : ['Model confidence withheld if any variant misses the reported hazard.', agsSource, secondSource]),
     'Separate hypothetical stress · 100 mm over six hours ending at 07:30. Four variants. Never an observation.',
     ...alt.options.map(describe),
     'Stress screen · ' + optionName(alt.preferred),

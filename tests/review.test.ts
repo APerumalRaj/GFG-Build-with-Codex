@@ -162,11 +162,37 @@ describe('independent review', () => {
     const note = exportReview(cases[0], archive, 30, grid.stress as Trial[])
     for (const s of [
       WARNING,
-      '0/12 flag AGS',
+      '0/12 flagged AGS',
       'No qualifying option',
       'No demonstrated causal benefit',
       cases[0].url,
     ])
       expect(note).toContain(s)
+  })
+})
+
+describe('No local evidence', () => {
+  it('exposes forecast disagreement without converting a forecast to an observation', () => {
+    const nov = grid.runs[2].rows as Trial[]
+    const r = review(nov, grid.limit, 1, 'unknown')
+    expect(r.flags).toBeNull()
+    expect(r.conclusion).toBeNull()
+    expect(r.notice).toContain('2/12 flagged')
+    expect(r.notice).toContain('no background removal')
+    expect(r.preferred).toBe(0)
+    expect(nov.filter((t) => t.ags).map((t) => t.forecast)).toEqual(['ECMWF', 'ECMWF'])
+  })
+  it('reports matched costs even when official actions are challenged and the model is withheld', () => {
+    const r = review(archive, grid.limit, 1, 'positive')
+    expect(r.tradeoff).toContain('405 fewer cancelled trips')
+    expect(r.tradeoff).toContain('9 more overloaded segments')
+    expect(r.tradeoff).toContain('no change in trips without a route')
+    expect(r.conclusion).toBeNull()
+  })
+  it('preserves an missing observation if a bulletin has no matched outcome', () => {
+    const text = exportReview(cases[1], grid.runs[1].rows as Trial[], grid.limit, grid.stress as Trial[])
+    expect(text).toContain('Missing reports leave street conditions unknown')
+    expect(text).toContain('0/12 flagged')
+    expect(text).not.toContain('missed reported waterlogging')
   })
 })

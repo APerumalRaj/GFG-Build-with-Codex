@@ -125,7 +125,7 @@ function Decisions({ load }: Load) {
         <div className={result.veto ? 'rvCaution' : ''}>
           <div className="fCap">03 · Later evidence</div>
           <h2>{result.status}</h2>
-          {result.flags !== null && <strong>{result.flags}/12 flagged AGS Colony by 10:30 IST.</strong>}
+          <strong>{result.modelCheck}</strong>
           <p>{item.outcome}</p>
           {result.flags !== null && (
             <div className="fRow">

@@ -251,7 +251,7 @@ test('V5.1 keeps later evidence separate from independent choices and exports bo
   for (const line of [
     WARNING,
     '21 Oct 2026',
-    '0/12 flag AGS Colony',
+    '0/12 flagged AGS Colony',
     'No qualifying option',
     '3 days',
     'No demonstrated causal benefit',
@@ -264,6 +264,10 @@ test('V5.1 keeps later evidence separate from independent choices and exports bo
   await click(p, '2 Nov 2026')
   await expect(p.locator('.rvSummary')).toContainText('Review an alternative')
   await expect(p.locator('.rvLesson')).toContainText('including wind')
+  await expect(p.locator('.rvSummary')).toContainText('2/12 flagged AGS Colony')
+  await expect(p.locator('.rvSummary')).toContainText('no background removal')
+  await expect(p.locator('.rvSummary')).toContainText('remain unknown')
+  await shot(p, 'v51-unknown')
   await p.getByLabel('Contact date').fill('2015-12-01')
   await expect(p.locator('.rvAudit [role=status]')).toHaveText('Falls short by 3 calendar days.')
   await p.getByLabel('Contact date').fill('')

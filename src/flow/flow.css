@@ -650,7 +650,7 @@
     top: 8px;
   }
 }
-@media (max-width: 830px) {
+@media (max-width: 1150px) {
   .flow header .fWrap {
     gap: 2px;
     padding-top: 12px;
@@ -667,6 +667,8 @@
     font-size: 13px;
     padding: 0 6px;
   }
+}
+@media (max-width: 830px) {
   .flow .fGrid,
   .flow .fTwo {
     grid-template-columns: minmax(0, 1fr);

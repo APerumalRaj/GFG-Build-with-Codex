@@ -1,0 +1,319 @@
+.acLab {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.acLab h1 {
+  margin: 0;
+}
+.acLab .fCap + h2 {
+  margin-top: 5px;
+}
+.acLab .acTag {
+  display: inline-block;
+  background: #fff2d8;
+  color: #764319;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 5px 10px;
+}
+.acLab small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  display: block;
+}
+.acTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.flow .acLab button {
+  white-space: normal;
+  min-height: 40px;
+}
+.flow .acLab .acTabs button {
+  min-height: 48px;
+  font-size: 14px;
+}
+.flow .acTabs button[aria-pressed='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+.acLab .acChoices,
+.acFilters,
+.acLegend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.acFilters {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+}
+.acOverview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 12px;
+  background: #133649;
+  color: #fff;
+  padding: 20px 0;
+  margin: 15px 0;
+}
+.acOverview > div {
+  padding: 0 22px;
+  border-right: 1px solid #ffffff38;
+}
+.acOverview > div:last-child {
+  border: 0;
+}
+.acOverview strong {
+  display: block;
+  font:
+    800 clamp(26px, 3vw, 36px) / 1.45 Manrope,
+    sans-serif;
+  letter-spacing: -0.7px;
+}
+.acOverview > div:first-child strong {
+  color: #82ead0;
+}
+.acOverview small,
+.acOverview span {
+  color: #dfedf2;
+}
+.acOverview span {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.acNote {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border-left: 3px solid var(--teal);
+  background: #eef7f5;
+  font-size: 13px;
+}
+.acSplit,
+.acMapSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr);
+  gap: 16px;
+}
+.acRows {
+  margin-top: 10px;
+}
+.acRow {
+  display: grid;
+  grid-template-columns: 1.45fr 1.85fr 1fr 0.87fr 0.83fr;
+  align-items: center;
+  font-size: 13px;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.acRow > div:nth-child(n + 3) {
+  text-align: right;
+}
+.acRow small {
+  font-size: 11px;
+}
+.acMethod span {
+  display: block;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.acHits {
+  font-size: 12px;
+}
+.acHits b {
+  color: var(--teal);
+}
+.acBar {
+  background: repeating-linear-gradient(120deg, #fad3b8 0 3px, #f3ba96 3px 6px);
+  border-radius: 5px;
+  height: 10px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.acBar.acEmpty {
+  background: #dde6e8;
+}
+.acBar i {
+  background: #0c8373;
+  height: 100%;
+  display: block;
+}
+.flow .acLab h3 {
+  margin: 19px 0 9px;
+  font-size: 16px;
+}
+.acInterval,
+.acCost,
+.acGrid {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+}
+.acInterval .fLine {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.acLab summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.acLab details .acSplit,
+.acMapSplit {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.acGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: right;
+}
+.acGrid > :first-child {
+  text-align: left;
+}
+.acCost {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.acMapSplit > div {
+  min-width: 0;
+}
+.flow svg.acMap {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.acLab .acPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+}
+.acLegend {
+  margin: 10px 0;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.acLegend span:before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+  background: #148377;
+  border-radius: 3px;
+}
+.acLegend span:nth-child(2):before {
+  background: #b0dfd2;
+}
+.acLegend span:nth-child(3):before {
+  background: #9ac6e2;
+}
+.flow .acPoint {
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  text-align: left;
+}
+@media (max-width: 1020px) {
+  .acSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 790px) {
+  .acTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .acLab details .acSplit,
+  .acMapSplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .acOverview > div {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 670px) {
+  .flow header nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .flow header nav button:last-child {
+    grid-column: 1/-1;
+  }
+  .flow header nav button,
+  .flow header nav button[aria-pressed='true'],
+  .flow header nav button:not(:disabled):hover {
+    height: 40px;
+  }
+  .acOverview {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 14px;
+    padding: 14px 0;
+  }
+  .acOverview > div:nth-child(even) {
+    border: 0;
+  }
+  .acRow {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .acMethod,
+  .acHits {
+    grid-column: 1/-1;
+  }
+  .acMethod {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .acRow > div:nth-child(n + 3) {
+    text-align: left;
+  }
+  .flow .acLab .acTabs button {
+    font-size: 12px;
+    padding: 5px;
+    gap: 5px;
+  }
+  .acLab .acChoices {
+    flex: 1 1 100%;
+  }
+  .acLab .acChoices button {
+    flex: auto;
+  }
+  .acLab .acGrid {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .acTabs svg {
+    display: none;
+  }
+  .acOverview > div {
+    padding: 0 9px;
+  }
+  .acOverview small {
+    font-size: 11px;
+  }
+  .acOverview strong {
+    font-size: 22px;
+  }
+  .acOverview span {
+    font-size: 13px;
+  }
+}

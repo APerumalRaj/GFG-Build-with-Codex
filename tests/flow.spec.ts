@@ -130,6 +130,20 @@ test('tomorrow, reload, proxy, verification and next lock on a simulated clock',
   await click(p, 'Save correction')
   await expect(p.getByText('Recorded · amended')).toBeVisible()
   await expect(p.getByText('field · SYNTH-UI-02')).toBeVisible()
+  const afterCorrection = await p.evaluate((k) => localStorage.getItem(k), key)
+  await click(p, 'Accuracy lab')
+  await click(p, 'Field evidence')
+  await expect(p.locator('.acOverview').getByText('1', { exact: true })).toHaveCount(3)
+  await expect(p.locator('.acRow').first()).toContainText('0 missed')
+  await expect(p.locator('.acRow').first()).toContainText('0 caught')
+  const exportEvent = p.waitForEvent('download')
+  await click(p, 'Export all results')
+  const aggregate = await readFile(await (await exportEvent).path(), 'utf8')
+  expect(aggregate).toContain('Adaptive rule | n 1')
+  expect(aggregate).not.toContain('SYNTH-UI')
+  expect(await p.evaluate((k) => localStorage.getItem(k), key)).toBe(afterCorrection)
+  await click(p, 'Forecast log')
+  await p.getByLabel('Saved day').selectOption('2026-08-22')
   await p.clock.setFixedTime(new Date('2026-08-23T12:05:00Z'))
   await click(p, 'Amend outcome')
   await p.getByLabel('Correction reason').selectOption('insufficient-evidence')
@@ -143,6 +157,10 @@ test('tomorrow, reload, proxy, verification and next lock on a simulated clock',
   expect(saved.labels[0].value).toBe(1)
   expect(saved.amendments.map((a: any) => a.value)).toEqual([0, null])
   expect(saved.issues[1].counts).toEqual([0, 1])
+  expect(saved.issues[0]).toEqual(JSON.parse(before!).issues[0])
+  await click(p, 'Accuracy lab')
+  await click(p, 'Field evidence')
+  await expect(p.locator('.acNote')).toContainText('No eligible checkpoint pairs')
   await p.reload()
   await click(p, 'Forecast log')
   await p.getByLabel('Saved day').selectOption('2026-08-22')
@@ -339,5 +357,115 @@ test('V5.1 shows failed correction and transfer trade-offs with a traceable erro
   for (const width of [1350, 980, 768, 540, 390, 320]) {
     await p.setViewportSize({ width, height: 795 })
     expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'width ' + width).toBe(true)
+  }
+})
+
+test('V5.2 compares equal airport cohorts and exports both cutoffs privately', async ({ page: p }) => {
+  const calls: string[] = []
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) calls.push(r.url())
+  })
+  await click(p, 'Accuracy lab')
+  const v = p.locator('.acOverview')
+  await expect(v).toContainText('65 of 101')
+  await expect(v).toContainText('87')
+  await shot(p, 'v52-airport')
+  await click(p, '50% cutoff')
+  await expect(v).toContainText('31 of 101')
+  await click(p, 'Jun–Sep 2025')
+  await expect(v).toContainText('5 of 38')
+  await click(p, '20% cutoff')
+  await expect(v).toContainText('18 of 38')
+  await click(p, 'Oct–30 Dec 2025')
+  await expect(v).toContainText('47 of 63')
+  const d = p.waitForEvent('download')
+  await click(p, 'Export all results')
+  const file = await d
+  expect(file.suggestedFilename()).toBe('CrisisRoute-accuracy-V5.2.txt')
+  const txt = await readFile(await file.path(), 'utf8')
+  for (const s of [
+    WARNING,
+    'hits 65 | misses 36 | false alarms 87',
+    'hits 31 | misses 70 | false alarms 17',
+    'hits 18 | misses 96',
+    '1419/1898',
+    'No eligible checkpoint pairs',
+  ])
+    expect(txt).toContain(s)
+  expect(calls).toEqual([])
+})
+test('V5.2 separates gauge from flood and exposes severe misses and bins', async ({ page: p }) => {
+  await click(p, 'Accuracy lab')
+  await click(p, 'Tharamani gauge')
+  await expect(p.locator('.acOverview')).toContainText('18 of 114')
+  await expect(p.locator('.acNote')).toContainText('19 of 24')
+  await expect(p.locator('.acNote')).toContainText('95.4%')
+  await p.locator('.acLab summary').click()
+  await expect(p.locator('.acLab details')).toContainText('2019')
+  await shot(p, 'v52-gauge')
+  await click(p, '2011–2014')
+  await expect(p.locator('.acOverview')).toContainText('12 of 72')
+  await click(p, '2016, 2018–19')
+  await expect(p.locator('.acOverview')).toContainText('6 of 42')
+  await expect(p.locator('.acNote')).toContainText('7 of 10')
+})
+test('V5.2 compares spatial coverage, marks misses and keeps tolerances visible', async ({ page: p }) => {
+  await click(p, 'Accuracy lab')
+  await click(p, 'Street checks')
+  const v = p.locator('.acPair')
+  await expect(v).toContainText('0 of 3')
+  await expect(v).toContainText('379 of 1,898')
+  await shot(p, 'v52-exact')
+  await click(p, 'One-cell margin')
+  await expect(v).toContainText('2 of 3')
+  await expect(v).toContainText('1,419 of 1,898')
+  await p.locator('.acPoint').nth(1).focus()
+  await p.keyboard.press('Enter')
+  await expect(p.getByText(/Cell 688/)).toContainText('Within the margin only')
+  await shot(p, 'v52-streets')
+  await p.locator('.acPoint').last().click()
+  expect(
+    await p.locator('.acMap').evaluate((svg) => {
+      const world = (svg as SVGSVGElement).viewBox.baseVal
+      return Array.from(svg.querySelectorAll('circle')).every(
+        (circle) =>
+          circle.cx.baseVal.value - circle.r.baseVal.value >= world.x &&
+          circle.cx.baseVal.value + circle.r.baseVal.value <= world.x + world.width,
+      )
+    }),
+  ).toBe(true)
+  await click(p, 'Lowest terrain')
+  await expect(v).toContainText('1 of 3')
+  await expect(v).toContainText('602 of 1,898')
+  await click(p, 'No background removal')
+  await expect(v).toContainText('1,411 of 1,898')
+})
+test('V5.2 keeps unknown evidence separate from an empty book and does not write', async ({ page: p }) => {
+  const key = 'velachery-forecast-book-v1'
+  await click(p, 'Accuracy lab')
+  await click(p, 'Field evidence')
+  await expect(p.locator('.acNote')).toContainText('No eligible checkpoint pairs')
+  expect(await p.evaluate((k) => localStorage.getItem(k), key)).toBeNull()
+  await p.evaluate((k) => localStorage.setItem(k, 'bad-book'), key)
+  await p.reload()
+  await click(p, 'Accuracy lab')
+  await click(p, 'Field evidence')
+  await expect(p.locator('.acNote')).toContainText('Coverage unknown')
+  await expect(p.locator('.acOverview')).toHaveCount(0)
+  await click(p, 'Street checks')
+  await expect(p.locator('.acPair')).toContainText('0 of 3')
+  expect(await p.evaluate((k) => localStorage.getItem(k), key)).toBe('bad-book')
+})
+test('V5.2 inspection pages and expanded calibration fit phone and desktop', async ({ page: p }) => {
+  await click(p, 'Accuracy lab')
+  for (const width of [320, 390, 600, 768, 1024, 1280]) {
+    await p.setViewportSize({ width, height: 850 })
+    for (const t of ['Airport rain', 'Tharamani gauge', 'Street checks', 'Field evidence']) {
+      await click(p, t)
+      if (await p.locator('.acLab summary').count()) await p.locator('.acLab summary').click()
+      if (width === 390 && t === 'Street checks') await shot(p, 'v52-phone')
+      const over = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+      expect(over, t + ' at ' + width).toBe(false)
+    }
   }
 })

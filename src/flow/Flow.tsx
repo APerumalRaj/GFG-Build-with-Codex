@@ -57,7 +57,8 @@ import { field, Settings, download, type Editor } from './controls'
 import { DrainPanel } from './DrainPanel'
 import './flow.css'
 import { Review } from './Review'
-const nav = ['Simulation', 'Forecast log', 'Validation', 'Decision review']
+import { AccuracyLab } from './AccuracyLab'
+const nav = ['Simulation', 'Forecast log', 'Validation', 'Decision review', 'Accuracy lab']
 const storage = 'velachery-forecast-book-v1'
 const hosted = location.protocol === 'https:' && !import.meta.env.DEV
 async function get(url: string, options?: RequestInit) {
@@ -357,7 +358,8 @@ export default function Flow() {
   const [log, update] = useState<Log>(empty),
     [busy, wait] = useState(false),
     [message, say] = useState(''),
-    [bookWarning, warnBook] = useState('')
+    [bookWarning, warnBook] = useState(''),
+    [pendingRead, reading] = useState(hosted)
   const edit = (v: Partial<Setup>) => change((old) => ({ ...old, ...v }))
   useEffect(() => {
     if (hosted)
@@ -368,6 +370,7 @@ export default function Flow() {
             'Could not retrieve the site log. Record status is unknown. The simulation is still available.',
           ),
         )
+        .finally(() => reading(false))
     else
       try {
         const str = localStorage.getItem(storage)
@@ -470,7 +473,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V5.1</sup>
+            CrisisRoute <sup>V5.2</sup>
           </div>
           <nav>
             {nav.map((v, i) => (
@@ -499,7 +502,9 @@ export default function Flow() {
             {message}
           </div>
         )}
-        {page === 3 ? (
+        {page === 4 ? (
+          <AccuracyLab log={log} unavailable={!!bookWarning || pendingRead} />
+        ) : page === 3 ? (
           <Review
             load={(scenario) => {
               change(scenario)

@@ -35,3 +35,18 @@ Original (V4.1) hosted-only artifact checker fails against the intentionally por
 - Final tested implementation da6e7d92a2652c112148531c672fa85310a7693f. python3 -B -m unittest discover -s tests -p test_history51.py -v passed 7/7. npm run check passed 19 hashed inputs, all 40 simulations with three trip choices each, 113/113 software tests, TypeScript, production build and 36/36 local browser workflows. The decision layout fits 320 through 1440 px at tested widths. The Python recalculation in the private supplement matched eight main weather rows. Deliberate mutation of the historical input in an isolated copy triggered rejection. No new learning or field result from these reruns.
 - The first portable comparison failed after appending credits to data/flow/SOURCES.md. vite.config.ts embeds this file in the HTML template. A byte comparison proved the complete difference was the 1,859-byte escaped credits suffix. Retain clean-first-mismatch.log, first-receipt.json and mismatch-check.log. Rebuild after any credit change, even one that touches no application code.
 - Corrected offline artifact passed structure validation. Size 2,276,443 bytes and SHA-256 1986a654000f5703f96b9c1c919ebfa03d6c8e8508264706a4bcbddb6da6b016. The full checkout Worker exported fetch. Structural checks establish neither publication nor persistence. Preserve Git and private evidence separately. CI gained an additional Python step. No hosted run observed.
+
+## CR-09 · V5.2 · 28 December 2026 IST
+
+Branch main, prior 72dbc3b, tested application a9f76ff. Full local check exit 0 with Node 24 and headless Chromium. Run from the checkout after setup in the README.
+
+~~~sh
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+npm run check
+node scripts/validate-artifact.mjs --offline
+~~~
+
+- 19 Python, 124 Vitest and 41 browser workflows passed. The 24-input hash and structure gate, V5.1 replay, new exact ranking comparison, TypeScript compilation, Vite single file and worker generation passed. The full checkout also passed the worker structural check. This does not verify a deployment.
+- Verified failure paths for duplicate gauge series, invalid weather and unusable observation data. Two pre-implementation missing module failures, a temporary test edit failure, an expected missing helper failure and a deliberately altered-byte rejection are retained privately. Restored tests and rechecked all four fitted and scored files after loader changes. Initial western map clipping corrected and rechecked.
+- Refit and score details appear in [the reproduction notes](../V52-REVIEW.md). A separate computation matched 30 score rows and three spatial comparisons using shared archive parsing. There is no independent field validation.
+- HTML fingerprint 6b021049c677873bae77e9f027bb50e576505b07e2db4044747775c46f8a8e85. Release receipt and clean source comparison live in the private supplement. Rollback uses the previously verified V5.1 offline file. Never replace an existing owner book during rollback.

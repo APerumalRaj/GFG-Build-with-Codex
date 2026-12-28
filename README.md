@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5.1
+## Run V5.2
 
-Open CrisisRoute-V5.1.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.2.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -15,6 +15,12 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## Accuracy lab in V5.2
+
+Select **Accuracy lab → Airport rain** and switch between the two cutoffs. The 20% screen detected 65 of 101 rainy windows with 87 false alarms. The grouped reference detected 64 with 89 false alarms. **Tharamani gauge** shows the much harder 25 mm daily test and missed heavy rainfall. **Street checks** compares the same 379-cell inspection budget with and without a location margin. **Field evidence** compares attributed outcomes with original probabilities without altering the book. No experimental model was promoted.
+
+Read the [owner review](docs/V52-RESULTS.md), [protocol](docs/V52-PROTOCOL.md) and [additional study and reproduction notes](docs/V52-REVIEW.md). The desktop and phone layouts support offline historical review. The private site and its records are separate. Check all archive parsers with `python3 -B -m unittest discover -s tests -p 'test_*.py' -v`. The npm check now includes the frozen map comparison in `npm run verify:accuracy`. Raw data are optional for software tests.
 
 ## Decision review in V5.1
 

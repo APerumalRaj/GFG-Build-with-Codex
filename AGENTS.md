@@ -66,3 +66,7 @@ Current navigation: docs/STATUS.md, docs/evidence/INDEX.md, docs/evidence/SCOREC
 ## Prototype 0.5.1 verification · 28 December 2026
 
 Keep every earlier rule and read the competition playbook at the beginning of each development or evaluation task. Read docs/V51-PROTOCOL.md, docs/V51-REVIEW-PLAN.md and docs/V51-RESULTS.md before extending the experiments. Use npm run check and python3 -B -m unittest discover -s tests -p test_history51.py -v. The first command includes the full historical replay. Preserve the original book and the distinction between historical replays, hypothetical stress cases, observed reports and field confirmations. All V5.1 outcome windows are consumed. An official action is not a training label. Never promote a simulated alternative to an official recommendation.
+
+## V5.2 · CR-09 verification
+
+Read the playbook and existing operating contract first. Continue with docs/V52-PROTOCOL.md, docs/V52-REVIEW.md and docs/V52-RESULTS.md. On Node 24 run npm run check after dependency and Chromium setup. Use `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` for all parser, learning and evaluation tests. The deployed owner service is separate. Keep every V5.2 scored period and inspection point retired. Re-running for reproducibility does not refresh a holdout. Keep field reports, gauge totals, airport codes and estimates separate. The Accuracy lab is a read-only audit. No operational model promotion.

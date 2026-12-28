@@ -44,3 +44,16 @@ Prior evidence archive manifest verified in recovered files. Private supplement 
 | CR08-T | Test, automate | da6e7d9, verify:history, release-results.json, reference.py and reference.log, release-tests.log | Local verification and CI configuration only |
 | CR08-D/S | Document, ship | V51-RESULTS.md, MODEL-REGISTRY.md, integrity.log, clean-first-mismatch.log, mismatch-check.log, release.json, clean.log, history bundle | Portable owner review only, no site change |
 | CR08-M | Model discipline | session.md, visible-excerpts.md, task scope and model limitations | No exact selector, reasoning-effort setting or scoped usage observed |
+
+## CR-09 · V5.2
+
+| Evidence | Stage | Source and private evidence | Scope |
+|---|---|---|---|
+| CR09-U | Understand | V52-PROTOCOL.md, preflight.log, archive-access.log | Distinct targets, missingness and time boundaries |
+| CR09-P | Plan | ec6592e, 6f2de5d, V52-REVIEW.md | Pre-score plans and new-target rationale |
+| CR09-B | Build | dd1fcec, 9a0cc4b, 4dece4d, caecb5b | Saved parameters, inspection screen, field comparison and UI |
+| CR09-T | Test | a87edf0, headline.log, airport-results.log, reproduce.log, reference.py, reference.log, final.log | Held-out rejection and same-data arithmetic checks, local software results |
+| CR09-R | Review | fit.log, alias.log, red-ui.log, ui-review.log, reproduction-red*.log, reproduction-review.log, screens | Quarantine, clipped marker, error paths, no promotion |
+| CR09-D | Document | V52-RESULTS.md, README, MODEL-REGISTRY, SCORECARD, session.md, visible-excerpts.md | Partial session, model and effort unverified |
+| CR09-S | Ship | release.json, bundle.log, release-files.sha256, clean.log | Local offline release only. See private receipts for executed outcomes |
+| CR09-A | Automate | 4dece4d, a9f76ff, scripts/verify-data.mjs, scripts/lock52.ts and CI workflow | Local gate executed. Hosted run unverified |

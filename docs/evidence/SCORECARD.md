@@ -127,3 +127,18 @@ The conditional case requires new verified settings evidence, independent usabil
 3. Run hosted checks and verify the scheduled process after authorization, with restricted services kept separate. High lifecycle value, medium effort.
 4. Run an independent timed administrator review with the existing trial method and a fresh, separate protocol for V5.1. Measure misinterpretations and actions. High user value, scheduling risk.
 5. Obtain matched independent route, warning and initial water observations, plus drainage measurements. Highest scientific value, high acquisition cost. Withhold claims if unavailable.
+
+## CR-09 · V5.2 development review
+
+**Owner review ready. Hold public submission.** Same internal estimate as CR-08. This is a developer self-assessment of application a9f76ff and its recorded tests. No external marks or new selector data. Conditional numbers are planning estimates only.
+
+| Criterion | Max | Estimate | Change | Conditional | Evidence and remaining gap |
+|---|---:|---:|---:|---:|---|
+| Lifecycle | 30 | 27 | 0 | 28 | High local confidence. Two locks, chronology, rejected hypotheses and release checks. No verified hosted run |
+| Codex capability use | 25 | 24 | 0 | 24 | Research, Git, data processing, UI and scripted browser tests. Incomplete original transcripts |
+| Model and effort | 20 | 6 | 0 | 14 | Inherited family evidence. No exact observable model or effort for CR-09. Application learning earns no development-selector credit |
+| Engineering | 15 | 13 | 0 | 14 | High software confidence, 124 + 19 tests and 41 workflows. Predictive miss rates preclude operational use |
+| Problem value | 10 | 8 | 0 | 9 | Coverage cost and severe misses are visible. No timed end-user trial or independent field outcome |
+| Total | 100 | 78 | 0 | 89 | No verified 90+ score |
+
+Retain the five CR-08 release priorities. Verify eligibility, rights and public-safe history before any publication. Capture authentic future settings where observable. Obtain hosted checks, an independent administrator trial and paired wet/dry evidence. The 4 January 2027 target remains personal. No submission, visibility or live booking change was performed.

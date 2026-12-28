@@ -23,3 +23,14 @@ The V5 as-drawn graph is the default exercise. The optional 67 additional inferr
 - VOCI separate revised logistic trial. Refit with June–July reports under fa4ce00. At the common 0.20 threshold, hits rose from 24 to 41 of 71 with 40 extra false flags relative to the initial fit. The two uncertainty intervals include zero. Against the original table it missed eight more positives. Reject for decisions.
 - Four per-station level-change slopes fitted through May and frozen for June and July–August checks. No station meets the changed-example count in both periods. Keep the persistence reference.
 - The response review is a transparent policy comparison and audit calculation. The three 2026 school decisions and 2015 audit are excluded from fitting. No parameter, trial date, report or historical label is promoted to the daily learning book. All periods in V51-RESULTS.md are consumed, including Kochi. Diagnostic reruns may check reproducibility only.
+
+## CR-09 · V5.2 frozen research decisions
+
+| Target | Fit and comparator | Held-out result | Decision |
+|---|---|---|---|
+| Daily Tharamani ≥25 mm | dd1fcec · standardized five-station logistic vs training month, local-only, persistence and never flag | 18/114 at 17%, 84 false, 19/24 severe missed. Brier gains 0.00036 and 0.00074 over month | Fail both periods |
+| VOMM six-hour current rain | 9a0cc4b · standardized weather and calendar logistic vs grouped forecast, time-only and rate baselines | 65/101 at 20% with 87 false vs 64/101 and 89 false. At 50% detected 31/101 with 17 false | Uncertain gains, first-period misses worse. Retain in research |
+| Velachery street inventory | dd1fcec · identical selection budget, three locked rules | All 0/3 exact. Default with margin 2/3 at 74.8% coverage | Descriptive only |
+| Field pairs | As-issued base and adaptive probabilities compared at 50% | Test fixtures only for this task | Read only. No new tuning or operational use |
+
+The [pre-score plans and results](V52-RESULTS.md) cover all studies. The comparison methods and cutoffs in this section are application research choices. Codex development settings are recorded separately when available.

@@ -10,12 +10,14 @@ All entries refer to public-safe paths or private records delivered separately. 
 | CR05-A0 | Automate | Private checks/service-before.log | Fresh owner-only GET/tick/GET, 29 Dec issue kept once, no observations, 28 Dec IST | Scheduled run pending; no rain comparison due |
 | CR05-R0 | Review | SCORECARD.md, original playbook, official organizer page | Fresh review 71/100 at b44715b | Internal estimate, missing model/effort and CI |
 | CR05-P0 | Plan | STATUS.md; next commit | Scoped frozen acceptance | No model promotion |
-
 | CR05-B1 | Build/Test | Source changes in 3756d4e, checks/red.log, green1.log, iteration1.log, tamper.log | 76+29 passed; intentional integrity failure | Synthetic software checks, not hydraulic skill |
 | CR05-B2 | Build/Review/Test | src/flow/book.ts, learn.ts, Records.tsx; tests/flow.test.ts, flow.spec.ts; private amendments checks | 19/19 focused, 77+29 first full regression | Corrected labels synthetic, no writes to live field book |
 | CR05-D1 | Document/Review | ARCHITECTURE.md, DATA-CARD.md, MODEL-REGISTRY.md, PROSPECTIVE-EVALUATION.md, ORIGINALITY.md | Current source descriptions and research gate | No authority or independent field review |
 | CR05-C1 | Automate | .github/workflows/ci.yml, scripts/verify-data.mjs, scripts/release-proof.mjs | Local executable gate; proof in private supplement | GitHub Actions run not observed |
 | CR05-R1 | Review | SCORECARD.md | Internal 78 candidate, 91 conditional | Exact model effort unknown |
 | CR05-S1 | Ship | Private release-check.log, release.json, deployment receipt and post-deploy service check (if successful) | See separate actual receipt | No public publication or submission |
+| CR06-R1 | Review/Release | docs/evidence/RELEASE-READINESS.md | V4 independent 69 and internal V4.1 78 reconciled; rights and history gates identified | No new score or publication |
+| CR06-T1 | Review/Problem fit | docs/REVIEWER-TRIAL.md | Protocol prepared | No independent participants or measured results yet |
+| CR06-S1 | Test/Ship | scripts/validate-artifact.mjs --offline, local private portable-check/retry logs | Clean portable build, 77 tests + 29 browser workflows, unchanged offline artifact SHA; missing browser initial setup corrected; malformed HTML rejected | No deployed change or hosted CI run |
 
 Prior evidence archive manifest verified in recovered files. Private supplement contains check logs and actual times, not imagined telemetry. See docs/MODEL-REGISTRY.md for expected model record.

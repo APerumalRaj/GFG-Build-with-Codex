@@ -16,3 +16,10 @@ Hash/URL lineage: data/flow/inputs.json, data/flow/SOURCES.md, data/south/POPULA
 ## V5 physical scenario family · CR-07
 
 The V5 as-drawn graph is the default exercise. The optional 67 additional inferred links are a sensitivity test. Both use 60 s drain steps, finite storage and a 20 mm/h cell inlet assumption. No parameter was fitted to flood labels. Single-channel uniform-flow agreement, whole-grid conservation and step-size checks are documented in V5-RESULTS.md. These cover numerics only. No change to the dated velachery-flow-1 issue, scoring or learning rule. No operational promotion. The forecast book retains its original v1 identifier alongside its V4.1 implementation.
+
+## CR-08 · Frozen on 28 December 2026
+
+- VOMM weather-code frequency table with 12 prior examples of smoothing, 48 h maturation and 60-day lookback. Frozen for testing as of August 1, 2026. The July update history missed all 44 subsequent qualifying rain windows at the 0.50 cutoff. Reject for operational classification.
+- VOCI separate revised logistic trial. Refit with June–July reports under fa4ce00. At the common 0.20 threshold, hits rose from 24 to 41 of 71 with 40 extra false flags relative to the initial fit. The two uncertainty intervals include zero. Against the original table it missed eight more positives. Reject for decisions.
+- Four per-station level-change slopes fitted through May and frozen for June and July–August checks. No station meets the changed-example count in both periods. Keep the persistence reference.
+- The response review is a transparent policy comparison and audit calculation. The three 2026 school decisions and 2015 audit are excluded from fitting. No parameter, trial date, report or historical label is promoted to the daily learning book. All periods in V51-RESULTS.md are consumed, including Kochi. Diagnostic reruns may check reproducibility only.

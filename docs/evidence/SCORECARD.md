@@ -106,3 +106,24 @@ Next priorities: (1) authentic per-task model/effort selection records and publi
 The conditional case requires new verified settings evidence, independent usability results and successful automation. It assumes less recovery of missing configuration proof than the old 91 target. It is neither a guarantee nor a ceiling. The earlier independent 69 applied to V4. There is no verified 90+ score.
 
 **Ready for owner review. Hold submission.** Highest priorities before the target date are to confirm the personal deadline and publication rights, capture authentic model settings during remaining consequential work, verify a public-safe repository and hosted CI after authorization, complete an independent user trial, and obtain prospective sensor/field comparisons with a defensible baseline. Preserve genuine history, evidence pack, AGENTS.md and the runnable offline release. Keep the forecast service and private history out of the public package. No assumed result for any of these pending items.
+
+## CR-08 · V5.1 owner review
+
+28 December 2026 IST. Tested implementation da6e7d9. Rechecked the [published categories and required artifacts](https://www.geeksforgeeks.org/build-with-codex-access-code). This is a conservative developer assessment. Carry forward the previous subcriterion allocation without increasing any award for test quantity. No independent V5.1 judging took place.
+
+| Category | Max | Internal | Change vs V5 | Conditional | Evidence and gap |
+|---|---:|---:|---:|---:|---|
+| Lifecycle | 30 | 27 | 0 | 28 | High confidence in protocol locks, documented rejection, regression and offline release. No observed hosted automation. |
+| Codex capabilities | 25 | 24 | 0 | 24 | Strong sourcing, staged experiments, source inspection, verification, browser and Git evidence. Incomplete historical transcripts. |
+| Model and effort | 20 | 6 | 0 | 14 | Low confidence beyond earlier family evidence. Exact selector and effort remain unknown. Flood-model trials earn no selector credit. |
+| Working result | 15 | 13 | 0 | 14 | Strong local software verification. One area-level hazard miss, no validated road or school outcomes. |
+| Problem value | 10 | 8 | 0 | 9 | Useful disagreement and warning checks. No measured authority trial or real reduction in harm. |
+| Total | 100 | 78 | 0 | 89 | Conditional figures require new evidence. No verified score above 90. |
+
+**Owner review ready. Hold contest submission.** Runnable release available. Evidence supplement and history are private. Public GitHub repository, release permission, eligibility and deadline confirmation remain unresolved. The personal target is 4 January 2027.
+
+1. Check the submission window, public-safe history and redistribution rights before publication. Mandatory, high exposure risk, medium effort.
+2. Capture actual selector and effort evidence during new consequential work, if visible. Highest point exposure, low effort and impossible to reconstruct reliably.
+3. Run hosted checks and verify the scheduled process after authorization, with restricted services kept separate. High lifecycle value, medium effort.
+4. Run an independent timed administrator review with the existing trial method and a fresh, separate protocol for V5.1. Measure misinterpretations and actions. High user value, scheduling risk.
+5. Obtain matched independent route, warning and initial water observations, plus drainage measurements. Highest scientific value, high acquisition cost. Withhold claims if unavailable.

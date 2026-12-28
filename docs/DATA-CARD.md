@@ -23,3 +23,9 @@ Corrections retain the original attestation and subsequent private references. E
 ## V5 amendments
 
 data/flow/network.json contains 189 length joins for the original eligible reaches and 68 connection candidates with provenance. Two outlet-source conflicts are filtered at graph compilation, one from each set. The final graphs have 188 and 255 active links. SHA-256 and geometry checks in scripts/prepare-network.py apply to the pinned sources. The derivative is included in the 17-file JSON integrity manifest. See data/flow/SOURCES.md. No new outcome data or identities are ingested.
+
+## CR-08 · Offline experimental inputs
+
+Two 2026 six-hour calendars each have 1,388 potential slots. Chennai uses 552 initial and 219 feedback windows and scores 221 then 231. Kochi uses 490 initial and 188 feedback and scores 186 then 199. Six Kochi windows were discarded on invalid precipitation. There are 118 and 275 unknown report labels respectively among accepted forecasts. Additional usable windows fall into the date buffers and case exclusions. A negative means a complete half-hourly message series without a current rain code. No claim about all intervening minutes follows. Airport stations differ from the pilot streets. Complete-case filtering can bias results when bad weather causes missing reports.
+
+Water data are aggregate training and evaluation summaries from 325 training and 258 test station-days, four subways. A valid pair needs unique finite readings at all three scheduled local times. Data do not establish instrument reference, usable capacity or safe access. See V51-RESULTS.md, V51-PROTOCOL.md, V51-REVIEW-PLAN.md and data/flow/SOURCES.md for exact horizons, exclusions and provenance. Source reports are contextual evidence. Later outcomes remain outside all model inputs.

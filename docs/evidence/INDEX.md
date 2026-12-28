@@ -32,3 +32,15 @@ Prior evidence archive manifest verified in recovered files. Private supplement 
 | CR07-UI | Build, Review · usefulness | f8cb05d, Atlas, DrainPanel and flow.spec.ts, private browser1.log and briefing-retry.log | One first-run test failure corrected, mobile emulation |
 | CR07-S | Ship, Automate · engineering | f8cb05d, CHECKS.md, private full.log and clean.log, offline SHA-256 and release receipt | Local 95 + 32, no V5 deployment or hosted Actions |
 | CR07-D | Document · model discipline | V5-RESULTS.md, MODEL-REGISTRY.md, private partial session and selected visible turns | Exact model selector, effort and tokens unavailable |
+
+## CR-08 · V5.1 scope · 28 December 2026 IST
+
+| ID | Stage | Source, action and private evidence | Constraint |
+|---|---|---|---|
+| CR08-U/P | Understand, plan | c3ddc38 baseline, 88e2275 protocol, CAG guidance and dated secondary reports, preflight.log | High-stakes advisory use excluded |
+| CR08-B1 | Build, test | fa4ce00, red.log, rain.json, prepare.log | Chennai missed 44 positives, subsequent Kochi trial frozen separately |
+| CR08-B2 | Improve, test | d750a44, prepare2.log then prepare3.log, transfer.json, focus.log and inputs.log | Rejected hourly negatives, did not impute |
+| CR08-R | Review, build | b4156ec, ui1.log and full.log, source warning, amended briefing and mobile checks | The first visual presentation overemphasised a withheld choice |
+| CR08-T | Test, automate | da6e7d9, verify:history, release-results.json, reference.py and reference.log, release-tests.log | Local verification and CI configuration only |
+| CR08-D/S | Document, ship | V51-RESULTS.md, MODEL-REGISTRY.md, integrity.log, release.json, clean.log, history bundle | Portable owner review only, no site change |
+| CR08-M | Model discipline | session.md, visible-excerpts.md, task scope and model limitations | No exact selector, reasoning-effort setting or scoped usage observed |

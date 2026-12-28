@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5
+## Run V5.1
 
-Open CrisisRoute-V5.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.1.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -15,6 +15,12 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## Decision review in V5.1
+
+Start with **Decision review → 21 Oct 2026**. The traffic test alone would have kept normal trips. All twelve variants miss the separately reported AGS Colony waterlogging. The result is withheld. Compare the 23 October schedule and 2 November precaution. Try **100 mm stress test → Open on map** for a separate hypothetical case. Use **Export case** for the comparison and sources. The 2015 timing check compares documented state contact with the cited rescue notice guideline.
+
+In **Learning results**, inspect one of the 219 delayed Chennai corrections and the separate Kochi trial. Held-out errors remain visible. No new classifier, historical outcome or school decision enters the operational book. Read [V5.1 findings and replication](docs/V51-RESULTS.md), [first protocol](docs/V51-PROTOCOL.md) and [second protocol](docs/V51-REVIEW-PLAN.md). Run `npm run verify:history` for the full archive comparison. Use `python3 -B -m unittest discover -s tests -p test_history51.py -v` for seven standard-library checks. The default offline run needs no Python.
 
 ## Two-minute review
 

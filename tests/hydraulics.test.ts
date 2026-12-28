@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { defaults, run, assess } from '../src/flow/core'
+import { createHash } from 'node:crypto'
+import { empty, issue } from '../src/flow/learn'
+import { buildNetwork, router, networks, manning, priority, type Reach } from '../src/flow/drainage'
+import { accessDifference, bulletin, forecastSetup } from '../src/flow/core'
 
 describe('V5 water accounting', () => {
   it('cannot capture rain through a closed inlet', () => {
@@ -10,11 +14,6 @@ describe('V5 water accounting', () => {
     expect(t.drain?.captured).toBe(0)
   })
 })
-
-import { createHash } from 'node:crypto'
-import { empty, issue } from '../src/flow/learn'
-import { buildNetwork, router, networks, manning, priority, type Reach } from '../src/flow/drainage'
-import { bulletin, forecastSetup } from '../src/flow/core'
 
 const edge = (name: string, a: number, b: number): Reach => ({
   name,
@@ -174,4 +173,21 @@ describe('Named junctions and finite drain stores', () => {
     expect(message).toContain('Inferred connections are hypothetical')
     expect(message).toContain(priority(sim.timing[3].drain!)![0])
   })
+})
+
+it('reports V5 access disagreements per segment in both directions and rejects mixed hours', () => {
+  const s = defaults(),
+    h = defaults('extended')
+  const sim = run(s),
+    a = assess(s, sim, 3),
+    b = assess(h, run(h), 3)
+  const changes = accessDifference(a, b)
+  expect(changes.both + changes.onlyDrawn).toBe(a.blocked)
+  expect(changes.both + changes.onlyInferred).toBe(b.blocked)
+  const different = a.state.filter((x, i) => x.blocked !== b.state[i].blocked).length
+  expect(changes.onlyDrawn + changes.onlyInferred).toBe(different)
+  expect(changes.roads.reduce((n, item) => n + item.total, 0)).toBe(different)
+  expect(new Set(changes.roads.map((v) => v.name)).size).toBe(changes.roads.length)
+  expect(accessDifference(a, a).roads).toEqual([])
+  expect(() => accessDifference(assess(s, sim, 4), b)).toThrow(/Incompatible/)
 })

@@ -54,6 +54,7 @@ import { readBook } from './book'
 import { Validation, Records } from './Records'
 import Atlas from './Atlas'
 import { field, Settings, download, type Editor } from './controls'
+import { DrainPanel } from './DrainPanel'
 import './flow.css'
 const nav = ['Simulation', 'Forecast log', 'Validation']
 const storage = 'velachery-forecast-book-v1'
@@ -198,6 +199,13 @@ function Impact({ s, edit, r, sim, hour }: Editor & { r: Assessment; sim: Simula
             drainage + {fmt(t.discharge)} released at outlets + {fmt(t.pumping)} pumped + {fmt(t.stored)} stored.
             Residual {Math.abs(t.delta).toExponential(2)} m³.
           </p>
+          {t.drain && (
+            <p>
+              Of all storage, {fmt(t.drain.held)} m³ is in drains. Inlets captured {fmt(t.drain.captured)} m³.
+              Unresolved ends returned {fmt(t.drain.returned)} m³ and full channels returned{' '}
+              {fmt(t.drain.overflow)} m³ to the surface. These returns remain in the total balance.
+            </p>
+          )}
           <p>
             Internal transfers total {fmt(t.through)} m³ in conduits and {fmt(t.net)} m³ over terrain. The same
             water can move more than once.
@@ -258,13 +266,17 @@ function ResponsePlan({ r, s, edit, sim }: Editor & { r: Assessment; sim: Simula
             <div key={i}>
               Centre {'ABCD'[i]}
               <b>{r.sites[i] ? r.allocated.used[i] + ' / ' + r.sites[i] : 'Excluded'}</b>
-              {r.sites[i] ? 'Assigned / available' : s.capacity[i] ? 'Critical or water cell' : 'No places offered'}
+              {r.sites[i]
+                ? 'Assigned / available'
+                : s.capacity[i]
+                  ? 'Critical or water cell'
+                  : 'No places offered'}
             </div>
           ))}
         </div>
         <p>
-          Assignments maximise people placed, then minimise estimated travel time. Each area has one road origin and
-          a {s.limit}-minute travel limit. Confirm site access and staffing before use.
+          Assignments maximise people placed, then minimise estimated travel time. Each area has one road origin
+          and a {s.limit}-minute travel limit. Confirm site access and staffing before use.
         </p>
       </section>
       <div className="fTwo">
@@ -337,7 +349,7 @@ function ResponsePlan({ r, s, edit, sim }: Editor & { r: Assessment; sim: Simula
 }
 
 export default function Flow() {
-  const [s, change] = useState(()=>defaults()),
+  const [s, change] = useState(() => defaults()),
     [hour, jump] = useState(3),
     [page, go] = useState(0),
     [open, settings] = useState(false)
@@ -351,7 +363,9 @@ export default function Flow() {
       get('/api/log')
         .then((x) => update(readBook(x.log)))
         .catch(() =>
-          warnBook('Could not retrieve the site log. Record status is unknown. The simulation is still available.'),
+          warnBook(
+            'Could not retrieve the site log. Record status is unknown. The simulation is still available.',
+          ),
         )
     else
       try {
@@ -455,7 +469,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V4</sup>
+            CrisisRoute <sup>V5</sup>
           </div>
           <nav>
             {nav.map((v, i) => (
@@ -565,6 +579,7 @@ export default function Flow() {
                 </>
               )}
             </div>
+            <DrainPanel {...{ s, edit, r }} />
             <div className="fStats fHead">
               <div>
                 <span>
@@ -641,10 +656,10 @@ export default function Flow() {
               <Impact {...{ s, r, sim, edit, hour }} />
             </div>
             <p className="fSub">
-              Bars show exposure before manual reports. Rain totals exclude local adjustments. Cell excess is stored
-              water above assumed capacity, expressed over the whole cell. Watch ≥10 mm · high ≥30 · critical ≥75.
-              High and critical cells count toward exposure. These values cannot establish street depth or building
-              damage.
+              Bars show exposure before manual reports. Rain totals exclude local adjustments. Cell excess is
+              stored water above assumed capacity, expressed over the whole cell. Watch ≥10 mm · high ≥30 ·
+              critical ≥75. High and critical cells count toward exposure. These values cannot establish street
+              depth or building damage.
             </p>
             <Sensitivity s={s} r={r} />
             <ResponsePlan {...{ s, edit, r, sim }} />

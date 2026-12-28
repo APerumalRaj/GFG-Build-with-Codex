@@ -1,4 +1,4 @@
-import { defaults, run, assess, areas, cellZones, type Setup } from '../src/flow/core'
+import { accessDifference, defaults, run, assess, areas, cellZones, type Setup } from '../src/flow/core'
 import { buildNetwork, router, networks, priority } from '../src/flow/drainage'
 const line = {
   name: 'A->B',
@@ -80,4 +80,7 @@ const examples = [
   test('lower rain', { scale: 80 }),
   test('higher rain', { scale: 120 }),
 ]
-console.log(JSON.stringify({ uniform, topology, examples }, null, 2))
+const a = defaults(),
+  b = defaults('extended')
+const access = accessDifference(assess(a, run(a), 3), assess(b, run(b), 3))
+console.log(JSON.stringify({ uniform, topology, examples, access }, null, 2))

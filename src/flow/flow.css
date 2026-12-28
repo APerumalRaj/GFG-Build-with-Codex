@@ -809,3 +809,125 @@
   background: white;
   color: #193e4b;
 }
+
+.flow .fDrain {
+  padding: 14px 18px;
+}
+.flow .fDrainTop,
+.flow .fDrainTop label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.flow .fDrainTop label {
+  font-weight: 750;
+  gap: 8px;
+}
+.flow .fDrainTop label svg {
+  color: var(--teal);
+}
+.flow .fDrainInfo {
+  display: grid;
+  flex: 1 1 270px;
+  font-size: 13px;
+  gap: 2px;
+}
+.flow .fDrainInfo span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.flow .fDrainCompare,
+.flow .fInspect {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--edge);
+}
+.flow .fModeGrid,
+.flow .fReadings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.flow .fModeGrid article,
+.flow .fReadings > div,
+.flow .fInspectTop {
+  padding: 14px;
+  border: 1px solid var(--edge);
+  background: #f7f9fa;
+  border-radius: 11px;
+  font-size: 13px;
+}
+.flow .fModeGrid h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.flow .fModeGrid article[data-active='true'],
+.flow .fInspectTop {
+  background: #edf9f6;
+  border-color: #91c5bc;
+}
+.flow .fModeGrid b {
+  font: 800 23px Manrope;
+  margin-right: 3px;
+}
+.flow .fInspectTop {
+  margin-top: 12px;
+}
+.flow .fReadings > div {
+  padding: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.flow .fReadings b {
+  display: block;
+  font-size: 15px;
+  color: var(--navy);
+}
+.flow .fInspect select {
+  min-width: 0;
+}
+.flow .fInspect h3,
+.flow .fDrainCompare h3 {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .flow .fModeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow .fDrainTop {
+    align-items: start;
+    flex-direction: column;
+  }
+  .flow .fDrainInfo {
+    flex: auto;
+  }
+  .flow .fReadings {
+    gap: 5px;
+  }
+  .flow .fReadings > div {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .flow .fReadings b {
+    font-size: 13px;
+  }
+  .flow .fDrainTop label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .flow .fDrainTop label svg {
+    display: none;
+  }
+}
+.flow .fRouteDiff {
+  padding: 12px 14px;
+  border-left: 3px solid #ac6724;
+  border-radius: 4px;
+  background: #fff8ed;
+  margin: 12px 0;
+}
+.flow .fRouteDiff p {
+  margin-bottom: 0;
+}

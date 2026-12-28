@@ -405,6 +405,29 @@ export function assess(s: Setup, sim: Simulation, hour: number) {
 import { roads } from '../pilot/model'
 const roadsForLoad = roads.map((r) => r[1])
 export type Assessment = ReturnType<typeof assess>
+// These are differences between two exclusions on the same road graph. A common
+// exclusion is still a scenario result and no agreement establishes passability.
+export function accessDifference(a: Assessment, b: Assessment) {
+  if (a.t.t !== b.t.t || a.state.length !== b.state.length) throw Error('Incompatible snapshots')
+  let both = 0,
+    onlyDrawn = 0,
+    onlyInferred = 0
+  const changed = new Map<string, number>()
+  a.state.forEach((state, i) => {
+    const x = !!state.blocked,
+      y = !!b.state[i].blocked
+    if (x && y) both++
+    if (x === y) return
+    if (x) onlyDrawn++
+    else onlyInferred++
+    const name = roadName(edges[i].road)
+    changed.set(name, (changed.get(name) ?? 0) + 1)
+  })
+  const roads = [...changed]
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, total]) => ({ name, total }))
+  return { both, onlyDrawn, onlyInferred, roads }
+}
 export function bulletin(s: Setup, r: Assessment) {
   const f = r.ranked[0]
   const d = r.t.drain,

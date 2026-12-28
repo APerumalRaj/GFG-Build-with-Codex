@@ -29,8 +29,9 @@ const sections: [string, string, [Scalar, string, number, number?][]][] = [
   ],
   [
     'Drainage',
-    'The mapped network is partial. Background drainage is an assumed loss at every land cell. The outlet factor limits background flow and recorded outlets.',
+    'V5 limits intake across each inlet cell. The mapped network is partial. Background drainage is an assumed loss at every land cell. The outlet factor limits background flow and recorded outlets.',
     [
+      ['inlet', 'V5 inlet limit mm/h', 150],
       ['bypass', 'Background mm/h', 50],
       ['rough', 'Manning n × 1,000', 80, 10],
       ['outfall', 'Outlet availability %', 100],
@@ -90,7 +91,9 @@ export function Settings({ s, edit, close }: Editor & { close: () => void }) {
           <h3>{title}</h3>
           <p>{note}</p>
           <div className="fFields">
-            {fields.map(([key, name, max, min]) => field(name, s[key], max, (v) => edit({ [key]: v }), min))}
+            {fields
+              .filter(([k]) => k !== 'inlet' || s.drainMode !== 'legacy')
+              .map(([key, name, max, min]) => field(name, s[key], max, (v) => edit({ [key]: v }), min))}
           </div>
         </section>
       ))}

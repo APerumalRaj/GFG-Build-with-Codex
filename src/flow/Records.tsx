@@ -63,6 +63,7 @@ export function Records({
         <div>
           <div className="fCap">{hosted ? 'Private site' : 'This browser'} · India time</div>
           <h1>Forecast log</h1>
+          <p>Issues and replays use V4.1. Switching to V5 in the exercise preserves every original score.</p>
         </div>
         <div className="fRow">
           <button
@@ -113,9 +114,9 @@ export function Records({
           What changes after a mistake?
         </h2>
         <p>
-          The daily run saves both forecast sources, simulation inputs, model weights and eight checkpoint scores. When
-          a day ends, the log can compare rainfall with a later weather estimate. Only a confirmed wet or dry field
-          check updates the experimental classifier. Lower Brier loss means smaller probability errors.
+          The daily run saves both forecast sources, simulation inputs, model weights and eight checkpoint scores.
+          When a day ends, the log can compare rainfall with a later weather estimate. Only a confirmed wet or dry
+          field check updates the experimental classifier. Lower Brier loss means smaller probability errors.
         </p>
         <p>
           Corrections preserve original outcomes and only affect future learning. Scores use the latest effective
@@ -154,8 +155,8 @@ export function Records({
                 timeZone: 'Asia/Kolkata',
               })}{' '}
               IST · {i.version} · {sum(i.counts)} field check
-              {sum(i.counts) === 1 ? '' : 's'} at issue · {fmt(i.exposed)} maximum simultaneous exposure in the first 24
-              h. Default settings with no local blockage.
+              {sum(i.counts) === 1 ? '' : 's'} at issue · {fmt(i.exposed)} maximum simultaneous exposure in the
+              first 24 h. Default settings with no local blockage.
             </p>
             <div className="fStats">
               <div>
@@ -176,8 +177,8 @@ export function Records({
               </div>
             </div>
             <p>
-              Gauge result · {observed(-1) ? observed(-1)!.value + ' mm' : 'Unknown'}. The later Open-Meteo estimate is
-              a model comparison only. An incomplete day may remain unknown.
+              Gauge result · {observed(-1) ? observed(-1)!.value + ' mm' : 'Unknown'}. The later Open-Meteo
+              estimate is a model comparison only. An incomplete day may remain unknown.
             </p>
             <div className="fScroll">
               <table>
@@ -204,8 +205,8 @@ export function Records({
               </table>
             </div>
             <p>
-              Scores are uncalibrated estimates of waterlogging at the checkpoint at any time that day. They start from
-              assumed coefficients. They do not describe household risk.
+              Scores are uncalibrated estimates of waterlogging at the checkpoint at any time that day. They start
+              from assumed coefficients. They do not describe household risk.
             </p>
           </section>
           <section className="fCard">
@@ -216,8 +217,8 @@ export function Records({
               <>
                 <p>
                   Use the station’s local-day total or records covering the named checkpoint. A wet result needs
-                  documented waterlogging. A dry result needs reliable all-day coverage. Missing or uncertain records
-                  stay unknown.
+                  documented waterlogging. A dry result needs reliable all-day coverage. Missing or uncertain
+                  records stay unknown.
                 </p>
                 <div className="fRow">
                   <select
@@ -300,8 +301,9 @@ export function Records({
                 {(!original || amending) && (
                   <>
                     <p>
-                      Use an opaque ID for the underlying private record, such as CHECK-001. Keep supporting material
-                      outside the site. Avoid names, addresses or personal information. This is an owner attestation.
+                      Use an opaque ID for the underlying private record, such as CHECK-001. Keep supporting
+                      material outside the site. Avoid names, addresses or personal information. This is an owner
+                      attestation.
                     </p>
                     {amending && (
                       <div className="fFields">
@@ -369,8 +371,9 @@ export function Records({
                       </label>
                     </div>
                     <label className="fInline">
-                      <input type="checkbox" checked={confirmed} onChange={(e) => confirm(e.target.checked)} />I checked
-                      the source, location and date. This appends a dated record and preserves original history.
+                      <input type="checkbox" checked={confirmed} onChange={(e) => confirm(e.target.checked)} />I
+                      checked the source, location and date. This appends a dated record and preserves original
+                      history.
                     </label>
                     <button
                       className="fPrimary"
@@ -427,6 +430,7 @@ export function Validation() {
         <div>
           <div className="fCap">Evidence · independent checks</div>
           <h1>Validation</h1>
+          <p>These are earlier experiments. V5 has numerical checks only. Street flooding remains unverified.</p>
         </div>
         <span className="fPill">Experimental models only</span>
       </div>
@@ -437,8 +441,8 @@ export function Validation() {
         </h2>
         <p>
           No consistent advantage appeared. The new rain model missed both qualifying days on the final split. The
-          revised channel model slightly underperformed a no-change prediction. No statistical model controls the map,
-          access or public advice.
+          revised channel model slightly underperformed a no-change prediction. No statistical model controls the
+          map, access or public advice.
         </p>
         <div className="fScroll">
           <table>
@@ -487,9 +491,10 @@ export function Validation() {
           </table>
         </div>
         <p>
-          Rain uses Brier loss vs training frequency for ≥5 mm at Anna University, 25% flag cutoff. The gauge is about
-          3.6 km away. 21 days were unusable in May–June. Rain-hour alignment is uncertain. Channel uses mean absolute
-          error in native readings at Veerangal Odai vs persistence over two hours. Lower is better within each row.
+          Rain uses Brier loss vs training frequency for ≥5 mm at Anna University, 25% flag cutoff. The gauge is
+          about 3.6 km away. 21 days were unusable in May–June. Rain-hour alignment is uncertain. Channel uses mean
+          absolute error in native readings at Veerangal Odai vs persistence over two hours. Lower is better within
+          each row.
         </p>
       </section>
       <div className="fTwo">
@@ -565,10 +570,10 @@ export function Validation() {
       <section className="fCard">
         <h2>Where would we inspect first?</h2>
         <p>
-          With the same budget of {spatial.budget} of {spatial.land} land cells, the 120 mm exercise and low elevation
-          each found {spatial.routing.hits} of {spatial.records} GCC 2020 hotspots. Counting immediate neighbours found
-          five for the simulation but covered 1,445 of 1,980 cells. Low elevation found six across 617 cells. These are
-          reported hotspots only. Street-level precision and flood accuracy remain unknown.
+          With the same budget of {spatial.budget} of {spatial.land} land cells, the 120 mm exercise and low
+          elevation each found {spatial.routing.hits} of {spatial.records} GCC 2020 hotspots. Counting immediate
+          neighbours found five for the simulation but covered 1,445 of 1,980 cells. Low elevation found six across
+          617 cells. These are reported hotspots only. Street-level precision and flood accuracy remain unknown.
         </p>
       </section>
     </>

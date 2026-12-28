@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { networks, priority } from './drainage'
+import { DrainInspector, nearestReach } from './DrainPanel'
 import { Minus, Plus, LocateFixed, MapPin, Undo2 } from 'lucide-react'
 import { hubs, survey, areas, cellZones, clamp, fmt, type Assessment, type Setup } from './core'
 import { W, H, nx, dx, dy, points, geo, grid, coords, roads, height, centre, type XY } from '../pilot/model'
@@ -12,6 +14,19 @@ export default function Atlas({ r, s, edit }: Props) {
   const [layer, setLayer] = useState('Exposure'),
     [zoom, scale] = useState(1),
     [inspect, select] = useState<XY | null>(null)
+  const [selected, choose] = useState<string | null>(null)
+  const graph = s.drainMode === 'legacy' ? null : networks[s.drainMode]
+  const top = r.t.drain && priority(r.t.drain)
+  const requested = graph?.links.findIndex((l) => l.name === selected) ?? -1
+  const current = requested >= 0 ? requested : Math.max(0, graph?.links.findIndex((l) => l.to === top?.[0]) ?? 0)
+  function pick(i: number) {
+    const l = graph!.links[i]
+    const end = l.path.at(-1)! as XY
+    choose(l.name)
+    select(end)
+    pan(end)
+    scale(Math.max(zoom, 2))
+  }
   const [center, pan] = useState<XY>([W / 2, H / 2])
   const w = W / zoom,
     h = H / zoom,
@@ -91,11 +106,23 @@ export default function Atlas({ r, s, edit }: Props) {
         line([...a, ...b], '', shade, size + (pass ? 0 : 1))
       })
     if (layer === 'Drains') {
+      const enabled = new Set(graph?.links.map((l) => l.name))
       for (const l of survey.links) {
-        const live = l.ok && l.a !== l.b
-        g.setLineDash(live ? [] : [3 * d, 3 * d])
-        line(l.path.flat(), '', live ? '#006d67' : '#838397', live ? 3.6 : 1.9)
-        if (live) {
+        if (graph ? enabled.has(l.name) : l.ok && l.a !== l.b) continue
+        g.setLineDash(graph ? [] : [3 * d, 3 * d])
+        line(l.path.flat(), '', '#838397', 1.8)
+      }
+      const active =
+        graph?.links ??
+        survey.links.filter((l) => l.ok && l.a !== l.b).map((l) => ({ ...l, connected: true, kind: 'survey' }))
+      active.forEach((l, i) => {
+        const chosen = graph && current === i
+        g.setLineDash([])
+        if (chosen) line(l.path.flat(), '', '#fff', 10)
+        g.setLineDash(l.kind === 'survey' ? [] : [6 * d, 4 * d])
+        line(l.path.flat(), '', chosen ? '#172c62' : l.connected ? '#006d67' : '#ad5628', chosen ? 6 : 3.3)
+        g.setLineDash([])
+        if (l.path.length > 1) {
           const a = l.path.at(-2)!,
             p = l.path.at(-1)!,
             u = Math.atan2(p[1] - a[1], p[0] - a[0])
@@ -111,6 +138,14 @@ export default function Atlas({ r, s, edit }: Props) {
             '#122f4e',
           )
         }
+      })
+      if (graph) {
+        const [px, py] = graph.links[current].path.at(-1)!
+        g.beginPath()
+        g.arc(px, py, 10 * d, 0, 2 * Math.PI)
+        g.strokeStyle = '#142957'
+        g.lineWidth = 3 * d
+        g.stroke()
       }
       g.setLineDash([])
       for (const { p } of survey.out) {
@@ -160,7 +195,7 @@ export default function Atlas({ r, s, edit }: Props) {
       g.lineWidth = 2.3 * d
       g.strokeRect(p[0] - dx / 2, p[1] - dy / 2, dx, dy)
     }
-  }, [s, r, layer, x, y, w, h, inspect, k])
+  }, [s, r, layer, x, y, w, h, inspect, k, graph, current])
   return (
     <section className="fCard fAtlas">
       <div className="fLine">
@@ -204,6 +239,7 @@ export default function Atlas({ r, s, edit }: Props) {
             const box = e.currentTarget.getBoundingClientRect(),
               p: XY = [x + ((e.clientX - box.left) / box.width) * w, y + ((e.clientY - box.top) / box.height) * h]
             select(p)
+            if (graph && layer === 'Drains') choose(graph.links[nearestReach(graph, p)].name)
           }}
         />
         <div className="fZoom">
@@ -228,7 +264,13 @@ export default function Atlas({ r, s, edit }: Props) {
       <div className="fKey">
         {(layer === 'Drains'
           ? [
-              ['#006d67', 'Transfer'],
+              ...(graph
+                ? [
+                    ['#006d67', 'Outlet path'],
+                    ['#ad5628', 'Unresolved'],
+                    ['#172c62', 'Selected'],
+                  ]
+                : [['#006d67', 'Transfer']]),
               ['#838397', 'Other survey'],
               ['#4f43c2', 'Outlet'],
             ]
@@ -253,10 +295,16 @@ export default function Atlas({ r, s, edit }: Props) {
       </div>
       <p className="fSub">
         {layer === 'Drains'
-          ? 'Arrows show assumed direction. Dashed reaches stay out of transfers.'
+          ? graph
+            ? 'Tap to select the nearest active reach. The ring marks its downstream end.' +
+              (s.drainMode === 'extended' ? ' Dashed lines are inferred.' : '')
+            : 'Arrows show assumed direction. Dashed reaches stay out of transfers.'
           : 'A–D are hypothetical centres. Tap a cell to inspect it. Zoom and drag to explore.'}{' '}
         © OpenStreetMap contributors.
       </p>
+      {graph && r.t.drain && layer === 'Drains' && (
+        <DrainInspector g={graph} s={s} d={r.t.drain} index={current} pick={pick} />
+      )}
       {inspect && (
         <div className="fNote">
           <strong>

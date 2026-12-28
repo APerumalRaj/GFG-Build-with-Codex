@@ -24,7 +24,7 @@ export function Sensitivity({ s, r }: { s: Setup; r: Assessment }) {
   )
 }
 function Test({ s, r }: { s: Setup; r: Assessment }) {
-  const cases = useMemo(() => {
+  const simulations = useMemo(() => {
     const options: [string, Partial<Setup>, string][] = [
       ...(s.feed
         ? ([
@@ -41,6 +41,16 @@ function Test({ s, r }: { s: Setup; r: Assessment }) {
           ] as [string, Partial<Setup>, string][])),
       ['No local blockage', { block: 0 }, 'Verify inlet clearance in ' + areas[s.focus].name + '.'],
       ['90% local blockage', { block: 90 }, 'Check for obstructed drains in ' + areas[s.focus].name + '.'],
+      ['No background loss', { bypass: 0 }, 'Verify how quickly water can leave through unrecorded drains.'],
+      ...(s.drainMode !== 'legacy'
+        ? [
+            ['No inlet capture', { inlet: 0 }, 'Check whether each inlet connects to the mapped network.'] as [
+              string,
+              Partial<Setup>,
+              string,
+            ],
+          ]
+        : []),
       ['Restricted outlets', { outfall: 15 }, 'Check tailwater, outlet access and current discharge.'],
       [
         'Half site capacity',
@@ -49,20 +59,26 @@ function Test({ s, r }: { s: Setup; r: Assessment }) {
       ],
     ]
     return options.map(([name, patch, q]) => {
-      const a = { ...s, ...patch },
-        sim = run(a),
-        b = assess(a, sim, r.t.t)
-      return {
-        name,
-        q,
-        mm: round(sum(sim.rain.slice(0, r.t.t))),
-        blocked: b.blocked,
-        exposure: b.exposed,
-        gap: b.gap,
-        delta: b.gap - r.gap,
-      }
+      const a = { ...s, ...patch }
+      return { name, q, a, sim: run(a) }
     })
-  }, [s, r])
+  }, [s])
+  const cases = useMemo(
+    () =>
+      simulations.map(({ name, q, a, sim }) => {
+        const b = assess(a, sim, r.t.t)
+        return {
+          name,
+          q,
+          mm: round(sum(sim.rain.slice(0, r.t.t))),
+          blocked: b.blocked,
+          exposure: b.exposed,
+          gap: b.gap,
+          delta: b.gap - r.gap,
+        }
+      }),
+    [simulations, r],
+  )
   const top = cases.reduce((a, b) => (Math.abs(b.delta) > Math.abs(a.delta) ? b : a))
   return (
     <>
@@ -70,8 +86,8 @@ function Test({ s, r }: { s: Setup; r: Assessment }) {
         <b>{top.delta ? top.q : 'No change in unmatched requests across these cases at this hour.'}</b>
         {top.delta !== 0 && (
           <p>
-            {top.name} changes the current gap from {fmt(r.gap)} to {fmt(top.gap)}. Check whether this assumption is
-            credible before using the estimate.
+            {top.name} changes the current gap from {fmt(r.gap)} to {fmt(top.gap)}. Check whether this assumption
+            is credible before using the estimate.
           </p>
         )}
       </div>

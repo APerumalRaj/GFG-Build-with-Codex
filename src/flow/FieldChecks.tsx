@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
-import { Download, Activity, ClipboardCheck, Waves } from 'lucide-react'
+import { NextDay } from './NextDay'
+import { Download, Activity, ClipboardCheck, Waves, ChartSpline } from 'lucide-react'
 import { accessDifference, areas, fmt, type Assessment, type Setup } from './core'
 import { coords, points, W, H, geo } from '../pilot/model'
 import { edges } from '../pilot/analysis'
@@ -705,6 +706,7 @@ const tabs = [
   ['Sensor study', Activity],
   ['Drain stress test', Waves],
   ['Street reports', ClipboardCheck],
+  ['Next-day accuracy', ChartSpline],
 ] as const
 export function FieldChecks({ s, r, log }: { s: Setup; r: Assessment; log: Log | null }) {
   const [tab, set] = useState(0)
@@ -722,7 +724,15 @@ export function FieldChecks({ s, r, log }: { s: Setup; r: Assessment; log: Log |
           </button>
         ))}
       </div>
-      {tab === 0 ? <Study /> : tab === 1 ? <Stress s={s} r={r} /> : <Street book={log} />}
+      {tab === 0 ? (
+        <Study />
+      ) : tab === 1 ? (
+        <Stress s={s} r={r} />
+      ) : tab === 2 ? (
+        <Street book={log} />
+      ) : (
+        <NextDay />
+      )}
     </div>
   )
 }

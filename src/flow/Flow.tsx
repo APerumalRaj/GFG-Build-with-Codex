@@ -474,7 +474,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V5.3</sup>
+            CrisisRoute <sup>V5.4</sup>
           </div>
           <nav>
             {nav.map((v, i) => (

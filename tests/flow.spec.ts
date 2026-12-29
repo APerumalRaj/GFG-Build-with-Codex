@@ -651,3 +651,146 @@ test('V5.3 holds mobile layouts across evidence, drains and data entry', async (
     }
   }
 })
+
+test('V5.4 shows both comparisons and labels site-period coverage', async ({ page: p }) => {
+  await click(p, 'Field checks')
+  await click(p, 'Next-day accuracy')
+  await expect(p.locator('.nxTotals')).toContainText('419')
+  await expect(p.locator('.nxTotals')).toContainText('5 lower')
+  await expect(p.locator('.nxTotals')).toContainText('5 tied')
+  await expect(p.locator('.nxTotals')).toContainText('1 higher')
+  await expect(p.locator('.nxPanel')).toContainText('MGR Canal')
+  await expect(p.locator('.nxBars')).toContainText('0.06848')
+  await expect(p.locator('.nxBars')).toContainText('0.55748')
+  await expect(p.locator('.nxDelta')).toContainText('28.9% lower')
+  await shot(p, 'v54-overview')
+  await click(p, '15 May – 25 Jun 2026')
+  await expect(p.locator('.nxDelta')).toContainText('33.6% lower')
+  await p.getByLabel('Cases to compare').selectOption('wet')
+  await expect(p.locator('.nxBars')).toContainText('0.11500')
+  await expect(p.locator('.nxScope')).toContainText('2 of 42')
+  await p.getByRole('button', { name: /Korattur Lake/ }).click()
+  await expect(p.locator('.nxPanel')).toContainText('No matching cases')
+  await expect(p.locator('.nxBars')).toHaveCount(0)
+  await p.getByLabel('Cases to compare').selectOption('all')
+  await expect(p.locator('.nxPanel')).toContainText('includes zero')
+  await p.getByRole('button', { name: /Padi Kuppam Canal/ }).click()
+  await expect(p.locator('.nxDelta')).toContainText('4.0% higher')
+  await click(p, '3 Jul – 17 Aug 2026')
+  await p.getByRole('button', { name: /Ambattur Lake/ }).click()
+  await expect(p.locator('.nxPanel')).toContainText('No paired days')
+  await expect(p.locator('.nxDelta')).toHaveCount(0)
+})
+
+test('V5.4 calculator uses only the selected site and clears stale estimates', async ({ page: p }) => {
+  const before = await p.evaluate(() => JSON.stringify(localStorage))
+  const network: string[] = []
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) network.push(r.url())
+  })
+  await click(p, 'Field checks')
+  await click(p, 'Next-day accuracy')
+  await click(p, 'Try a reading')
+  const form = p.locator('.nxManual')
+  const date = form.getByLabel('Issue date')
+  await date.fill('2026-07-22')
+  const fields = form.locator('input[type=text]')
+  for (const [i, value] of ['4', '2', '8', '3', '6'].entries()) await fields.nth(i).fill(value)
+  await click(p, 'Estimate next reading')
+  await expect(form.getByRole('status')).toContainText('4.00000')
+  await expect(form.getByRole('status')).toContainText('2026-07-23')
+  await fields.first().fill('-99')
+  await expect(form.getByRole('status')).toHaveCount(0)
+  await click(p, 'Estimate next reading')
+  await expect(form.getByRole('alert')).toContainText('Invalid')
+  await fields.first().fill('8')
+  await click(p, 'Estimate next reading')
+  await expect(form.getByRole('status')).toContainText('6.00000')
+  await p.getByRole('button', { name: /Korattur Lake/ }).click()
+  await expect(form.getByRole('status')).toHaveCount(0)
+  await expect(fields.first()).toHaveValue('')
+  await date.fill('2026-07-25')
+  await fields.first().fill('1')
+  await fields.nth(4).fill('2')
+  await click(p, 'Estimate next reading')
+  await expect(form.getByRole('status')).toContainText('Fallback')
+  await date.fill('2026-07-26')
+  await expect(fields.first()).toHaveValue('')
+  await expect(form.getByRole('status')).toHaveCount(0)
+  await expect(p.evaluate(() => JSON.stringify(localStorage))).resolves.toEqual(before)
+  expect(network).toHaveLength(0)
+})
+
+test('V5.4 export agrees with both periods and contains no manual input', async ({ page: p }) => {
+  await click(p, 'Field checks')
+  await click(p, 'Next-day accuracy')
+  await click(p, 'Try a reading')
+  await p.locator('.nxManual input[type=text]').first().fill('32.424211')
+  const download = p.waitForEvent('download')
+  await click(p, 'Export results')
+  const text = await readFile(await (await download).path(), 'utf8')
+  for (const s of [
+    WARNING,
+    '419 of 528',
+    'MGR Canal',
+    '0.08143',
+    '0.06848',
+    'Unavailable',
+    'V5.3 with rain',
+    'Large changes',
+    '5 / 5 / 1',
+  ])
+    expect(text).toContain(s)
+  expect(text).not.toContain('32.424211')
+})
+test('V5.4 keyboard access and narrow screens keep all results usable', async ({ page: p }) => {
+  await click(p, 'Field checks')
+  await p.getByRole('button', { name: 'Next-day accuracy' }).focus()
+  await p.keyboard.press('Enter')
+  await expect(p.locator('.nxPanel summary')).toHaveCount(2)
+  for (const toggle of await p.locator('.nxPanel summary').all()) await toggle.click()
+  for (const width of [320, 375, 530, 740, 960, 1210, 1440]) {
+    await p.setViewportSize({ width, height: 900 })
+    expect(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), String(width)).toBe(
+      true,
+    )
+    if (width === 375) await shot(p, 'v54-results-phone')
+  }
+  await click(p, 'Try a reading')
+  await p.getByRole('button', { name: /Korattur Lake/ }).click()
+  await p.getByLabel('Issue date').fill('2026-07-11')
+  for (const width of [320, 375, 530, 740, 960, 1210, 1440]) {
+    await p.setViewportSize({ width, height: 900 })
+    expect(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), String(width)).toBe(
+      true,
+    )
+    if (width === 375) await shot(p, 'v54-phone')
+    if (width === 1210) await shot(p, 'v54-calculator')
+  }
+})
+
+test('V5.4 renders all station, period and subset combinations from the same release', async ({ page: p }) => {
+  test.setTimeout(60000)
+  const study = JSON.parse(await readFile('data/flow/levelsTest54.json', 'utf8'))
+  const names = JSON.parse(await readFile('data/flow/levelsFit53.json', 'utf8'))
+  await click(p, 'Field checks')
+  await click(p, 'Next-day accuracy')
+  await expect(p.locator('.nxIntro')).toContainText('3 of 9')
+  for (const [k, site] of Object.entries(names) as [string, { name: string }][]) {
+    await p.locator('.nxSites button').filter({ hasText: site.name }).click()
+    for (const [period, title] of [
+      ['A', '15 May – 25 Jun 2026'],
+      ['B', '3 Jul – 17 Aug 2026'],
+    ]) {
+      await click(p, title)
+      for (const subset of ['all', 'changed', 'wet', 'nonzero', 'large']) {
+        await p.getByLabel('Cases to compare').selectOption(subset)
+        const cases = study.sites[k][period]
+        const values = cases[subset === 'all' ? 'mae' : subset + 'Mae']
+        const expected = values ? [0, 2, 3, 6].map((i) => values[i].toFixed(5)) : []
+        await expect(p.locator('.nxBars b')).toHaveText(expected)
+        if (!values) await expect(p.locator('.nxPanel .acNote')).toContainText(/No paired days|No matching cases/)
+      }
+    }
+  }
+})

@@ -115,3 +115,12 @@ All following times are IST on 29 December 2026. These are developer checks. Eac
 
 - CR14-U/P · Understand and plan · 18:18–18:24. Prior f2a4f65 hashes checked in preflight.log. Discovered that one station CSV feed returned an HTML response, used the NOAA Global Hourly public mirror instead. See availability.log, noaa-discovery.log and protocol 7ac93de. First look at time and flag coverage only. Original SYNOP zero indicator separated from missing reports.
 - CR14-F · Build and test · 18:25–18:27. Missing module in red-clock.log, seven passing boundary and model tests in green-clock.log and train.log, 88 input identities before fitting. Limited training target decoding to the training period and prior persistence dates. Developer selector, effort and usage unavailable. No switch claimed.
+
+| Evidence | Stage and rubric | Source and observed outcome | Limitation |
+|---|---|---|---|
+| CR14-C | Build, Test, Automate | 3de6f6c · red-receipt.log and green-receipt.log. issue.log and issue-status.log at 18:28–18:29 IST | Public run unavailable. No receipt. No autonomous or owner-book action |
+| CR14-H | Plan, Test, Review | d7c7efe fit, 7387a99 full pins. runs.log, pins.log, score.log and reference.log at 18:33 IST. 99 matched test dates | Same underlying observations in both calculations |
+| CR14-G | Review, Automate | cb040b9 · verify57.log and tamper.log. 36 verified data identities and changed probability rejected | Local checks |
+| CR14-I | Build, Test, Review | 6a7b25e · red-timed, green-timed, build-ui, ui1, red-review and ui2 logs. 14 focused tests and five Chromium passes. See screens/v57-* | Desktop browser and emulated widths. Synthetic field data and practice only |
+| CR14-D | Document, Ship | README, V57-RESULTS, V57-REVIEW, trial addendum, STATUS. The release proof, final, privacy, clean, bundle and numerical reproduction logs record actual outcomes separately | No new site or CI proof |
+| CR14-M | All stages | session.md, visible-excerpts.md and SCORECARD.md | Developer settings, usage and cost unavailable. No new setting points |

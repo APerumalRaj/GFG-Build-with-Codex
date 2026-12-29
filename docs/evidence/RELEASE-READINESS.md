@@ -41,3 +41,17 @@ Run the portable HTML and source per README.md. The private supplement retains t
 Use the standalone release for a private rehearsal. See V56-RESULTS.md and V56-REVIEW.md. Preserve V5.5 at 1fe557c and its dated receipt for rollback. V5.6 does not migrate the owner book, publicize the site or change a service. The portable ZIP omits private hosting configuration. The separate evidence bundle contains prior hosting metadata and private Git history and must remain private. A pattern scan is insufficient for publication clearance.
 
 Before the target of 4 January 2027, prioritize confirmation of the eligible window, authentic developer setting captures, review of redistribution terms and historical identifiers, owner authorization for a public-safe repository, actual hosted checks and an independent timed planning review. A public release is still blocked. Neither a scored gauge day nor a mock browser transaction is evidence that an authority made a better decision.
+
+## V5.7 · Offline private review only
+
+The owner book and older receipt are separate. A failed public forecast request generated no new receipt. Neither historical period passed. Never activate an airport-based warning. Roll back by opening the retained V5.6 release at f2a4f65. The source package excludes the hosting configuration. The private bundle contains history including earlier hosting metadata. Keep it private. The evidence archive supplements earlier records. It is not the reviewed submission pack.
+
+Before the 4 January 2027 personal target, in priority order:
+
+1. Verify eligibility, workshop date, submission window, account and solo status with the owner. The target date is not independently established as the deadline.
+2. Preserve contemporaneous visible developer model and reasoning-effort settings and missing usage gaps. Review the complete evidence pack privately, including rights, identifiers and disclosure limits. Never backfill old configuration.
+3. Obtain owner approval for publication only after history, data rights and service boundaries have been checked. Prepare a reviewed public-safe repository and runnable release with authentic history and verify actual hosted CI. Do not expose the owner service.
+4. Conduct the consent-based planning trial with independent reviewers. Report paired results, incomplete trials, safety errors, order effects and the limits of the exercise.
+5. Collect time-stamped street wet and full-day dry observations, verified station periods and actual forecast receipt times. Require new held periods and a completed prospective cycle before considering operational use.
+
+**No-go for submission or operational use.** No publication, access change, remote push, live revalidation or external message was attempted.

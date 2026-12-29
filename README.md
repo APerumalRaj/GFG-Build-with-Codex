@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5.6
+## Run V5.7
 
-Open CrisisRoute-V5.6.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.7.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -15,6 +15,14 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. Unit tests use at most two workers to avoid competing for CPU during simultaneous simulation runs. The five-second per-test limit remains unchanged. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## V5.7 · Timed review
+
+From **Field checks → Timed review**, choose **Morning rain**. The opening date shows a miss on 10 October 2024. Compare 26 September, then exclude condition 3. The resulting subset cannot measure detection. Switch periods and choose 1 December to see a missing report. Use **Export both periods** to review all methods and all 112 dates, including the reasons for gaps.
+
+**Street & outlet** separates a street observation from a downstream reading. It requires a verified route, shared elevation reference and two measurement times to pair them. It never saves entered values. **Planning trial** runs a timed shelter exercise with a worksheet and a calculated comparison. Start with Practice. The two rounds repeat the legacy example under controlled assumptions, independent of current map settings. No live order or measured benefit is implied.
+
+Read [the findings](docs/V57-RESULTS.md), [the frozen design](docs/V57-PROTOCOL.md), [replay instructions](docs/V57-REVIEW.md) and [reviewer guide](docs/REVIEWER-TRIAL.md). Both model comparisons failed acceptance. The separate V5.5 receipt and the private site are unchanged.
 
 ## V5.6 · Local evidence
 

@@ -90,3 +90,9 @@ On Node 24 run npm run check with Chromium, plus `python3 -B -m unittest discove
 At the beginning of every development and evaluation task read CODEX_COMPETITION_PLAYBOOK.md, the earlier operating requirements, current STATUS and evidence index. For V5.6 also read docs/V56-PROTOCOL.md, V56-REVIEW.md and V56-RESULTS.md. Keep the eight station targets for the scored periods and both timing assumptions retired. The secondary window changes lead time. Do not present it as independent data. No rainfall screen passed. Preserve the original book, pending receipt and user access. No site change or publication is included.
 
 Use npm run check on Node 24 with Chromium, the full Python test discovery above and node scripts/validate-artifact.mjs --offline. For the optional paired calculation and original geometry comparison follow V56-REVIEW.md with external raw inputs. Keep reports, references, service configuration and private history out of the portable deliverable. Synthetic evidence can only test software.
+
+## V5.7 · CR-14 verification
+
+Continue to read CODEX_COMPETITION_PLAYBOOK.md first on every development and evaluation task. Preserve earlier rules. Check current STATUS, evidence index, docs/V57-PROTOCOL.md, V57-REVIEW.md and V57-RESULTS.md. Keep both 2024 airport test periods retired for model selection. A report code is not a certified 24-hour measurement. No model passed. Never use historical scores, ambiguous reports or browser exercises to issue road or flood guidance. Preserve the pending V5.5 receipt and owner book. Never backdate a receipt or overwrite a missing outcome.
+
+Use Node 24 and npm run check with Chromium, the full Python discovery command and the offline validation described above. Follow V57-REVIEW for optional numerical replication. Keep all observations, receipts, trial downloads and private evidence outside Git. Preserve earlier site access. No publication, submission or deployment is included.

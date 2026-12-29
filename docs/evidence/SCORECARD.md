@@ -202,3 +202,48 @@ Prioritize a timed independent planning trial and authentic session captures. Fu
 | **Total** | **78 / 100** | **Prior conditional estimate 89/100** | **No verified 90+ score** |
 
 The current model selector, reasoning effort, token usage and cost were unavailable. An earlier owner-reported preference does not identify the model used by this task. No switch was made. Actual future UI capture at task start would improve evidence. The adaptive rainfall method and earlier classifier are application algorithms and cannot establish any developer setting. Treat submission as blocked until release gates are reviewed.
+
+## CR-14 · V5.7 · 29 December 2026 IST
+
+Separate-pass self-review for the private candidate. Prior reference f2a4f65. Product and test revision 6a7b25e. See the release record for the exact packaged revision and outcomes. The [competition page](https://www.geeksforgeeks.org/build-with-codex-access-code) was checked this session. Category weights are organizer criteria. Subscores and potential are internal estimates. No points are added for test volume or model complexity.
+
+| Subcriterion | Current / maximum | Verified evidence | Confidence and remaining work |
+|---|---:|---|---|
+| Understand | 3 / 3 | V56-RESULTS, V57-PROTOCOL, station and issue-time checks | High for the identified decision, user validation pending |
+| Plan | 4 / 4 | 7ac93de before model and scores | High. Freeze new dates for any further model |
+| Build | 4 / 4 | d7c7efe, 3de6f6c, cb040b9 and 6a7b25e | High. No simulation rewrite |
+| Test | 4 / 5 | CHECKS, two NOAA formats and browser tests | High for software. Need unambiguous flood outcomes |
+| Review | 4 / 5 | V57-REVIEW, correction of stale confirmations | Medium. Independent practitioner review outstanding |
+| Document | 3 / 3 | README, source credits, model, data and trial notes | High. Keep older limitations visible |
+| Ship | 3 / 3 | Prior verified offline release. V5.7 artifact evidence in release and clean logs | High for offline delivery only |
+| Automate | 2 / 3 | Local hash and metric gates, scheduled path exists in prior work | Medium. Hosted CI and complete autonomous cycle unproven |
+| Repository exploration | 4 / 4 | Prior release checks and current architecture inspection | High. No remote inspected this cycle |
+| Scoped edits | 5 / 5 | Bounded CR-14 commits and retained tests | High. No new service route |
+| Terminal and debugging | 5 / 5 | Failed type check and targeted corrections | High. Keep errors with passes |
+| Security and model verification | 3 / 4 | Altered probability refusal, no field writes, reference calculation | Medium. No third-party audit |
+| Browser and release | 4 / 4 | Local Playwright, phone screenshots, keyboard and export | High for offline Chromium. Other devices untested |
+| Automation, documentation and Git | 3 / 3 | Source pins, review notes, evidence scripts and authentic history | High for local execution only |
+| Developer model and effort identification | 1 / 6 | Earlier CR-05 family evidence only | Low. No verified current selector |
+| Configuration fit | 1 / 5 | Task scope and prospective configuration rationale in session record | Low. Selection itself unknown |
+| Switching or consistency | 0 / 4 | No observable change or deliberate choice | Low. Need actual setting evidence |
+| Quality and resources | 2 / 3 | Task-scoped regression logs with durations | Medium. Usage and cost unavailable |
+| Honest evidence | 2 / 2 | Partial visible exchange record, gaps explicit | High for disclosure. Coverage incomplete |
+| Core end-to-end | 5 / 5 | Existing routing, shelter drill and browser export workflows | High for rehearsal |
+| Reliability and security | 3 / 4 | Missing, disputed, stale, duplicate and late data checks | Medium. No authenticated field chain |
+| Reproducibility | 3 / 3 | Locked manifests, numerical cross-check and local rebuild procedure | High for frozen inputs. Upstream archives may change |
+| Usability | 2 / 3 | Eight widths, consent, clear timing and omissions | Medium. Needs direct assistive and human review |
+| User need | 3 / 4 | District allocation and timed decision pilot | Medium. Need a real planning team |
+| Distinctive contribution | 3 / 3 | ORIGINALITY and linked interventions, receipts and evidence checks | Medium. No claim of unique invention |
+| Measurable benefit | 1 / 2 | Reproducible simulated gaps and two reported-code comparisons | Medium. No external decision benefit established |
+| Practicality | 1 / 1 | Existing offline package and local-only anonymous exercise | High for a supervised drill |
+
+| Category | V5.6 | V5.7 | Change |
+|---|---:|---:|---:|
+| Lifecycle | 27 | 27 | 0 |
+| Capability | 24 | 24 | 0 |
+| Model and effort | 6 | 6 | 0 |
+| Engineering | 13 | 13 | 0 |
+| Problem and originality | 8 | 8 | 0 |
+| **Total** | **78** | **78** | **0** |
+
+Remain at **78/100** internally. The earlier **89/100** conditional estimate assumes substantial verified progress and is not a competition result. No evidence for a verified score above 90. See RELEASE-READINESS for the five most important remaining actions.

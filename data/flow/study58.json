@@ -1,0 +1,615 @@
+{
+  "blocks": [
+    {
+      "start": "2025-06-01",
+      "end": "2025-07-26",
+      "days": 56,
+      "gaps": {},
+      "scores": [
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 1,
+          "false": 1,
+          "tn": 54,
+          "severe": 0,
+          "severeMiss": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 5,
+          "brier": null
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 1,
+          "false": 1,
+          "tn": 54,
+          "severe": 0,
+          "severeMiss": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 5,
+          "brier": null
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 1,
+          "false": 0,
+          "tn": 55,
+          "severe": 0,
+          "severeMiss": 0,
+          "precision": null,
+          "recall": 0.0,
+          "cost": 4,
+          "brier": 0.017761998350266813,
+          "bands": [
+            {
+              "n": 56,
+              "sum": 1.185147692396233,
+              "positive": 1
+            },
+            {
+              "n": 0,
+              "sum": 0.0,
+              "positive": 0
+            },
+            {
+              "n": 0,
+              "sum": 0.0,
+              "positive": 0
+            }
+          ]
+        },
+        {
+          "n": 56,
+          "hit": 1,
+          "miss": 0,
+          "false": 5,
+          "tn": 50,
+          "severe": 0,
+          "severeMiss": 0,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "cost": 5,
+          "brier": 0.024546589596691534,
+          "bands": [
+            {
+              "n": 43,
+              "sum": 1.7947874299021465,
+              "positive": 0
+            },
+            {
+              "n": 7,
+              "sum": 1.0772737351256394,
+              "positive": 0
+            },
+            {
+              "n": 6,
+              "sum": 1.928335976471116,
+              "positive": 1
+            }
+          ]
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 1,
+          "false": 2,
+          "tn": 53,
+          "severe": 0,
+          "severeMiss": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 6,
+          "brier": 0.0187268866228601,
+          "bands": [
+            {
+              "n": 48,
+              "sum": 1.4690219804603684,
+              "positive": 0
+            },
+            {
+              "n": 6,
+              "sum": 0.9069168466579229,
+              "positive": 1
+            },
+            {
+              "n": 2,
+              "sum": 0.5527805618116275,
+              "positive": 0
+            }
+          ]
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 1,
+          "false": 2,
+          "tn": 53,
+          "severe": 0,
+          "severeMiss": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 6,
+          "brier": 0.01899188806217459,
+          "bands": [
+            {
+              "n": 48,
+              "sum": 1.4863936711839463,
+              "positive": 0
+            },
+            {
+              "n": 6,
+              "sum": 0.9216263032854266,
+              "positive": 1
+            },
+            {
+              "n": 2,
+              "sum": 0.5643390600886746,
+              "positive": 0
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.0012153011920623023,
+          0.010218439826112266
+        ],
+        [
+          -0.006788140118436237,
+          0.00686623847840694
+        ]
+      ],
+      "weeks": 1,
+      "changes": {
+        "removedFalse": 3,
+        "lostHit": 1
+      },
+      "corrected": 56,
+      "delayed": 56,
+      "passed": false
+    },
+    {
+      "start": "2025-08-05",
+      "end": "2025-09-29",
+      "days": 56,
+      "gaps": {},
+      "scores": [
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 3,
+          "false": 1,
+          "tn": 52,
+          "severe": 2,
+          "severeMiss": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 13,
+          "brier": null
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 3,
+          "false": 3,
+          "tn": 50,
+          "severe": 2,
+          "severeMiss": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 15,
+          "brier": null
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 3,
+          "false": 0,
+          "tn": 53,
+          "severe": 2,
+          "severeMiss": 2,
+          "precision": null,
+          "recall": 0.0,
+          "cost": 12,
+          "brier": 0.05201984539913781,
+          "bands": [
+            {
+              "n": 56,
+              "sum": 2.967741935483871,
+              "positive": 3
+            },
+            {
+              "n": 0,
+              "sum": 0.0,
+              "positive": 0
+            },
+            {
+              "n": 0,
+              "sum": 0.0,
+              "positive": 0
+            }
+          ]
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 3,
+          "false": 13,
+          "tn": 40,
+          "severe": 2,
+          "severeMiss": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 25,
+          "brier": 0.07539203999234192,
+          "bands": [
+            {
+              "n": 30,
+              "sum": 1.3751560967186962,
+              "positive": 2
+            },
+            {
+              "n": 13,
+              "sum": 1.9410829918332004,
+              "positive": 1
+            },
+            {
+              "n": 13,
+              "sum": 3.9760167687628925,
+              "positive": 0
+            }
+          ]
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 3,
+          "false": 9,
+          "tn": 44,
+          "severe": 2,
+          "severeMiss": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 21,
+          "brier": 0.06421735249067079,
+          "bands": [
+            {
+              "n": 36,
+              "sum": 1.339234939926254,
+              "positive": 3
+            },
+            {
+              "n": 11,
+              "sum": 1.4299781705606118,
+              "positive": 0
+            },
+            {
+              "n": 9,
+              "sum": 2.3074957812972934,
+              "positive": 0
+            }
+          ]
+        },
+        {
+          "n": 56,
+          "hit": 0,
+          "miss": 3,
+          "false": 8,
+          "tn": 45,
+          "severe": 2,
+          "severeMiss": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "cost": 20,
+          "brier": 0.06384283131650977,
+          "bands": [
+            {
+              "n": 36,
+              "sum": 1.3501792966720199,
+              "positive": 3
+            },
+            {
+              "n": 12,
+              "sum": 1.6175849232298483,
+              "positive": 0
+            },
+            {
+              "n": 8,
+              "sum": 2.098520001644814,
+              "positive": 0
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          0.002373627672126476,
+          0.019405610464717133
+        ],
+        [
+          -0.02139680943532149,
+          -0.004083569544106027
+        ]
+      ],
+      "weeks": 2,
+      "changes": {
+        "removedFalse": 4
+      },
+      "corrected": 56,
+      "delayed": 56,
+      "passed": false
+    },
+    {
+      "start": "2025-10-09",
+      "end": "2025-12-31",
+      "days": 84,
+      "gaps": {},
+      "scores": [
+        {
+          "n": 84,
+          "hit": 3,
+          "miss": 7,
+          "false": 3,
+          "tn": 71,
+          "severe": 1,
+          "severeMiss": 1,
+          "precision": 0.5,
+          "recall": 0.3,
+          "cost": 31,
+          "brier": null
+        },
+        {
+          "n": 84,
+          "hit": 4,
+          "miss": 6,
+          "false": 6,
+          "tn": 68,
+          "severe": 1,
+          "severeMiss": 1,
+          "precision": 0.4,
+          "recall": 0.4,
+          "cost": 30,
+          "brier": null
+        },
+        {
+          "n": 84,
+          "hit": 0,
+          "miss": 10,
+          "false": 0,
+          "tn": 74,
+          "severe": 1,
+          "severeMiss": 1,
+          "precision": null,
+          "recall": 0.0,
+          "cost": 40,
+          "brier": 0.10937887121549972,
+          "bands": [
+            {
+              "n": 19,
+              "sum": 1.564516129032258,
+              "positive": 3
+            },
+            {
+              "n": 65,
+              "sum": 9.951612903225806,
+              "positive": 7
+            },
+            {
+              "n": 0,
+              "sum": 0.0,
+              "positive": 0
+            }
+          ]
+        },
+        {
+          "n": 84,
+          "hit": 9,
+          "miss": 1,
+          "false": 15,
+          "tn": 59,
+          "severe": 1,
+          "severeMiss": 0,
+          "precision": 0.375,
+          "recall": 0.9,
+          "cost": 19,
+          "brier": 0.07275331713537801,
+          "bands": [
+            {
+              "n": 48,
+              "sum": 1.5703633494659726,
+              "positive": 0
+            },
+            {
+              "n": 12,
+              "sum": 1.6566720742918843,
+              "positive": 1
+            },
+            {
+              "n": 24,
+              "sum": 8.275945389112552,
+              "positive": 9
+            }
+          ]
+        },
+        {
+          "n": 84,
+          "hit": 8,
+          "miss": 2,
+          "false": 12,
+          "tn": 62,
+          "severe": 1,
+          "severeMiss": 0,
+          "precision": 0.4,
+          "recall": 0.8,
+          "cost": 20,
+          "brier": 0.07529231021765061,
+          "bands": [
+            {
+              "n": 52,
+              "sum": 1.647547755969713,
+              "positive": 0
+            },
+            {
+              "n": 12,
+              "sum": 1.7842405210775951,
+              "positive": 2
+            },
+            {
+              "n": 20,
+              "sum": 6.772182462699318,
+              "positive": 8
+            }
+          ]
+        },
+        {
+          "n": 84,
+          "hit": 7,
+          "miss": 3,
+          "false": 11,
+          "tn": 63,
+          "severe": 1,
+          "severeMiss": 0,
+          "precision": 0.3888888888888889,
+          "recall": 0.7,
+          "cost": 23,
+          "brier": 0.07750539263418073,
+          "bands": [
+            {
+              "n": 52,
+              "sum": 1.6470521704790069,
+              "positive": 0
+            },
+            {
+              "n": 14,
+              "sum": 2.1863518788763345,
+              "positive": 3
+            },
+            {
+              "n": 18,
+              "sum": 6.2444845540607155,
+              "positive": 7
+            }
+          ]
+        }
+      ],
+      "bounds": [
+        [
+          -0.008000240019338191,
+          0.0020609617359704036
+        ],
+        [
+          0.004275170487960248,
+          0.0695048671786682
+        ]
+      ],
+      "weeks": 4,
+      "changes": {
+        "removedFalse": 3,
+        "lostHit": 1
+      },
+      "corrected": 84,
+      "delayed": 84,
+      "passed": false
+    }
+  ],
+  "methods": [
+    "Direct 25 mm",
+    "Repeat D\u22123",
+    "Local frequency",
+    "Frozen V5.7",
+    "Local correction",
+    "Seven-day delay"
+  ],
+  "inputs": "7a5102d2823e97aebc0249c5b70b0995f352f541de71023f4b79167a4ddb4b01",
+  "grid": [
+    13.0404215,
+    80.254776
+  ],
+  "available": 245,
+  "audit": [
+    {
+      "usable": 245,
+      "missingRun": 0,
+      "zeroRun": 14
+    },
+    {
+      "usable": 245,
+      "missingRun": 0,
+      "zeroRun": 14
+    }
+  ],
+  "alignment": [
+    [
+      {
+        "n": 232,
+        "mae": 2.980603448275862,
+        "agree": 180
+      },
+      {
+        "n": 232,
+        "mae": 0.09008620689655172,
+        "agree": 229
+      },
+      {
+        "n": 232,
+        "mae": 3.2780172413793105,
+        "agree": 178
+      }
+    ],
+    [
+      {
+        "n": 36,
+        "mae": 12.522222222222222,
+        "agree": 4
+      },
+      {
+        "n": 36,
+        "mae": 0.575,
+        "agree": 33
+      },
+      {
+        "n": 36,
+        "mae": 12.761111111111111,
+        "agree": 6
+      }
+    ],
+    [
+      {
+        "n": 182,
+        "mae": 0.9258241758241759,
+        "agree": 166
+      },
+      {
+        "n": 182,
+        "mae": 0.0,
+        "agree": 182
+      },
+      {
+        "n": 182,
+        "mae": 1.598901098901099,
+        "agree": 160
+      }
+    ],
+    [
+      {
+        "n": 0,
+        "mae": null,
+        "agree": 0
+      },
+      {
+        "n": 0,
+        "mae": null,
+        "agree": 0
+      },
+      {
+        "n": 0,
+        "mae": null,
+        "agree": 0
+      }
+    ]
+  ]
+}

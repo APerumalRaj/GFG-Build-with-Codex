@@ -19,3 +19,43 @@ Protocol 4861371, implementation 7b58fc5. Both selected periods failed. In Novem
 Protocol 7326b03 and implementation fb9a998. Retire both periods. Nine negative ECMWF hourly inputs (−0.03 mm) exclude the 18 November, 11 December and 14 December targets in 2026. Retain 47 complete days and all 188 matched site-days. Max ensemble mean total was 15.86 mm. There were no 25 mm forecast triggers. The weather rule exactly tied the room-only variant. There were three increases, all first rises, and no detections. There were 13 false flags. Data do not support any claim of added predictive skill. The system can display the misses without training on them. Do not lower the cutoff on these dates.
 
 The board page labelled 29 December 2026 showed “No Results Found” at first inspection. No older record may substitute as today’s input. No private service or forecast book access.
+
+## Reproducibility and independent arithmetic
+
+Run from a source checkout on Python 3.12.16 with an empty, private working directory outside the checkout. The review used NumPy 2.3.5 and scikit-learn 1.8.0 in an existing environment. Only fitting and the first study’s interval resampling require the numerical packages. The offline app, unit tests, second implementation and stored figures require no downloads. The optional download mode contacts the public providers, obey their terms and rate limits. It verifies cached inputs without replacing them. A changed measurement, schema or archive must stop the replay.
+
+~~~sh
+work=$(mktemp -d)
+raw="$work/raw"
+export OPENBLAS_NUM_THREADS=1
+python3 -B -m scripts.inputs55 "$raw" --fetch
+python3 -B scripts/rapid55.py fit "$raw" "$work/fit.json"
+cmp "$work/fit.json" data/flow/rapidFit55.json
+python3 -B scripts/rapid55.py score "$raw" "$work/score.json"
+cmp "$work/score.json" data/flow/rapidTest55.json
+python3 -B -m scripts.november55 "$raw" "$work/second.json"
+cmp "$work/second.json" data/flow/novemberTest55.json
+python3 -B -m scripts.forecast55 "$raw" "$work/third.json"
+cmp "$work/third.json" data/flow/forecastTest55.json
+python3 -B scripts/reference55.py "$raw"
+~~~
+
+Use an existing private raw directory and omit `--fetch` to reproduce this session’s local verification. The versioned ZIP is hashed byte-for-byte. Daily tables are pinned by selected parsed fields so dynamic page decoration can change. The forecast hash excludes only the response generation timer. The public services may change or restrict retrieval. The development session obtained the sources separately, then verified the downloader's cached mode. The full network download command was not run again. Numeric libraries or hardware may change last digits. Record a mismatch for review and keep the originals.
+
+An independent code path in scripts/reference55.py uses another HTML parser, CSV column access, a different day grouping of forecast hours, decimal events and separate model arithmetic. It reproduced 7,031 matched rows, all 348 retained trace decisions, the four site and aggregate counts of hits, misses, false flags and the Brier scores within 1e−12. It uses the same fitted parameters and is not independent field validation. The first model, bootstrap intervals and three score files were also reproduced byte for byte by the original pipeline. In a disposable copy, a changed October probability failed the offline consistency check even without the input manifest.
+
+## Single future check
+
+The scientific receipt tool is deliberately separate from the Velachery service. It reads only local, dated public reports. It does not schedule a job, submit a forecast or write to a shared book. Save current CMWSSB HTML pages as YYYY-MM-DD.html in a private separate folder for today and the three preceding IST dates. Resolve each through https://cmwssb.tn.gov.in/lake-level?date=DD-MM-YYYY with the actual date. A header alone does not count. Use a new file and retain the printed SHA-256 separately with a trusted timestamp. The local clock and hash alone cannot authenticate an issue date.
+
+~~~sh
+python3 -B -m scripts.checkpoint55 issue "$raw" "$work/one-receipt.json"
+~~~
+
+Only after the target day ends, add its exact dated report. Use the original digest in place of SHA256_FROM_ISSUE and the unmodified private inputs.
+
+~~~sh
+python3 -B -m scripts.checkpoint55 settle "$raw" "$work/one-result.json" "$work/one-receipt.json" SHA256_FROM_ISSUE
+~~~
+
+A missing current page prevents issue. A changed prior page, premature comparison or changed receipt prevents scoring. Keep missing target observations unknown. The one-off receipt tests only the original rain-plus-storage model against yesterday. No completed real future pair is claimed. The software timing, synthetic-source and integrity checks are distinct from evidence of prediction performance.

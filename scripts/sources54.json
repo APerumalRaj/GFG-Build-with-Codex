@@ -1,0 +1,40 @@
+{
+  "amb.json": {
+    "normalized": "655d28b5789782b8ca07a473f4a22334af1e72e1e75f0d5c70d8ccd6594fcd5d",
+    "sha256": "0e6817fddaa2e0d496f5264b58eaa6aafe4368c2b43420230a65ed57562ee9a4",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.10294&longitude=80.14945&start_date=2026-02-18&end_date=2026-08-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "awlr_44.parquet": {
+    "sha256": "d7820caa790755a967b0d2fbdaed6900aca2c5666cb6b3113edb3fc67de161db",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/stations/awlr_44.parquet"
+  },
+  "awlr_waterlevel.parquet": {
+    "sha256": "291db4de0b4ea34615b795da1c92e342d60ee4d194a6f39a9c5e2031867e9f3a",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/data/awlr_waterlevel.parquet"
+  },
+  "gan.json": {
+    "normalized": "adc24a4e3b2e321e7fb8f98df048fad31239f58f7d271573dccba82320bfa25f",
+    "sha256": "f430bd5e0f706627bb16da8da5490787b1c75a586c5f668c2323072fccfd9d8a",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.109278&longitude=80.259778&start_date=2026-02-18&end_date=2026-08-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "kor.json": {
+    "normalized": "908daa1d7c2120d030156f990d670e298f95561521de19f5a23448c7b7a4c303",
+    "sha256": "cf135a29cac7a97534208fdf687a08e308b7ba40d88c8964bebf41af756b1f07",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.118818&longitude=80.185283&start_date=2026-02-18&end_date=2026-08-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "mgr.json": {
+    "normalized": "adc24a4e3b2e321e7fb8f98df048fad31239f58f7d271573dccba82320bfa25f",
+    "sha256": "e1acc7b1dda5644c68432cb2351319ea829d91f182c35fedb89aaf9afe5c29ad",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.026415&longitude=80.207704&start_date=2026-02-18&end_date=2026-08-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "pad.json": {
+    "normalized": "908daa1d7c2120d030156f990d670e298f95561521de19f5a23448c7b7a4c303",
+    "sha256": "265ea71a1e8c1278adb6e40ac728b092b4f3da0e1b61574be28cb90b8bbf012c",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.07482&longitude=80.19044&start_date=2026-02-18&end_date=2026-08-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  },
+  "vil.json": {
+    "normalized": "908daa1d7c2120d030156f990d670e298f95561521de19f5a23448c7b7a4c303",
+    "sha256": "973042f717a2ee3a4b74737c6d50660a7ed476c1aa80494bb981d098e24c3c94",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.11036&longitude=80.20657&start_date=2026-02-18&end_date=2026-08-17&hourly=precipitation_previous_day1&timezone=Asia%2FKolkata&models=gfs_global%2Cecmwf_ifs025"
+  }
+}

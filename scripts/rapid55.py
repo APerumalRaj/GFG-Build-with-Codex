@@ -214,3 +214,80 @@ def source_ids(folder):
                 url='https://api.kaggle.com/v1/datasets/download/sudalairajkumar/chennai-water-management?datasetVersionNumber=5',
                 board='https://cmwssb.tn.gov.in/lake-level?date=DD-MM-YYYY',
                 tables={str(d): normal(official(folder, d, None)) for d in official_days()})
+
+def intervals(cases, ps):
+    """All sites in a given fortnight resample together, preserving the paired rows."""
+    import numpy as np
+    blocks = {}
+    for case, p in zip(cases, ps):
+        d = date.fromisoformat(case['t'])
+        key = (d.year, (d.timetuple().tm_yday - 1)//14)
+        value = blocks.setdefault(key, np.zeros(3))
+        y = case['event']
+        value += [1., (p[3]-y)**2 - (p[5]-y)**2, (p[4]-y)**2 - (p[5]-y)**2]
+    a = np.array(list(blocks.values()))
+    index = np.random.default_rng(5512).integers(len(a), size=(4000, len(a)))
+    totals = a[index].sum(axis=1)
+    result = np.quantile(totals[:, 1:]/totals[:, :1], [.025, .975], axis=0)
+    return dict(blocks=len(a), season=result[:, 0].tolist(), dry=result[:, 1].tolist())
+
+
+def summarize(cases, fit, possible):
+    ps = [predict(fit, r) for r in cases]
+    y = [r['event'] for r in cases]
+    values = []
+    for j, threshold in enumerate(fit['cutoffs']):
+        p = [row[j] for row in ps]
+        item = score(p, y, threshold)
+        for key in ('onset', 'severe', 'high'):
+            selected = [(r[key], u >= threshold) for r, u in zip(cases, p) if r[key] is not None]
+            item[key] = [sum(a and flag for a, flag in selected), sum(a for a, flag in selected)]
+            if key == 'high':
+                item[key] += [sum(not a and flag for a, flag in selected), len(selected)]
+        values.append(item)
+    mistakes = [r for r, p in zip(cases, ps) if r['event'] and p[-1] < fit['cutoffs'][-1]]
+    worst = max(mistakes, key=lambda r: r['diff'], default=None)
+    return dict(possible=possible, scores=values, worst=None if not worst else
+                dict(t=worst['t'], site=worst['site'], diff=worst['diff'], p=predict(fit, worst)[-1]))
+
+
+def grade(folder, fit):
+    pins = json.loads(PIN.read_bytes())
+    if digest(FIT.read_bytes()) != 'd874a620d2975148c52028ab6fbd1bb81d3db08d956f5ecc1ab6519c73daf3e8':
+        raise ValueError('Use the locked fit')
+    if source_ids(folder) != pins:
+        raise ValueError('Changed source')
+    rows = archive(folder, date(2020, 12, 3))
+    rows.update({d: official(folder, d, pins) for d in official_days() if d.year >= 2022})
+    output = []
+    for tag in ['A', 'B', *WINDOW]:
+        cases = get(rows, tag)
+        n = len(period(tag))
+        total = summarize(cases, fit, 4*n)
+        sites = [summarize([r for r in cases if r['site'] == s], fit, n) for s in range(4)]
+        ps = [predict(fit, r) for r in cases]
+        trace = [{k: r[k] for k in ['t', 'site', 'diff', 'feet', 'onset', 'severe', 'event']} |
+                 dict(prob=p) for r, p in zip(cases, ps)] if tag in WINDOW else []
+        ci = None if tag in WINDOW else intervals(cases, ps)
+        full = total['scores'][-1]
+        hits, n_events = full['hits'], full['hits'] + full['miss']
+        start, all_starts = full['onset']
+        research = None if not ci else (n_events >= 30 and ci['season'][0] > 0 and ci['dry'][0] > 0
+                                         and full['cost'] < total['scores'][1]['cost'])
+        screen = (n_events >= 5 and all_starts > 0 and 10*start >= 7*all_starts
+                  and hits >= full['false'] and hits > 0)
+        output.append(dict(tag=tag, total=total, sites=sites, trace=trace, ci=ci, research=research, screen=screen))
+        print(tag, 'research', research, 'screen', screen, 'CI', ci, 'worst', total['worst'])
+        for method, record in zip(METHODS, total['scores']):
+            print(method, record)
+    return output
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 4 or sys.argv[1] not in ('fit', 'score'):
+        sys.exit('python3 scripts/rapid55.py fit|score INPUT_FOLDER NEW_OUTPUT.json')
+    mode, folder, target = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+    if target.exists():
+        sys.exit('Choose a new output path')
+    result = calibrate(folder) if mode == 'fit' else grade(folder, json.loads(FIT.read_bytes()))
+    save(target, result)

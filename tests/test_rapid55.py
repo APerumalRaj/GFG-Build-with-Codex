@@ -75,3 +75,27 @@ class RapidStudy(unittest.TestCase):
         b = r.sample(self.rows, self.t, 0)
         self.assertNotIn('event', b)
         self.assertEqual(a['x'], b['x'])
+
+    def test_consistent_advance_windows(self):
+        from scripts import forecast55 as f
+        self.assertFalse(set(f.days()) & set(r.official_days()))
+        data = dict(latitude=13.1, longitude=80.1, timezone='Asia/Kolkata', utc_offset_seconds=19800,
+                    hourly={'time': [(f.datetime(2026, 10, 31) + i*f.HOUR).isoformat(timespec='minutes')
+                                     for i in range(51*24)]}, hourly_units={})
+        for code in ['gfs_global', 'ecmwf_ifs025']:
+            name = 'precipitation_previous_day2_' + code
+            values = [0] * (51*24)
+            values[8], values[9], values[32], values[33] = 60, 20, 6, 13
+            data['hourly'][name] = values
+            data['hourly_units'][name] = 'mm'
+        self.assertEqual(f.guidance(data)[f.BEGIN], 26)
+        self.assertEqual(f.guidance(data)[f.BEGIN+r.DAY], 13)
+        values[9] = None
+        self.assertNotIn(f.BEGIN, f.guidance(data))
+        data['hourly_units'][name] = 'cm'
+        with self.assertRaises(ValueError):
+            f.guidance(data)
+        data['hourly_units'][name] = 'mm'
+        data['hourly']['time'][1] = data['hourly']['time'][2]
+        with self.assertRaises(ValueError):
+            f.guidance(data)

@@ -1,0 +1,993 @@
+{
+  "fit": "069cabe462ca297fb6bebfee9e8f6286b3057b26b3faa5b7751e76ed045b77d9",
+  "inputs": {
+    "TNmanual.csv": {
+      "url": "https://nwdp.nwic.gov.in/dataset/08e42783-ba4b-4418-89dc-2222f8749df8/resource/973b5220-5327-4a90-a276-2ce0904f5674/download/rainfall_man_daily_2025_2026.csv",
+      "hash": "68bca85f0f079580b254edad38a79440a444edbc9af64c66785917fae1e41459"
+    },
+    "airport25.csv": {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/43279099999.csv",
+      "hash": "b88a9dad4e7227be43cc4be8da61d2e25318c6c50f2ec9d0bcc08fd42c4bd8bd"
+    },
+    "forecasts/2025-04-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-04-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "d094665f12c868bf242ede714f4a726115095ff121741eb781d20d78281ca1ce"
+    },
+    "forecasts/2025-04-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-04-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9f273018a062267ebc12905464a1523e0d68f86236d06a578ad0a9cfd021de84"
+    },
+    "forecasts/2025-05-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c9a436a3a9c19de36d3b004f6e5f9ccb99cdc89504eb8fb6dc8ec08294463144"
+    },
+    "forecasts/2025-05-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9c2d71333ddb9ddb060baf849959b203342b1634ac1c1285f0cdf3bf7d2ee6ac"
+    },
+    "forecasts/2025-05-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3ec798601bfb722a874691d5ae6403ae19ea56335984c833b074c0f2478de776"
+    },
+    "forecasts/2025-05-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "960a15af1863c341981ebf7e6dcf265bc28c85638fd4304fa9921f5f7d7c50a9"
+    },
+    "forecasts/2025-05-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9a348a07958f9b5f229dca246cc4d5ab3a05860634f287f52166eeec7e5f42cd"
+    },
+    "forecasts/2025-05-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ac752ca7e1f19c4c385ccc2c748c7796f92ed7baa6c2e63c585875c7438e0529"
+    },
+    "forecasts/2025-05-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f69aecb9c7a08ccb4d40287ce820589e5824064babbf58138bd4af9646979475"
+    },
+    "forecasts/2025-05-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0415d75fda468aa22c0b42460d991a5c72ba6c78a48c954c7a56e20a79c281a5"
+    },
+    "forecasts/2025-05-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "02a8687da56690b6f33027cb8bef1c7ed3579ab8d68736f5c3fceb2bc5896291"
+    },
+    "forecasts/2025-05-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c3e7f0b0a6b96be25e533bc4349f240d4acc592bc03ff55cd949e1ef321edb51"
+    },
+    "forecasts/2025-05-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "4cbe55ceb85ae29c5451fd69a82ed2f7bd1c0b7531f32043dc15aabfa47984cf"
+    },
+    "forecasts/2025-05-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ca40e81d36ad5eb036262a0c616c3a90ea801ce8fb92f5d3e4e46e68b79e0c1e"
+    },
+    "forecasts/2025-05-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "460c7f0d57f9438794ecdd91a141bae22dcc2c9a5da0746744f7d9d613ffa864"
+    },
+    "forecasts/2025-05-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "a1bd2560d6f95abf93f62cc1e18fc1c09d4f3cd845709b5ca10ed4a1f8a32f46"
+    },
+    "forecasts/2025-05-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "841ba0b66079e34f27c25ff9d1dbe9d12003e8a1b99d564038997fe046145b96"
+    },
+    "forecasts/2025-05-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "57b2f4beb100464d1d421187bbaadde4e46f1c62c8aeb8d7fa9c5744de3deaea"
+    },
+    "forecasts/2025-05-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "536aeeb9fdaa471ffb1688a0b17adc6bcdb3a11ec3d87462d725e1fac35ff6cd"
+    },
+    "forecasts/2025-05-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c2ced88d377a3d5217c21d10a29a4e5dc4ea55546dbff765130f91b8897791d8"
+    },
+    "forecasts/2025-05-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "062e1f3f281a88765fff31d0648fdc79578ec8abf98d8dbd41bdef4add33089c"
+    },
+    "forecasts/2025-05-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "68f3c6d4fa8d649151a2a9d1b1bd54c387761dc2e5c27e5c4a12f54ee148535b"
+    },
+    "forecasts/2025-05-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f14eb62fac361a77ec78c22b56107f7c6eb0ffea311577d9e7c232995e419648"
+    },
+    "forecasts/2025-05-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "10fb347cc255df324deedd7a4648171824906420cc23fa4fe5b84300dae89a98"
+    },
+    "forecasts/2025-05-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "e02dcb82af170d3297962267f0ac690b5f5f9a3fab38d93b36644b2aa098896a"
+    },
+    "forecasts/2025-05-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2b9362c069d34310b8b017c1eda3757007b5dbec19e36af01b6bcdf8b329337b"
+    },
+    "forecasts/2025-05-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9a9df5789d6bd4966d9b92ff314f9f33a04506ec9d3cda9fddb78a79b199e5b2"
+    },
+    "forecasts/2025-05-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c6457f239eec7da610015baa2c32a4b59dae5a1814a4d477402e451299ae02a3"
+    },
+    "forecasts/2025-05-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "42a6f2e4e68dff528ddb67011fbcb2dfc3d3f473be4fe6e71d7d236c5bae4ff7"
+    },
+    "forecasts/2025-05-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "cb1fd94b38f61fc30c9a113eb9db74be4fd4b2859a3c17c8153061da286d99ee"
+    },
+    "forecasts/2025-05-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "062d79c60cc5f09eb86868c1a79526b6f2e4d34269e55d5f353241363c2a04d2"
+    },
+    "forecasts/2025-05-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "33278e93bde48f7ceb622febe3532c3a8c304b5d0aea92e8e0371c37ae821679"
+    },
+    "forecasts/2025-05-31.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-05-31T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0f5e0bbe82a09e690ab540290fab885ac8c8762c0ff2718dd71340b739858f33"
+    },
+    "forecasts/2025-06-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "1c460df1649d8d000f088da1b18aeee0e0ffa164621bb7e2a26d0f9aa705e536"
+    },
+    "forecasts/2025-06-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "732cf32595e92a142064f71da7a5c569034546cc5d611aa82a618efcf7fb69b2"
+    },
+    "forecasts/2025-06-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "8598fc9ff17b6456e93e19c53d6bb29178ade352d7955175b7f74b73ff9453b9"
+    },
+    "forecasts/2025-06-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5ebbc66f48f84a39a507fb42df5914f5a358704d5b3fe1c73044a90ebd1deb50"
+    },
+    "forecasts/2025-06-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ad3d0dd737e2f1a60d9d49458b5e0ed4cceb1139ddf6deb0cee59d7035970905"
+    },
+    "forecasts/2025-06-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "800daff0258b61ba115ede6a2d40bfee117203a45978e5677b91210523a5aaee"
+    },
+    "forecasts/2025-06-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "94d09d3c81f826b1a5c309cc1975e7acf81e4527e278f716f2ee2ee2de70476c"
+    },
+    "forecasts/2025-06-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3f5364961b7d45dfb764cb229b68990b628faf07e182b4160cbaa4b6c4e712b1"
+    },
+    "forecasts/2025-06-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "47f8933ef9337df1a614c3f1827079324f643fa9a090a90208f3ab4aace3fc72"
+    },
+    "forecasts/2025-06-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "59134c7ff2f3a7e1ed6f6bd60113beac2735dac50535ba7347e75cc307f410a7"
+    },
+    "forecasts/2025-06-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "faf12c947311fdde43cc87f64bf1acfafcb5be3c8a413e89b53ab505f3545993"
+    },
+    "forecasts/2025-06-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f9bac99076458e136eb5aa89c3e6f8df1d77b59cb8409d4ffdd0f149ac3b3332"
+    },
+    "forecasts/2025-06-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "56a95fa1806ef8f66ad19107dda7a0c78a1a52c8b0c4b6c20c42b1e665c749ed"
+    },
+    "forecasts/2025-06-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "d2ca4e5fac2531a9b142522b6a96eee8a8a53e11cb96565cc39c428b5f00e332"
+    },
+    "forecasts/2025-06-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f23b031ed3e475092c602f36f15823f261ddc31989820ff3f990f79e848851b8"
+    },
+    "forecasts/2025-06-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2c58e5ac662ea141a3d2ba7f123c08f37f9e912b6b07e68b6661b037b3d31d2a"
+    },
+    "forecasts/2025-06-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "54dd202b43f1ad6051b39951ddaebec35bbcf029ecf93109dc8c6665ba4d8c4f"
+    },
+    "forecasts/2025-06-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ee6d479a03c3aec0a590958f2c5fd216e3a93c788d51dcd7f2b218708d223ee6"
+    },
+    "forecasts/2025-06-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "acc0d5db16f76581a7ab0aae4fc28e9f1e33e1a633f0c152457251a8de2b63a2"
+    },
+    "forecasts/2025-06-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "19c6e284c8003d3c6ecc03c3fece20c9fee5a8124bf9518630ce9902ec122620"
+    },
+    "forecasts/2025-06-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "eca98fd020044bac77667aca3d357dd58411028672d816f386a066d09c0bf0a4"
+    },
+    "forecasts/2025-06-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "07669c3378c8b2f5862774cfed6b1b680b28e9ad310b22c24387edc66b241e6f"
+    },
+    "forecasts/2025-06-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "46577fa0673fdf4df2f208c021d9ae6bfa42bfe0a5df15715ef6c59c2be5f917"
+    },
+    "forecasts/2025-06-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b385d3d957bc57fe1ab3dd20c9c00a298d9c3ba448146ba38adc58345aeb0577"
+    },
+    "forecasts/2025-06-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "1638b124099b1b065406c4e3754f8d668e9b1bc292aa15c22a9a4a0065ca5ace"
+    },
+    "forecasts/2025-06-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "4d26b08c8743feb97aaadbb22fb5c4f028f280f8f80b8bd6f1cf68ea0be0d481"
+    },
+    "forecasts/2025-06-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "56eb2dd7fb88ecfbf36bab82e14571446dbe1cadf33fcd0a7cf2a52d1aa9630b"
+    },
+    "forecasts/2025-06-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9d4692280f20fd90a00d030d6397bc51ac814f6fa03e2d64e43354ddf829b46b"
+    },
+    "forecasts/2025-06-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f5f4cfd1ff5ab382a5140b0ee9bc7195d26e9f6791b8f24bdeb4b55895f8605f"
+    },
+    "forecasts/2025-06-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-06-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "4650711e1a4c1a749cc938112577b5fd87c1d4e12513894e1cb56f1b41c9755d"
+    },
+    "forecasts/2025-07-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ca06ab01f0c53bf260b078b4a8950f2f0e4dedf38daaa47a19330edd724c8eb1"
+    },
+    "forecasts/2025-07-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f9ac6ea8a94003d9b19672450f65ab24c1c4ae593c7c7671cce62472eff02797"
+    },
+    "forecasts/2025-07-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c107da90a7b68f056dcf9d181b77315c624f5600be4c8ecf0d1995596560a3db"
+    },
+    "forecasts/2025-07-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "15a811a0a861869cea958c844074ec31e1bed70534a5e922a7b3cf1681995935"
+    },
+    "forecasts/2025-07-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "457d7865a01c398821401b4520c76ebb1bd2d0788519da9aecd9abca73cab098"
+    },
+    "forecasts/2025-07-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ed427774abde7b7dd11c6ddebb0147eca7ac5ccd61f08a4ca9bf3efffdbf8b0c"
+    },
+    "forecasts/2025-07-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "11b28d517a80458e5a5aa3e8961a167ce3d2dffc4998dbfd6d18ea2084b86b65"
+    },
+    "forecasts/2025-07-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "e326fdc0493f1be975aa966b9de5e1916061922ead3d19097c360646f3afe2f5"
+    },
+    "forecasts/2025-07-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f83726d5997fe93a185995de36e2fe5e2eb1e337e23c66269662f114c4615d3b"
+    },
+    "forecasts/2025-07-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "54653fdd573ee3d231f3621eb51c88903542f25c325e70852bf5172539b172d7"
+    },
+    "forecasts/2025-07-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "93bacc733fe03fc92cc11b33abacf0dfbe38408b004ed475fc7e803615cb4d02"
+    },
+    "forecasts/2025-07-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "51ce2083fd76b949b855b150a4ae6e323473591fdea60e45903ec86e016c77e2"
+    },
+    "forecasts/2025-07-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "d32355a568a58a176618afddee63487889f8c67a20831db168484d2c2f0d3b05"
+    },
+    "forecasts/2025-07-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "4205e78c5c8622ea6a9ae1a8d110cf13ec86f70577e73f47a7ff7cb7eb4d4b30"
+    },
+    "forecasts/2025-07-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b94e8e915b8d641d182dbb915f98c3e9c4376097e9d78c122321ab37a36cece7"
+    },
+    "forecasts/2025-07-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f4e0a4e4a2d683031f63a67723bbbd72adae0cc3edb06ea61a3d24499b332c20"
+    },
+    "forecasts/2025-07-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "221b7cc322e4cf430fa377ec6b65b9bc401fee9ab6b8a6b6a2fd1905ac0d3463"
+    },
+    "forecasts/2025-07-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "27cae932b23a2476fc2e4616fcb496a82f30cda6370a56eea00ff18a36b3285c"
+    },
+    "forecasts/2025-07-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "a7346b7934edc764944c8b9fe6aeaf6ac360a6b1b336f267478389f35666c0b6"
+    },
+    "forecasts/2025-07-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ba3e1bd942734cc10024b5b7d0ee5a21f261588f8d2efec460f541d7e6cd2162"
+    },
+    "forecasts/2025-07-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "252857290d55b79b208405166da0ab7f3de52b623a8d90547b1bc71acd6d81fa"
+    },
+    "forecasts/2025-07-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ba8e928d4efdf693c9c80d6e99979a88c4beaf85fd9e536ff5f930d431230678"
+    },
+    "forecasts/2025-07-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2ec9c0a19d6ff0cc3583ae609830c7f1fb40b9d732fab4e5dc6c4277106d80e8"
+    },
+    "forecasts/2025-07-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5b4a5cc1530365437e941867a5d7449fc1ac5be5f53a05c330926b1f6e442038"
+    },
+    "forecasts/2025-07-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "890791a84889ff8a83fc55f25f206732e3191ada87641d44ec07883bd80b42d8"
+    },
+    "forecasts/2025-07-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "8374e1ca8998d5294c80ebffed6bcc7d90f65bbea68d1bc571affb5047ce607a"
+    },
+    "forecasts/2025-07-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "006600ca9e5438ef153af4a4e6da2072705900ed5089b7f6df31cc4b34b3f3c3"
+    },
+    "forecasts/2025-07-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "60ce8d618be94c9f5f9af85ff240c0b3e935cf5ded79b7eba0fff4c7b9c7a193"
+    },
+    "forecasts/2025-07-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ac08bfb8594357ecef24b48a25fe865f11e24e0b01f03250792d1471a87a5f06"
+    },
+    "forecasts/2025-07-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "95feb7273ea37bb2c041e7c0c629a59a17147e6a8e5d16daf74b2a74d70a5d26"
+    },
+    "forecasts/2025-07-31.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-07-31T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b56ed365c8729e086fc9a00a5e0de24f1ce14d875603a9b232f23ea2ad462703"
+    },
+    "forecasts/2025-08-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "7bdefc49e7061d4d1b18fe3d9ae4f09b61773fc7a8a4ff897eb94b94fae78aa7"
+    },
+    "forecasts/2025-08-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "e1cf48284cba98356e207bfa9883359f1a85af47995dbb5aa757bd72a83b4ef2"
+    },
+    "forecasts/2025-08-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5a24d0c505fa317b88ced614028dabd4517f7e94c58ab5941888bf938b011cb0"
+    },
+    "forecasts/2025-08-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "be2aec42daa663bc916eca3a1cd75a81a15786f2f66f0b9ac950c1f7e525fc90"
+    },
+    "forecasts/2025-08-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f4545b63b26ca1d77daf32066c47e1615499e8c5ff568ccc27fc04f70f3dabb6"
+    },
+    "forecasts/2025-08-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "043c8a84b1861bccf109c7d10e1a09dbc2ba09f9937f8936a7748879938f6995"
+    },
+    "forecasts/2025-08-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "7447f17f5488c8ce6a568eea75814f9fa9c2ba07da39115cd5b0f2d91547bfe8"
+    },
+    "forecasts/2025-08-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5b08784a1d7463e774cd6ba113e9c6770916f25e6ca058d3412352894bfbe134"
+    },
+    "forecasts/2025-08-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f97d0d5e5c311583ef5963bc4b9540a1de50383283cf82908965e26e3744abdb"
+    },
+    "forecasts/2025-08-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0c3c19a81a940f3c39d4c6c2a8c256d7a7b70bbe1e4e72e6f573fe3676fe9c63"
+    },
+    "forecasts/2025-08-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5902fe0648658d2eb503fe862fe30967a619505044c85d64923b4a53e49fb1c8"
+    },
+    "forecasts/2025-08-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "824f4be2cd2dfc1cdcfdcd438cbacd7ebec216c5ea8f6c19dfb6ac60d5414b08"
+    },
+    "forecasts/2025-08-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "079f4ee5702db1a13c459eab1b27157dba7c065d0544e706e5f364eac9eea62c"
+    },
+    "forecasts/2025-08-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "6dd47b6fe4d860a1b6ba0e165f2fd865855fdc31fe8510b18495da7b9e212488"
+    },
+    "forecasts/2025-08-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0e7dbba48bcae0bf6a5abb52ba2f3fc29ab606b6dcdc4bb77aafe94eb43c50a0"
+    },
+    "forecasts/2025-08-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "e5d4132c5c03d4bc9198abc64c6020fc5ec07625766692eee00f8a1d1de485f3"
+    },
+    "forecasts/2025-08-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9620239929e13e3f624f6b7d3749547009e00461f66ac78056eefa0a5603d1ca"
+    },
+    "forecasts/2025-08-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2cc6a073f8f9226f0edc63fe966c876485028c230d9a10cc5b928d2969feb1b9"
+    },
+    "forecasts/2025-08-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "409ab0a0da34b181a517156921c8221ea9231782997a822eba7286a3c79eda5d"
+    },
+    "forecasts/2025-08-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "fa2b9897d8ea0907c6cc08357f2003d170f9580885a3be212a2ae29c6551c901"
+    },
+    "forecasts/2025-08-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0ebcbcf992bce6b99e5d49190613a8916a76308d29a4a16d5f46c4e83d4dfbd3"
+    },
+    "forecasts/2025-08-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "64986e7265074c8aedbea7dba5a055c5501b3d3b665b4b70e33001043bac6c77"
+    },
+    "forecasts/2025-08-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0720b9fc81b01cb6d2069ea17f8ef614579151006efcf62b366b7af67836b664"
+    },
+    "forecasts/2025-08-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0f30d3bf00447bfc9752d7e70580989094f18836a52e34276382b2b8cc065eae"
+    },
+    "forecasts/2025-08-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3a4a7dbf59310ae8235c0ec6c2bbc0380cc01aab865032ad57fb7db953eadf4b"
+    },
+    "forecasts/2025-08-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0a42270063c82c334732c6981e7dddfda82c896f0ba93bc8df4cc87801521595"
+    },
+    "forecasts/2025-08-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "05760d605c6b4b416b922555748ef28ef8b9b09795ab5f7bc029c3903717d0a4"
+    },
+    "forecasts/2025-08-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "58c3588fa0ee0c753aa82ceb0b3fe2d42bfb03162626a0c0ee90c3cef2758c1b"
+    },
+    "forecasts/2025-08-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "edc5f9462df5b111f0e16dbb26fb28383b4ccf642acd11a6ef4a0cfd92d1795c"
+    },
+    "forecasts/2025-08-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "40d4b669091439ac88e37650b0b609a0d3f516a99365280bd07732610d7e5d15"
+    },
+    "forecasts/2025-08-31.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-08-31T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "7c9c31c7c2c6874c2649e48c60e496691ed2cb4526b4ced632208499283cd3b9"
+    },
+    "forecasts/2025-09-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c774ff85cd495a8d1b5ea051fc7833998279981053e8b210445a4721d6f71021"
+    },
+    "forecasts/2025-09-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "404b4ecaa0e6a241ea3fa56273b81ad126588a8b0ce3a3e20044fb2a4b0e8f0a"
+    },
+    "forecasts/2025-09-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "27f83937458c82ba3962e5fcf4befe5479603b1f305de69c0b03033509a3ec04"
+    },
+    "forecasts/2025-09-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "8e15d566ac45824e400a3a43a8329f4f77164080243170bee1937225fbf28e66"
+    },
+    "forecasts/2025-09-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "a11e227efce68285a53ddad85b8c8df1b99edb666ffdf1fc2cbd4cf72250aca3"
+    },
+    "forecasts/2025-09-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "41bfc759f9d695e6479d8a6e3121e90f2fbe3b9bfca506f8f34fb39dfe6b1e01"
+    },
+    "forecasts/2025-09-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3c55dba7898a5de0d76847f11bcb16395c688f082ba268fc4c765ddaf7ab00b1"
+    },
+    "forecasts/2025-09-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "650c8aff051a39f5e0a3df1258d5acc87c725173b1c1e9f995c502901ad966f0"
+    },
+    "forecasts/2025-09-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "171523adddbd4ff7516a8ae752024e48a1145e5250bdef527d4be8ddd034c39f"
+    },
+    "forecasts/2025-09-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "927033188a048265d3f1c7e5f18e132efbb3f8dd2a1a535519622d04dcabdfae"
+    },
+    "forecasts/2025-09-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2a0f212e68b1023d5b289db792d49b308141efac6aaea5aaf3c05861cf7edc31"
+    },
+    "forecasts/2025-09-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b220388cf551c70b023507a2658a6d975ed1ba47dd0399fa65e0f50735a51909"
+    },
+    "forecasts/2025-09-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "aef4569f25b5f5fb0392d2932b6bb27553a6219808e2d17077bbb582e5d2bd03"
+    },
+    "forecasts/2025-09-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "617ccc0268b754dd16a20295e35ba3152307559bf63f384d9479c09c2c8c1e3d"
+    },
+    "forecasts/2025-09-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "d8d075f01623af68eb2c505230592c4ea7ced42b926b176cb7eace7bd18e7039"
+    },
+    "forecasts/2025-09-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "7a4f7a51d4682ee0fefc963f0bc4dd3c4d76d84b93666f9e0ba2c599a5e8070a"
+    },
+    "forecasts/2025-09-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5de384d5e626928af3d54ee09db7d08165587b3484951cf482223c8fe6c36977"
+    },
+    "forecasts/2025-09-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "1b723a8f7ff8a69832ebcd96de868bf7a2c21089683876801b7631c453b06cd6"
+    },
+    "forecasts/2025-09-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "a551eb7bf7a91d1c49a6ffa4ffed31acfef17030e7848a8b1ff7bb489bb55c5a"
+    },
+    "forecasts/2025-09-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "60de022f5d3e448f1e97d1b6965a5b588b86422e55cf382418213a484b5a7865"
+    },
+    "forecasts/2025-09-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2bf9b0b1102ee1ed92e90b767b594fbabedac504ed8ec6fc93a84585fce23ba9"
+    },
+    "forecasts/2025-09-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "06d102eff51d6b286bab58347a27849d1eafaefa160b78e309b34d4997bdc9b5"
+    },
+    "forecasts/2025-09-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "94fa86c623e1aaad03ee16e00d00b7dc8cecb1e05946cafb8e43b8af93a9caf3"
+    },
+    "forecasts/2025-09-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "1b2429940ddc6d400a53c2fc6245aff4556f5edec7581cf85b98f5547549a028"
+    },
+    "forecasts/2025-09-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "97e9fee207c5e6158d9fabc595f2a60f30bb52bb2e61a4f4d1c71ea7b05a18fa"
+    },
+    "forecasts/2025-09-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "7bb6f69567be3d08c4cd9f693a72b285edbc9f5a752373bca8a5c3dc789b1572"
+    },
+    "forecasts/2025-09-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "19bb552e5a82199ac14bb30214078e7f12a248b4e8d5f1a9d757d90ff5299838"
+    },
+    "forecasts/2025-09-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "7789050ba07875e2a74c8ed2f57d7327c18995bc6bf60fcd508cc0f94b0bedea"
+    },
+    "forecasts/2025-09-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3d2b103a6041915b0883ba8216f5377a8475c7a8db8b27b8da6cf8724b539a8e"
+    },
+    "forecasts/2025-09-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-09-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0a942640be2531b76b7ad38b0071ba89eaea678267af78fe3ea03c82661dcc2c"
+    },
+    "forecasts/2025-10-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "629c186524bf09b9edaeae13116dbd5b2eacef07e23d1162553830f11d82accd"
+    },
+    "forecasts/2025-10-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0b8d4665cabb89712d180c9c7742588beb3bd532fa37e8948be9946afe9328f5"
+    },
+    "forecasts/2025-10-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5ee6fd0d4b7aa4659bff5593b58d134071a362b82b60dad14c90a541b7a76aa7"
+    },
+    "forecasts/2025-10-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9290fea33230f563ad075ade7e4f70041c17e1319d3d0285a1d9f907c84c8ace"
+    },
+    "forecasts/2025-10-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "895f88f159d69ffb91a245fedef257bf2b19553995c6d342ce595566809e32ac"
+    },
+    "forecasts/2025-10-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "75bce60710041fd60f7a9ace23652f8094c4aabf09386422edced5f1a1fddf38"
+    },
+    "forecasts/2025-10-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "a5f335f86a8535d63040d913e8326bf36d4fb075a090e9373f7a4b6231222370"
+    },
+    "forecasts/2025-10-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5de31793f9fa9bda25813012c1e9341fa78bdb03a98763e795de726de7a08f26"
+    },
+    "forecasts/2025-10-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "a7b63ccdd9ed035a926ef160fba8cce37d04a22ba0b98a24cc1cdbfe583028c3"
+    },
+    "forecasts/2025-10-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "fee58f92ab64f1280f4413a688c60480c3e431b602be6aff4041e67a052835f0"
+    },
+    "forecasts/2025-10-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "be1f70bb1fb2c1e63731779460e5066771f82bd449d79b391d9013a6d14ea914"
+    },
+    "forecasts/2025-10-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "a0e68da2fb79aaac95696748f38a4440590ea6087d20c51d22455045337c9cc0"
+    },
+    "forecasts/2025-10-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "aa8603a40e6732a6722cff79f7c45e2e80b69f27354d1de4a2e12581d75ef2ff"
+    },
+    "forecasts/2025-10-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "25b2ded4a4556246ff4bd8a8b62a6613844c6cfdf5a7ab637c1939e19c9b8519"
+    },
+    "forecasts/2025-10-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "35004e0e92351ca73a7ad91f7f7ae46f67aa5d349b2d7f7285d5fa1e25ec5314"
+    },
+    "forecasts/2025-10-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c4ca5f03c9926f8d0617e39050167eab5c814e74336a835dcbf589da4b9c112c"
+    },
+    "forecasts/2025-10-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "bf14b475f375e763015b92559138dddbcc0305bd5dd8ab3d1bdabebd1874a7e7"
+    },
+    "forecasts/2025-10-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "cb862268ae0598babc5c330c24250a42f7d0bd2b090337a9e12571eb5b9959cd"
+    },
+    "forecasts/2025-10-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9da986e2cb4935fbc6eb471146500671b807c15383c9945db0aeef6c020ac547"
+    },
+    "forecasts/2025-10-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "afae2fff00207f6ffcf94c1d6676fb3991302464b5bc8be2a15525506b35eb78"
+    },
+    "forecasts/2025-10-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "d571b2be05d15f19307c10866637c60f3290d999bc4dcad0b61724ad439153dd"
+    },
+    "forecasts/2025-10-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ddbbf7dec12f6bfb36a1f836d36f0499d7fadc6ee87852b776cdaa0989063147"
+    },
+    "forecasts/2025-10-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5f00a5400cfabcd8d13a076806cef3918afe941e2e272cd75a4dcbf97ea7de59"
+    },
+    "forecasts/2025-10-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "da22580b562f7c9b543bce611ebc6abccd5e7f778d470c2b6223913da1be6d48"
+    },
+    "forecasts/2025-10-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2b203f95c3c80f170698f5348bd176ad46b091e00f4991f52b3a7a990d2b1eda"
+    },
+    "forecasts/2025-10-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3c4cb91abb9576ebb4cb6b2a926e5ad00166fc3b21df450b76c01e75c9d5223b"
+    },
+    "forecasts/2025-10-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "4e4383adb30e180d4ed4198c068d2ff3c9207d0623daf2973a96e0e4348728b9"
+    },
+    "forecasts/2025-10-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "da0984a168bf5f5904e008e24536a8a0c26666c7b9e46952339bca67e98c584a"
+    },
+    "forecasts/2025-10-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "eca510041ebe87a01e708e73596fbc65658b1fad1be8d172ce964dd05112219e"
+    },
+    "forecasts/2025-10-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "6c6b89f04109e9186afdf9467ce7b709980abd9ab9d64f014d6c25997df61026"
+    },
+    "forecasts/2025-10-31.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-10-31T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3d457deb89f98ff2967002bb21f543598a34d035b86e7d4a94a8e016366a25a7"
+    },
+    "forecasts/2025-11-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "dcd57f5fe448985a5085e592c345ab7c9aed82186dac5e54323b29af26c0db80"
+    },
+    "forecasts/2025-11-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "37d650bdaf5acb7bee3bfab3ac2dff13339224b6261e725c96155b82723bbda9"
+    },
+    "forecasts/2025-11-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "08c1778960131170473077e89d58a04f55bef96e44e7878b8460eea13b688372"
+    },
+    "forecasts/2025-11-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "af866792901b7ce030767b5e44250ba754e4d768e54948ff51ece87a5e68e810"
+    },
+    "forecasts/2025-11-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9665d689737393aab37b6c58c74323ed1e8399b0d83682dc414c61cba53d9927"
+    },
+    "forecasts/2025-11-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "cb6714eac5ee4301ec3a54b06670684d2a0bad17c715490661e5239dbdbc8e2b"
+    },
+    "forecasts/2025-11-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0d5757b2f9f66774cfe5ea10f5d48016d842ec82ffc1d6e3b13ce9b9913ce66f"
+    },
+    "forecasts/2025-11-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "aed5a8c0b46335ed76f4441606f5e04a3d0e1e666234a0d085f02080af626092"
+    },
+    "forecasts/2025-11-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b47184486ec06a8926f4d72ba2851ac55194168efdc488a7b3363b18636d0a0f"
+    },
+    "forecasts/2025-11-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "e52793b75222ddf6c69f99d35ba32bd64df607459a36b64606f189e416ec63da"
+    },
+    "forecasts/2025-11-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b0aeac3b4113ed352f469df2b5091a668a65cc84bf04ec9087f846c59b767041"
+    },
+    "forecasts/2025-11-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "24b82ef1f41577853c110a400a89b796f9d0615f4a2eb8e564ed616857044f0a"
+    },
+    "forecasts/2025-11-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "7b9167e6e8d4920cc342dd46aa388a9c09915f2af0b684feebdbca2d03c96a28"
+    },
+    "forecasts/2025-11-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "6e48164399c42cad501bf66f9ac0984a81ea436b34cb2a3966b016cc1d378b6a"
+    },
+    "forecasts/2025-11-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "206dfc1ab15f553892a454ab6ed26b01b0e9f2f4389f77d7194dc4614e790535"
+    },
+    "forecasts/2025-11-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "99783b748a74080f704fbcbceb4f70de218d16219fe91c2f858ad37df7142c60"
+    },
+    "forecasts/2025-11-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9fd14fab4ab3613f4c019c4dfc8a214dfc7888fb25d88c417ef5ace3022d36bd"
+    },
+    "forecasts/2025-11-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "4dec4b898ca4f3b5ee4803cb9c090055716ea6e5fe28d45b4db0657015161857"
+    },
+    "forecasts/2025-11-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "956813de697332dcbbb22b69aabfee94529662029b92ad31df0ead63071dbe64"
+    },
+    "forecasts/2025-11-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "e5cb3b5f22f7dac252c98297e89c48e9bc9f5fa6c6b5b7f620fc97fa0e97b14f"
+    },
+    "forecasts/2025-11-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "df4709b07dd7a8439018f2d4b7e143a66b5278edff03d3d0613ae6a859e5b216"
+    },
+    "forecasts/2025-11-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "151f768cdc16d01eb0c4af550945e662de497210cd175f723dd6187d39d1da41"
+    },
+    "forecasts/2025-11-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ce140ba0c07e94f96b084c20f192ee921d22265fc4ba41b02af506ec4782deb5"
+    },
+    "forecasts/2025-11-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "e7909d7964acff9e8430cc23c9eb59ce1d9c486ef6fcaefceed7603badd1fea4"
+    },
+    "forecasts/2025-11-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "8cad33d7535469446e9fd35296271572405f086f519105b2cfa5b0f927c60aa8"
+    },
+    "forecasts/2025-11-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b378cfbb2868420f01b536d04a4eedebd366bcb0a95920a082553f42e7b8afc2"
+    },
+    "forecasts/2025-11-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "cc5898e779560c2d662892f6fbf984d5f6edf8ae0dbdc5fbd10348b19ed9edc4"
+    },
+    "forecasts/2025-11-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "649ccc4d9ad3b7c482815e943d8badbf8e2750ba016f2fda1292f64d10f6a233"
+    },
+    "forecasts/2025-11-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "f2010b00f714b44c1ec27d13126c66dcdd480e111983f45e02d131e9e755096f"
+    },
+    "forecasts/2025-11-30.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-11-30T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "1dcd316ad6388a38193aab105dd1a221b420205f9964a942feee1bb2220fc3a8"
+    },
+    "forecasts/2025-12-01.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-01T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ffb4e594fad8ba9d5ae57e76a96528693993816db8af7ef92a3df59a33e6f1a9"
+    },
+    "forecasts/2025-12-02.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-02T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "9b99ff7e8dc66bdd1e3cb4c0c8a46172c72f4e6f2b8304c0e68e95558448ab8e"
+    },
+    "forecasts/2025-12-03.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-03T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "138094fec43c57bf2f258d6c2fced55b192027e72ad1c6aea68d2fc504ad25e6"
+    },
+    "forecasts/2025-12-04.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-04T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "21773680faadbdbfb2d46c0d2378a731cbbe3182854f330b0fbde7b815cc6b48"
+    },
+    "forecasts/2025-12-05.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-05T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "acfc6fd20035be709462376279be1a262a42356246438bdcd910735878c9768d"
+    },
+    "forecasts/2025-12-06.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-06T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "50212b9a6c2b964780187c7f1066582e750350ecf11538ebcc70ca4e1393e4a4"
+    },
+    "forecasts/2025-12-07.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-07T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c7cba2dacb94a8909d283aed55abe16abcd5df999e8c5dbee410317c4ff119be"
+    },
+    "forecasts/2025-12-08.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-08T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "b014f806e23bca7ff8652135e0c44a0268bcc681e099790604bae867991bdbd0"
+    },
+    "forecasts/2025-12-09.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-09T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "348fdb531efb95889aec5c754ac77014dd02d17ebb1edad4fddc8d2bcf97e7b4"
+    },
+    "forecasts/2025-12-10.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-10T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "4a14757d2ff5c3d07adaf26f58016b5f6a8f0c05228ec443f6bd75b8af61b4ba"
+    },
+    "forecasts/2025-12-11.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-11T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "6351113c5204fc8a708b5667a9b2718be15bd1c57399ce73dcfcc2cd832d0ba9"
+    },
+    "forecasts/2025-12-12.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-12T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "0480b266717e7a88d84cc8684f12cb33911f679cdb73b6bbe6bdf12ae83a48d6"
+    },
+    "forecasts/2025-12-13.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-13T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "727516e93863555ad8f995aedbf1b2b52d64002e53e245069191c2c6892d091e"
+    },
+    "forecasts/2025-12-14.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-14T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "d0891c8df600316ead0d26975177ac4cf6cf4f6884b43d4c71adf8f49e0a650a"
+    },
+    "forecasts/2025-12-15.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-15T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ac18bf86ff96842b449aae142ac67c8a2e5199fbb41b8e63c1346f3fdbd4eed3"
+    },
+    "forecasts/2025-12-16.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-16T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "321c0e2e9b92992f8fc30ad9b9f51109beb0de3642977b8c796afdc4a3282117"
+    },
+    "forecasts/2025-12-17.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-17T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "8b2110083c30a9b479bc7d3c5dce3a11a765952d7929f3dfc0c9164ff03169fe"
+    },
+    "forecasts/2025-12-18.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-18T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c99f6f552ccd18b6d3a84996c4956c0bc0ba6fc19bed8e53df2fb28fa8c75869"
+    },
+    "forecasts/2025-12-19.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-19T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "3c9bbb9a78af9d31a2457408730a8eb16107e4173447a44064de795f66dd2671"
+    },
+    "forecasts/2025-12-20.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-20T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "977c3233a1f752a869bc20dd7c11fe69717e9dc5ad47b33a09f82fcc783515f4"
+    },
+    "forecasts/2025-12-21.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-21T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "d57c4b6a28a7d5339f471055f3f2d54967322fd7830b4f36fe5dbc47faa7318b"
+    },
+    "forecasts/2025-12-22.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-22T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "32da7fc15b752e05e0d82fcb4de24ce5872670662ecfccb03b1e23b56c34f491"
+    },
+    "forecasts/2025-12-23.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-23T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ccc42f9f99a7efab36eaddb798ad6cdac6cebc22adbc60aca5e38d388ef960a1"
+    },
+    "forecasts/2025-12-24.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-24T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "2c864b4442d1583c0b1bc2fc336453071885be4f343b76d1c4723095e54cf57d"
+    },
+    "forecasts/2025-12-25.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-25T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "c04f784b0602fc91464f4e4ac54b7a637f908fc33f4bcaee37bc2abe5a811f17"
+    },
+    "forecasts/2025-12-26.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-26T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "bab48748c84f447cb747371221a9e09990a84960ad52079a90337c4ea5c1bca2"
+    },
+    "forecasts/2025-12-27.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-27T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "ba9062f40415fc3f6d5da5a14fea50c3714e188cfb6247a9dd975f490e75906f"
+    },
+    "forecasts/2025-12-28.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-28T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "5d56c4d43a1e8a8d607d7d61b9f17f2863ddc1c8fd5057572a9bd3f995b4185b"
+    },
+    "forecasts/2025-12-29.json": {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=12.98583&longitude=80.24472&hourly=precipitation&run=2025-12-29T12:00&models=ecmwf_ifs&timezone=GMT&forecast_days=3",
+      "hash": "1a6429c7f83315016e0123c03c01a576de75151f31b8b18180fde49827d0fb1a"
+    }
+  }
+}

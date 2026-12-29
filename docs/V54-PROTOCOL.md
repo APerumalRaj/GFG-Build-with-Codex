@@ -37,3 +37,7 @@ Use full precision. Select the lowest training mean absolute error, breaking tie
 ## Owner review workflow
 
 Keep the existing Field checks and forecast views. Add a mobile and desktop comparison where a reviewer can switch instruments, periods and case subsets, see missing evidence and export results. Include an offline calculator for a dated 11:00 reading history with the frozen rule, explicit limits, missing-input handling and no persistence. Verify invalid values, fallbacks, abstentions, export consistency and earlier tests. Obtain new field evidence only through independent authorized review. Preserve all raw inputs outside the source archive.
+
+## Calibration lock before testing
+
+Training provided 215 paired cases. Calibration provided 147. The training winner was the latest reading at Ambattur and Ganesapuram. The weekly median passed at Korattur. The recent-hour median passed at MGR and Padi Kuppam and failed at Villivakkam, where the latest reading remains the fallback. Do not substitute the midpoint even though it won the MGR calibration window. Use the fitted choice stored in data/flow/levelsFit54.json for every test case. Six new requests again returned only one shared forecast series. Finite instrument values are checked using V5.3 rules. Any output here is in instrument scale, with unknown vertical reference. No new outcome score was opened before this lock.

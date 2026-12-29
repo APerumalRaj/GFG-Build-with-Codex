@@ -1,0 +1,2022 @@
+{
+  "methods": [
+    "Training frequency",
+    "Two days earlier",
+    "Older run",
+    "Newer run",
+    "Two-run mean",
+    "Newer total only",
+    "Three features"
+  ],
+  "fitHash": "726c266a310b6f1185bac6aaa2032ef847b540526421aae6bc264d2ba6d9ca58",
+  "inputHash": "37f515ffc67fa32fe7c6cd6c6b2b8e1cea456477db806aa2fabbc0d486ea6ac6",
+  "blocks": [
+    {
+      "block": "A",
+      "start": "2024-09-01",
+      "end": "2024-10-26",
+      "omitted": {
+        "2024-09-02": "No earlier report",
+        "2024-09-16": "No eligible report",
+        "2024-09-18": "No earlier report"
+      },
+      "scores": [
+        [
+          {
+            "n": 53,
+            "hit": 0,
+            "miss": 5,
+            "false": 0,
+            "tn": 48,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": null,
+            "recall": 0.0,
+            "cost": 20,
+            "brier": 0.0855424370683894
+          },
+          {
+            "n": 53,
+            "hit": 1,
+            "miss": 4,
+            "false": 4,
+            "tn": 44,
+            "severe": 2,
+            "severeMiss": 1,
+            "precision": 0.2,
+            "recall": 0.2,
+            "cost": 20,
+            "brier": null
+          },
+          {
+            "n": 53,
+            "hit": 1,
+            "miss": 4,
+            "false": 3,
+            "tn": 45,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": 0.25,
+            "recall": 0.2,
+            "cost": 19,
+            "brier": null
+          },
+          {
+            "n": 53,
+            "hit": 0,
+            "miss": 5,
+            "false": 1,
+            "tn": 47,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "cost": 21,
+            "brier": null
+          },
+          {
+            "n": 53,
+            "hit": 1,
+            "miss": 4,
+            "false": 2,
+            "tn": 46,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "cost": 18,
+            "brier": null
+          },
+          {
+            "n": 53,
+            "hit": 4,
+            "miss": 1,
+            "false": 11,
+            "tn": 37,
+            "severe": 2,
+            "severeMiss": 1,
+            "precision": 0.26666666666666666,
+            "recall": 0.8,
+            "cost": 15,
+            "brier": 0.07413984223033415
+          },
+          {
+            "n": 53,
+            "hit": 4,
+            "miss": 1,
+            "false": 11,
+            "tn": 37,
+            "severe": 2,
+            "severeMiss": 0,
+            "precision": 0.26666666666666666,
+            "recall": 0.8,
+            "cost": 15,
+            "brier": 0.08194537157208774
+          }
+        ],
+        [
+          {
+            "n": 19,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 19,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": 0.010915571396747604
+          },
+          {
+            "n": 19,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 19,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": null
+          },
+          {
+            "n": 19,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 19,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": null
+          },
+          {
+            "n": 19,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 19,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": null
+          },
+          {
+            "n": 19,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 19,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": null
+          },
+          {
+            "n": 19,
+            "hit": 0,
+            "miss": 0,
+            "false": 2,
+            "tn": 17,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": 0.0,
+            "recall": null,
+            "cost": 2,
+            "brier": 0.011756481929710226
+          },
+          {
+            "n": 19,
+            "hit": 0,
+            "miss": 0,
+            "false": 2,
+            "tn": 17,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": 0.0,
+            "recall": null,
+            "cost": 2,
+            "brier": 0.013260373693406281
+          }
+        ],
+        [
+          {
+            "n": 32,
+            "hit": 0,
+            "miss": 5,
+            "false": 0,
+            "tn": 27,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": null,
+            "recall": 0.0,
+            "cost": 20,
+            "brier": 0.13451631766540434
+          },
+          {
+            "n": 32,
+            "hit": 1,
+            "miss": 4,
+            "false": 4,
+            "tn": 23,
+            "severe": 2,
+            "severeMiss": 1,
+            "precision": 0.2,
+            "recall": 0.2,
+            "cost": 20,
+            "brier": null
+          },
+          {
+            "n": 32,
+            "hit": 1,
+            "miss": 4,
+            "false": 3,
+            "tn": 24,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": 0.25,
+            "recall": 0.2,
+            "cost": 19,
+            "brier": null
+          },
+          {
+            "n": 32,
+            "hit": 0,
+            "miss": 5,
+            "false": 1,
+            "tn": 26,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "cost": 21,
+            "brier": null
+          },
+          {
+            "n": 32,
+            "hit": 1,
+            "miss": 4,
+            "false": 2,
+            "tn": 25,
+            "severe": 2,
+            "severeMiss": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "cost": 18,
+            "brier": null
+          },
+          {
+            "n": 32,
+            "hit": 4,
+            "miss": 1,
+            "false": 10,
+            "tn": 17,
+            "severe": 2,
+            "severeMiss": 1,
+            "precision": 0.2857142857142857,
+            "recall": 0.8,
+            "cost": 14,
+            "brier": 0.11845264796564217
+          },
+          {
+            "n": 32,
+            "hit": 4,
+            "miss": 1,
+            "false": 10,
+            "tn": 17,
+            "severe": 2,
+            "severeMiss": 0,
+            "precision": 0.2857142857142857,
+            "recall": 0.8,
+            "cost": 14,
+            "brier": 0.13070915697025856
+          }
+        ]
+      ],
+      "trace": [
+        {
+          "day": "2024-09-01",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.1,
+          "old": 0.7,
+          "peak": 0.1,
+          "previous": 0,
+          "probs": [
+            0.019729431992263523,
+            0.01078093130633246
+          ]
+        },
+        {
+          "day": "2024-09-03",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 5.9,
+          "old": 2.6,
+          "peak": 3.5,
+          "previous": 0,
+          "probs": [
+            0.14224884437414312,
+            0.11424136073407745
+          ]
+        },
+        {
+          "day": "2024-09-04",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 1.8,
+          "old": 12.3,
+          "peak": 1.0,
+          "previous": 0,
+          "probs": [
+            0.05558691064490584,
+            0.04200592149574232
+          ]
+        },
+        {
+          "day": "2024-09-05",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 1.2,
+          "old": 0.0,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.04271288744848766,
+            0.023279678879220476
+          ]
+        },
+        {
+          "day": "2024-09-06",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 3.0,
+          "old": 10.9,
+          "peak": 3.0,
+          "previous": 0,
+          "probs": [
+            0.08143879455374395,
+            0.08968775340477819
+          ]
+        },
+        {
+          "day": "2024-09-07",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 0.8,
+          "old": 0.3,
+          "peak": 0.7,
+          "previous": 0,
+          "probs": [
+            0.034221412288301,
+            0.020370070271443465
+          ]
+        },
+        {
+          "day": "2024-09-08",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 0.0,
+          "old": 5.3,
+          "peak": 0.0,
+          "previous": 0,
+          "probs": [
+            0.017719944715948482,
+            0.011266231813975222
+          ]
+        },
+        {
+          "day": "2024-09-09",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 0.2,
+          "old": 1.2,
+          "peak": 0.1,
+          "previous": 0,
+          "probs": [
+            0.021757902729687927,
+            0.011789853153336494
+          ]
+        },
+        {
+          "day": "2024-09-10",
+          "level": 0,
+          "type": "trace",
+          "lagType": "zero",
+          "new": 0.1,
+          "old": 21.2,
+          "peak": 0.1,
+          "previous": 0,
+          "probs": [
+            0.019729431992263523,
+            0.015472305939990712
+          ]
+        },
+        {
+          "day": "2024-09-11",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 1.7,
+          "old": 6.0,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.05343437782914242,
+            0.034459427100070106
+          ]
+        },
+        {
+          "day": "2024-09-12",
+          "level": 0,
+          "type": "zero",
+          "lagType": "trace",
+          "new": 0.6,
+          "old": 0.8,
+          "peak": 0.6,
+          "previous": 0,
+          "probs": [
+            0.03002142155570911,
+            0.018845883525061616
+          ]
+        },
+        {
+          "day": "2024-09-13",
+          "level": 0,
+          "type": "trace",
+          "lagType": "zero",
+          "new": 0.9,
+          "old": 3.2,
+          "peak": 0.7,
+          "previous": 0,
+          "probs": [
+            0.036334233894747096,
+            0.024779410839646108
+          ]
+        },
+        {
+          "day": "2024-09-14",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.7,
+          "old": 2.2,
+          "peak": 0.5,
+          "previous": 0,
+          "probs": [
+            0.03211679322141144,
+            0.020048275491181173
+          ]
+        },
+        {
+          "day": "2024-09-15",
+          "level": 0,
+          "type": "zero",
+          "lagType": "trace",
+          "new": 2.1,
+          "old": 2.8,
+          "peak": 1.9,
+          "previous": 0,
+          "probs": [
+            0.062052489041327576,
+            0.05125840127278744
+          ]
+        },
+        {
+          "day": "2024-09-17",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.0,
+          "old": 2.4,
+          "peak": 0.0,
+          "previous": 0,
+          "probs": [
+            0.017719944715948482,
+            0.010328395743545181
+          ]
+        },
+        {
+          "day": "2024-09-19",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.8,
+          "old": 1.0,
+          "peak": 0.5,
+          "previous": 0,
+          "probs": [
+            0.034221412288301,
+            0.019435959120452123
+          ]
+        },
+        {
+          "day": "2024-09-20",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.8,
+          "old": 0.2,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.034221412288301,
+            0.02115257481895236
+          ]
+        },
+        {
+          "day": "2024-09-21",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 0.3,
+          "old": 1.0,
+          "peak": 0.3,
+          "previous": 0,
+          "probs": [
+            0.023803132869234755,
+            0.014105892235024262
+          ]
+        },
+        {
+          "day": "2024-09-22",
+          "level": 0,
+          "type": "trace",
+          "lagType": "zero",
+          "new": 18.4,
+          "old": 23.1,
+          "peak": 7.6,
+          "previous": 0,
+          "probs": [
+            0.3521914516870412,
+            0.36048004292379604
+          ]
+        },
+        {
+          "day": "2024-09-23",
+          "level": 0,
+          "type": "trace",
+          "lagType": "flag3",
+          "new": 4.6,
+          "old": 1.8,
+          "peak": 2.9,
+          "previous": 0,
+          "probs": [
+            0.1154234526898371,
+            0.08803943343848725
+          ]
+        },
+        {
+          "day": "2024-09-24",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 9.6,
+          "old": 17.1,
+          "peak": 4.8,
+          "previous": 0,
+          "probs": [
+            0.21355540070605933,
+            0.2089426411952466
+          ]
+        },
+        {
+          "day": "2024-09-25",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 12.4,
+          "old": 36.8,
+          "peak": 8.6,
+          "previous": 0,
+          "probs": [
+            0.2622309974864818,
+            0.34485737130799693
+          ]
+        },
+        {
+          "day": "2024-09-26",
+          "level": 2,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 6.6,
+          "old": 11.2,
+          "peak": 6.4,
+          "previous": 1,
+          "probs": [
+            0.15633487596132598,
+            0.20094984154620277
+          ]
+        },
+        {
+          "day": "2024-09-27",
+          "level": 0,
+          "type": "trace",
+          "lagType": "flag3",
+          "new": 8.9,
+          "old": 4.9,
+          "peak": 7.3,
+          "previous": 0,
+          "probs": [
+            0.20067289133470567,
+            0.2278772046595157
+          ]
+        },
+        {
+          "day": "2024-09-28",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 24.7,
+          "old": 16.1,
+          "peak": 21.0,
+          "previous": 1,
+          "probs": [
+            0.42887873822724687,
+            0.591823175636599
+          ]
+        },
+        {
+          "day": "2024-09-29",
+          "level": 0,
+          "type": "zero",
+          "lagType": "trace",
+          "new": 1.0,
+          "old": 4.4,
+          "peak": 0.9,
+          "previous": 0,
+          "probs": [
+            0.03845431335438914,
+            0.02908351487062316
+          ]
+        },
+        {
+          "day": "2024-09-30",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 1.8,
+          "old": 3.1,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.05558691064490584,
+            0.032715613704518344
+          ]
+        },
+        {
+          "day": "2024-10-01",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.3,
+          "old": 0.2,
+          "peak": 0.2,
+          "previous": 0,
+          "probs": [
+            0.023803132869234755,
+            0.01225370092019281
+          ]
+        },
+        {
+          "day": "2024-10-02",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 1.3,
+          "old": 1.0,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.04484988104192955,
+            0.02632859273436773
+          ]
+        },
+        {
+          "day": "2024-10-03",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 4.1,
+          "old": 7.4,
+          "peak": 4.1,
+          "previous": 0,
+          "probs": [
+            0.10490066233891224,
+            0.11868855785355815
+          ]
+        },
+        {
+          "day": "2024-10-04",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 8.0,
+          "old": 14.5,
+          "peak": 5.6,
+          "previous": 0,
+          "probs": [
+            0.18368730228133331,
+            0.20723227281011333
+          ]
+        },
+        {
+          "day": "2024-10-05",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 11.8,
+          "old": 24.2,
+          "peak": 7.8,
+          "previous": 0,
+          "probs": [
+            0.25217993317529097,
+            0.30922662204932894
+          ]
+        },
+        {
+          "day": "2024-10-06",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 0.0,
+          "old": 0.3,
+          "peak": 0.0,
+          "previous": 0,
+          "probs": [
+            0.017719944715948482,
+            0.00901837690126061
+          ]
+        },
+        {
+          "day": "2024-10-07",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 3.4,
+          "old": 0.1,
+          "peak": 2.8,
+          "previous": 0,
+          "probs": [
+            0.09001201379602683,
+            0.0664488871138557
+          ]
+        },
+        {
+          "day": "2024-10-08",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 13.3,
+          "old": 9.9,
+          "peak": 7.4,
+          "previous": 0,
+          "probs": [
+            0.276929520031407,
+            0.29002208711980576
+          ]
+        },
+        {
+          "day": "2024-10-09",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 8.9,
+          "old": 3.3,
+          "peak": 6.9,
+          "previous": 0,
+          "probs": [
+            0.20067289133470567,
+            0.21273510132505158
+          ]
+        },
+        {
+          "day": "2024-10-10",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 10.8,
+          "old": 2.6,
+          "peak": 5.2,
+          "previous": 0,
+          "probs": [
+            0.23497145569738134,
+            0.19202617140079095
+          ]
+        },
+        {
+          "day": "2024-10-11",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 4.0,
+          "old": 6.5,
+          "peak": 1.6,
+          "previous": 0,
+          "probs": [
+            0.10278416122295446,
+            0.06777277226026748
+          ]
+        },
+        {
+          "day": "2024-10-12",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 9.2,
+          "old": 14.2,
+          "peak": 3.6,
+          "previous": 1,
+          "probs": [
+            0.20622922129733895,
+            0.1704701208443173
+          ]
+        },
+        {
+          "day": "2024-10-13",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 3.4,
+          "old": 20.1,
+          "peak": 1.5,
+          "previous": 0,
+          "probs": [
+            0.09001201379602683,
+            0.06996183329032897
+          ]
+        },
+        {
+          "day": "2024-10-14",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 7.2,
+          "old": 19.2,
+          "peak": 4.1,
+          "previous": 0,
+          "probs": [
+            0.1681939311328804,
+            0.16987100454463547
+          ]
+        },
+        {
+          "day": "2024-10-15",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 21.2,
+          "old": 33.3,
+          "peak": 5.7,
+          "previous": 0,
+          "probs": [
+            0.38827389988512945,
+            0.3412667244986113
+          ]
+        },
+        {
+          "day": "2024-10-16",
+          "level": 2,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 17.7,
+          "old": 19.1,
+          "peak": 6.5,
+          "previous": 0,
+          "probs": [
+            0.34262254508436435,
+            0.32271803662352977
+          ]
+        },
+        {
+          "day": "2024-10-17",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 12.2,
+          "old": 69.1,
+          "peak": 6.0,
+          "previous": 1,
+          "probs": [
+            0.2589032498156414,
+            0.30179715441243005
+          ]
+        },
+        {
+          "day": "2024-10-18",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 13.3,
+          "old": 3.2,
+          "peak": 9.9,
+          "previous": 1,
+          "probs": [
+            0.276929520031407,
+            0.30923450961613974
+          ]
+        },
+        {
+          "day": "2024-10-19",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 27.4,
+          "old": 29.3,
+          "peak": 11.7,
+          "previous": 0,
+          "probs": [
+            0.4571828059098471,
+            0.5087691865011698
+          ]
+        },
+        {
+          "day": "2024-10-20",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 1.3,
+          "old": 5.7,
+          "peak": 0.6,
+          "previous": 0,
+          "probs": [
+            0.04484988104192955,
+            0.028167423097931615
+          ]
+        },
+        {
+          "day": "2024-10-21",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 2.4,
+          "old": 1.7,
+          "peak": 1.5,
+          "previous": 0,
+          "probs": [
+            0.06852198422540358,
+            0.04567565267241716
+          ]
+        },
+        {
+          "day": "2024-10-22",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 1.6,
+          "old": 2.4,
+          "peak": 0.6,
+          "previous": 0,
+          "probs": [
+            0.051283904220646125,
+            0.02760115464175954
+          ]
+        },
+        {
+          "day": "2024-10-23",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 8.3,
+          "old": 0.7,
+          "peak": 7.4,
+          "previous": 0,
+          "probs": [
+            0.18940179220384584,
+            0.19375989199796956
+          ]
+        },
+        {
+          "day": "2024-10-24",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.3,
+          "old": 2.5,
+          "peak": 0.3,
+          "previous": 0,
+          "probs": [
+            0.023803132869234755,
+            0.015258571406589148
+          ]
+        },
+        {
+          "day": "2024-10-25",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.0,
+          "old": 1.5,
+          "peak": 0.0,
+          "previous": 0,
+          "probs": [
+            0.017719944715948482,
+            0.009890134518978732
+          ]
+        },
+        {
+          "day": "2024-10-26",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.0,
+          "old": 0.1,
+          "peak": 0.0,
+          "previous": 0,
+          "probs": [
+            0.017719944715948482,
+            0.008808165644342286
+          ]
+        }
+      ],
+      "info": {
+        "n": 53,
+        "positive": 5,
+        "weeks": 3,
+        "loss": [
+          -0.012003597120664134,
+          0.018542809428165025
+        ],
+        "missDelta": [
+          -8,
+          0
+        ]
+      },
+      "passed": false
+    },
+    {
+      "block": "B",
+      "start": "2024-11-06",
+      "end": "2024-12-31",
+      "omitted": {
+        "2024-11-18": "No eligible report",
+        "2024-11-19": "No eligible report",
+        "2024-11-20": "No eligible report",
+        "2024-11-21": "No eligible report",
+        "2024-11-22": "No earlier report",
+        "2024-11-23": "No earlier report",
+        "2024-12-01": "No eligible report",
+        "2024-12-03": "No earlier report",
+        "2024-12-22": "No eligible report",
+        "2024-12-24": "No earlier report"
+      },
+      "scores": [
+        [
+          {
+            "n": 46,
+            "hit": 0,
+            "miss": 10,
+            "false": 0,
+            "tn": 36,
+            "severe": 1,
+            "severeMiss": 1,
+            "precision": null,
+            "recall": 0.0,
+            "cost": 40,
+            "brier": 0.18288182707487868
+          },
+          {
+            "n": 46,
+            "hit": 1,
+            "miss": 9,
+            "false": 8,
+            "tn": 28,
+            "severe": 1,
+            "severeMiss": 1,
+            "precision": 0.1111111111111111,
+            "recall": 0.1,
+            "cost": 44,
+            "brier": null
+          },
+          {
+            "n": 46,
+            "hit": 6,
+            "miss": 4,
+            "false": 4,
+            "tn": 32,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.6,
+            "recall": 0.6,
+            "cost": 20,
+            "brier": null
+          },
+          {
+            "n": 46,
+            "hit": 3,
+            "miss": 7,
+            "false": 1,
+            "tn": 35,
+            "severe": 1,
+            "severeMiss": 1,
+            "precision": 0.75,
+            "recall": 0.3,
+            "cost": 29,
+            "brier": null
+          },
+          {
+            "n": 46,
+            "hit": 4,
+            "miss": 6,
+            "false": 3,
+            "tn": 33,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.5714285714285714,
+            "recall": 0.4,
+            "cost": 27,
+            "brier": null
+          },
+          {
+            "n": 46,
+            "hit": 9,
+            "miss": 1,
+            "false": 4,
+            "tn": 32,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.6923076923076923,
+            "recall": 0.9,
+            "cost": 8,
+            "brier": 0.10626801659329328
+          },
+          {
+            "n": 46,
+            "hit": 8,
+            "miss": 2,
+            "false": 4,
+            "tn": 32,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "cost": 12,
+            "brier": 0.10729853463584905
+          }
+        ],
+        [
+          {
+            "n": 13,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 13,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": 0.010915571396747604
+          },
+          {
+            "n": 13,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 13,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": null
+          },
+          {
+            "n": 13,
+            "hit": 0,
+            "miss": 0,
+            "false": 1,
+            "tn": 12,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": 0.0,
+            "recall": null,
+            "cost": 1,
+            "brier": null
+          },
+          {
+            "n": 13,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 13,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": null
+          },
+          {
+            "n": 13,
+            "hit": 0,
+            "miss": 0,
+            "false": 0,
+            "tn": 13,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": null,
+            "recall": null,
+            "cost": 0,
+            "brier": null
+          },
+          {
+            "n": 13,
+            "hit": 0,
+            "miss": 0,
+            "false": 1,
+            "tn": 12,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": 0.0,
+            "recall": null,
+            "cost": 1,
+            "brier": 0.007278098163246518
+          },
+          {
+            "n": 13,
+            "hit": 0,
+            "miss": 0,
+            "false": 1,
+            "tn": 12,
+            "severe": 0,
+            "severeMiss": 0,
+            "precision": 0.0,
+            "recall": null,
+            "cost": 1,
+            "brier": 0.008629422872859529
+          }
+        ],
+        [
+          {
+            "n": 29,
+            "hit": 0,
+            "miss": 10,
+            "false": 0,
+            "tn": 19,
+            "severe": 1,
+            "severeMiss": 1,
+            "precision": null,
+            "recall": 0.0,
+            "cost": 40,
+            "brier": 0.28368963212757625
+          },
+          {
+            "n": 29,
+            "hit": 1,
+            "miss": 9,
+            "false": 4,
+            "tn": 15,
+            "severe": 1,
+            "severeMiss": 1,
+            "precision": 0.2,
+            "recall": 0.1,
+            "cost": 40,
+            "brier": null
+          },
+          {
+            "n": 29,
+            "hit": 6,
+            "miss": 4,
+            "false": 3,
+            "tn": 16,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.6666666666666666,
+            "recall": 0.6,
+            "cost": 19,
+            "brier": null
+          },
+          {
+            "n": 29,
+            "hit": 3,
+            "miss": 7,
+            "false": 1,
+            "tn": 18,
+            "severe": 1,
+            "severeMiss": 1,
+            "precision": 0.75,
+            "recall": 0.3,
+            "cost": 29,
+            "brier": null
+          },
+          {
+            "n": 29,
+            "hit": 4,
+            "miss": 6,
+            "false": 2,
+            "tn": 17,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "cost": 26,
+            "brier": null
+          },
+          {
+            "n": 29,
+            "hit": 9,
+            "miss": 1,
+            "false": 4,
+            "tn": 15,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.6923076923076923,
+            "recall": 0.9,
+            "cost": 8,
+            "brier": 0.16751450344424748
+          },
+          {
+            "n": 29,
+            "hit": 8,
+            "miss": 2,
+            "false": 4,
+            "tn": 15,
+            "severe": 1,
+            "severeMiss": 0,
+            "precision": 0.6666666666666666,
+            "recall": 0.8,
+            "cost": 12,
+            "brier": 0.16924423396163482
+          }
+        ]
+      ],
+      "trace": [
+        {
+          "day": "2024-11-06",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 0.3,
+          "old": 0.0,
+          "peak": 0.2,
+          "previous": 0,
+          "probs": [
+            0.023803132869234755,
+            0.011943295263978136
+          ]
+        },
+        {
+          "day": "2024-11-07",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 4.9,
+          "old": 1.6,
+          "peak": 1.8,
+          "previous": 0,
+          "probs": [
+            0.12168564498174554,
+            0.06879245970116851
+          ]
+        },
+        {
+          "day": "2024-11-08",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 2.5,
+          "old": 7.9,
+          "peak": 1.8,
+          "previous": 0,
+          "probs": [
+            0.070677778321445,
+            0.0599352766479137
+          ]
+        },
+        {
+          "day": "2024-11-09",
+          "level": 0,
+          "type": "trace",
+          "lagType": "flag3",
+          "new": 1.2,
+          "old": 0.6,
+          "peak": 1.2,
+          "previous": 0,
+          "probs": [
+            0.04271288744848766,
+            0.029469379751155853
+          ]
+        },
+        {
+          "day": "2024-11-10",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 0.4,
+          "old": 0.0,
+          "peak": 0.2,
+          "previous": 0,
+          "probs": [
+            0.025863207641867,
+            0.01249579057982432
+          ]
+        },
+        {
+          "day": "2024-11-11",
+          "level": 0,
+          "type": "zero",
+          "lagType": "trace",
+          "new": 1.1,
+          "old": 0.3,
+          "peak": 1.1,
+          "previous": 0,
+          "probs": [
+            0.040580792318739574,
+            0.02676793549712066
+          ]
+        },
+        {
+          "day": "2024-11-12",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 9.9,
+          "old": 8.9,
+          "peak": 3.4,
+          "previous": 0,
+          "probs": [
+            0.21898838229470935,
+            0.16230494561048778
+          ]
+        },
+        {
+          "day": "2024-11-13",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 31.2,
+          "old": 26.8,
+          "peak": 9.3,
+          "previous": 0,
+          "probs": [
+            0.4931360755583596,
+            0.47939776220347396
+          ]
+        },
+        {
+          "day": "2024-11-14",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 16.8,
+          "old": 17.0,
+          "peak": 6.2,
+          "previous": 1,
+          "probs": [
+            0.32997872163749886,
+            0.30509865687998317
+          ]
+        },
+        {
+          "day": "2024-11-15",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 14.3,
+          "old": 15.2,
+          "peak": 5.6,
+          "previous": 0,
+          "probs": [
+            0.29274085641991804,
+            0.2674506576570104
+          ]
+        },
+        {
+          "day": "2024-11-16",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 3.0,
+          "old": 9.1,
+          "peak": 1.1,
+          "previous": 0,
+          "probs": [
+            0.08143879455374395,
+            0.051990358195528844
+          ]
+        },
+        {
+          "day": "2024-11-17",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 8.4,
+          "old": 6.0,
+          "peak": 3.3,
+          "previous": 1,
+          "probs": [
+            0.19129495073252004,
+            0.1415974478549277
+          ]
+        },
+        {
+          "day": "2024-11-24",
+          "level": 0,
+          "type": "trace",
+          "lagType": "zero",
+          "new": 1.3,
+          "old": 0.9,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.04484988104192955,
+            0.026141925433408177
+          ]
+        },
+        {
+          "day": "2024-11-25",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.1,
+          "old": 0.1,
+          "peak": 0.1,
+          "previous": 0,
+          "probs": [
+            0.019729431992263523,
+            0.01013926249740292
+          ]
+        },
+        {
+          "day": "2024-11-26",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 2.4,
+          "old": 7.2,
+          "peak": 1.1,
+          "previous": 0,
+          "probs": [
+            0.06852198422540358,
+            0.04593994007954695
+          ]
+        },
+        {
+          "day": "2024-11-27",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 34.9,
+          "old": 74.6,
+          "peak": 10.7,
+          "previous": 0,
+          "probs": [
+            0.5243485669207426,
+            0.5593449708617915
+          ]
+        },
+        {
+          "day": "2024-11-28",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 4.9,
+          "old": 55.9,
+          "peak": 3.6,
+          "previous": 0,
+          "probs": [
+            0.12168564498174554,
+            0.15027488276132567
+          ]
+        },
+        {
+          "day": "2024-11-29",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 18.8,
+          "old": 30.7,
+          "peak": 4.7,
+          "previous": 1,
+          "probs": [
+            0.35755783732082547,
+            0.2930396562722662
+          ]
+        },
+        {
+          "day": "2024-11-30",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 71.4,
+          "old": 57.2,
+          "peak": 14.9,
+          "previous": 0,
+          "probs": [
+            0.7115951297534054,
+            0.7114308299978338
+          ]
+        },
+        {
+          "day": "2024-12-02",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 19.4,
+          "old": 32.6,
+          "peak": 7.2,
+          "previous": 1,
+          "probs": [
+            0.3654719339990569,
+            0.3690093178346842
+          ]
+        },
+        {
+          "day": "2024-12-04",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 0.6,
+          "old": 10.1,
+          "peak": 0.4,
+          "previous": 0,
+          "probs": [
+            0.03002142155570911,
+            0.02167128971888185
+          ]
+        },
+        {
+          "day": "2024-12-05",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 2.4,
+          "old": 2.9,
+          "peak": 0.7,
+          "previous": 0,
+          "probs": [
+            0.06852198422540358,
+            0.0347664154211715
+          ]
+        },
+        {
+          "day": "2024-12-06",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 1.0,
+          "old": 0.4,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.03845431335438914,
+            0.023032047249949065
+          ]
+        },
+        {
+          "day": "2024-12-07",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 2.1,
+          "old": 1.8,
+          "peak": 0.9,
+          "previous": 1,
+          "probs": [
+            0.062052489041327576,
+            0.0345265016575965
+          ]
+        },
+        {
+          "day": "2024-12-08",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.6,
+          "old": 0.1,
+          "peak": 0.5,
+          "previous": 0,
+          "probs": [
+            0.03002142155570911,
+            0.016643886944604763
+          ]
+        },
+        {
+          "day": "2024-12-09",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.3,
+          "old": 0.4,
+          "peak": 0.3,
+          "previous": 0,
+          "probs": [
+            0.023803132869234755,
+            0.013416461414825288
+          ]
+        },
+        {
+          "day": "2024-12-10",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.6,
+          "old": 0.1,
+          "peak": 0.4,
+          "previous": 0,
+          "probs": [
+            0.03002142155570911,
+            0.015686321522171042
+          ]
+        },
+        {
+          "day": "2024-12-11",
+          "level": 0,
+          "type": "trace",
+          "lagType": "zero",
+          "new": 0.3,
+          "old": 1.0,
+          "peak": 0.3,
+          "previous": 0,
+          "probs": [
+            0.023803132869234755,
+            0.014105892235024262
+          ]
+        },
+        {
+          "day": "2024-12-12",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 48.6,
+          "old": 38.6,
+          "peak": 16.4,
+          "previous": 0,
+          "probs": [
+            0.6150865112454738,
+            0.6665319818200297
+          ]
+        },
+        {
+          "day": "2024-12-13",
+          "level": 2,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 16.1,
+          "old": 38.7,
+          "peak": 8.9,
+          "previous": 0,
+          "probs": [
+            0.31987177587821586,
+            0.38763871088953955
+          ]
+        },
+        {
+          "day": "2024-12-14",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 0.7,
+          "old": 0.0,
+          "peak": 0.6,
+          "previous": 1,
+          "probs": [
+            0.03211679322141144,
+            0.01800891869747657
+          ]
+        },
+        {
+          "day": "2024-12-15",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 0.0,
+          "old": 0.0,
+          "peak": 0.0,
+          "previous": 1,
+          "probs": [
+            0.017719944715948482,
+            0.008690416111222243
+          ]
+        },
+        {
+          "day": "2024-12-16",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.0,
+          "old": 0.0,
+          "peak": 0.0,
+          "previous": 0,
+          "probs": [
+            0.017719944715948482,
+            0.008690416111222243
+          ]
+        },
+        {
+          "day": "2024-12-17",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.0,
+          "old": 0.0,
+          "peak": 0.0,
+          "previous": 0,
+          "probs": [
+            0.017719944715948482,
+            0.008690416111222243
+          ]
+        },
+        {
+          "day": "2024-12-18",
+          "level": 0,
+          "type": "trace",
+          "lagType": "zero",
+          "new": 14.1,
+          "old": 30.6,
+          "peak": 7.4,
+          "previous": 0,
+          "probs": [
+            0.28962169262731835,
+            0.3295937267156879
+          ]
+        },
+        {
+          "day": "2024-12-19",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 18.3,
+          "old": 25.4,
+          "peak": 7.3,
+          "previous": 0,
+          "probs": [
+            0.3508384031364971,
+            0.35560657448625604
+          ]
+        },
+        {
+          "day": "2024-12-20",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 3.3,
+          "old": 9.1,
+          "peak": 2.8,
+          "previous": 0,
+          "probs": [
+            0.08787250117049288,
+            0.08779057207144658
+          ]
+        },
+        {
+          "day": "2024-12-21",
+          "level": 0,
+          "type": "trace",
+          "lagType": "flag3",
+          "new": 0.9,
+          "old": 1.4,
+          "peak": 0.8,
+          "previous": 1,
+          "probs": [
+            0.036334233894747096,
+            0.02406886533475942
+          ]
+        },
+        {
+          "day": "2024-12-23",
+          "level": 0,
+          "type": "zero",
+          "lagType": "trace",
+          "new": 0.2,
+          "old": 0.7,
+          "peak": 0.1,
+          "previous": 0,
+          "probs": [
+            0.021757902729687927,
+            0.011369520318937894
+          ]
+        },
+        {
+          "day": "2024-12-25",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "zero",
+          "new": 1.1,
+          "old": 0.0,
+          "peak": 1.0,
+          "previous": 0,
+          "probs": [
+            0.040580792318739574,
+            0.024761704676237128
+          ]
+        },
+        {
+          "day": "2024-12-26",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 3.2,
+          "old": 5.1,
+          "peak": 1.8,
+          "previous": 0,
+          "probs": [
+            0.0857303355724412,
+            0.063336322642175
+          ]
+        },
+        {
+          "day": "2024-12-27",
+          "level": 1,
+          "type": "flag3",
+          "lagType": "flag3",
+          "new": 16.6,
+          "old": 14.7,
+          "peak": 7.8,
+          "previous": 0,
+          "probs": [
+            0.32711571344829415,
+            0.3375089921897166
+          ]
+        },
+        {
+          "day": "2024-12-28",
+          "level": 0,
+          "type": "trace",
+          "lagType": "flag3",
+          "new": 1.1,
+          "old": 0.5,
+          "peak": 0.8,
+          "previous": 0,
+          "probs": [
+            0.040580792318739574,
+            0.023948765157278132
+          ]
+        },
+        {
+          "day": "2024-12-29",
+          "level": 0,
+          "type": "zero",
+          "lagType": "flag3",
+          "new": 0.5,
+          "old": 0.0,
+          "peak": 0.3,
+          "previous": 1,
+          "probs": [
+            0.02793645942600908,
+            0.013962839095195034
+          ]
+        },
+        {
+          "day": "2024-12-30",
+          "level": 0,
+          "type": "flag3",
+          "lagType": "trace",
+          "new": 4.1,
+          "old": 2.1,
+          "peak": 1.8,
+          "previous": 0,
+          "probs": [
+            0.10490066233891224,
+            0.06474593937321091
+          ]
+        },
+        {
+          "day": "2024-12-31",
+          "level": 0,
+          "type": "zero",
+          "lagType": "zero",
+          "new": 0.8,
+          "old": 0.3,
+          "peak": 0.5,
+          "previous": 0,
+          "probs": [
+            0.034221412288301,
+            0.018300279543243356
+          ]
+        }
+      ],
+      "info": {
+        "n": 46,
+        "positive": 10,
+        "weeks": 7,
+        "loss": [
+          0.017414567360654797,
+          0.14498613090946452
+        ],
+        "missDelta": [
+          -7,
+          -2
+        ]
+      },
+      "passed": false
+    }
+  ]
+}

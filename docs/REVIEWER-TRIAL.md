@@ -32,3 +32,14 @@ Lock task answers using the actual frozen release; the prior documented values 3
 | Ease rating / feedback | |
 | Reviewer observation source/time | |
 | Limitations | |
+
+## V5.7 pilot addendum · 29 December 2026
+
+The original independent protocol above is unchanged. This shorter pilot is a usability check. Its six exact answers and elapsed times cannot be converted to the original 12 points.
+
+- Open the offline HTML. Use Field checks → Timed review → Planning trial. Use Practice for development and automation. An independent facilitator should record the artifact digest, eligibility, role and order privately. Consent is required, the role is self-declared and no names are collected. Use fresh volunteers with no involvement in the implementation. Keep practitioners and other volunteers separate.
+- Alternate worksheet first and assisted first. Use a calculator in either condition. The source is the same 120 mm / 6 h legacy run at H+3. For each option both rounds show requests and served. The assisted round adds subtraction results. No other coaching, changed inputs, live data or map use. Start timing with the start button, submit to stop. Pauses count. Device sleep, interruptions and repeats can bias measurement. Discard removes the current run and navigating away loses it. Account separately for withdrawals without collecting identifiers.
+- Six one-point questions cover the baseline, intervention choice, reduction, interpretation, road safety and confirming a street reading. Zero unmatched in a shortage case records a missed shortage. A blanket closure without field checks records an unsupported restriction. Both are **exercise interpretations**, never measured real-world closures. Keep incorrect safety interpretations separate from unanswered questions. Score exact answers only, no partial points. Compare only full pairs and retain incomplete counts. Report each pair in its original order, including time and score changes calculated as assisted minus worksheet. Do not pool practice or test runs.
+- The answer key appears after both rounds. Save only with consent, keep anonymous downloads outside Git, and remove when no longer needed. Preserve volunteer feedback separately with permission. The pilot measures reading and arithmetic with repeated inputs. Obtain an independent full trial to study operational decisions or transfer to new incidents.
+
+No humans have been recruited or timed in this release. Simulated browser checks have no evidential weight for user impact.

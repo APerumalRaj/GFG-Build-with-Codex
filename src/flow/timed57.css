@@ -1,0 +1,168 @@
+.stLab .stTabs button:last-child {
+  grid-column: 1 / -1;
+}
+.stLab .tmWrap,
+.tmWrap form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.tmWrap > *,
+.tmWrap .fCard {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.tmWrap .fLine {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tmHold,
+.tmBadge {
+  background: #fff4db;
+  color: #774408;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+.tmHold strong {
+  display: block;
+}
+.tmBadge {
+  margin: 0;
+  font-weight: 750;
+  padding: 6px 11px;
+}
+.tmStrip,
+.tmMethod {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.tmStrip > div,
+.tmMethod > div {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 6px;
+}
+.tmStrip > div {
+  background: #edf6f6;
+  border: 1px solid #dbe9ea;
+  border-radius: 10px;
+  padding: 14px;
+  color: #284958;
+}
+.tmStrip > div:first-child {
+  background: #f1f4f7;
+}
+.tmStrip b {
+  font-size: 19px;
+  color: #00594f;
+}
+.tmStrip small {
+  font-size: 13px;
+}
+.tmMethod,
+.tmCases {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tmMethod {
+  border-top: 1px solid #dae4e9;
+  padding: 13px 0;
+  align-items: center;
+  margin: 0;
+  color: #3c5967;
+}
+.tmMethod strong,
+.tmStrip strong {
+  color: var(--navy);
+  font-size: 15px;
+}
+.tmBar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e5edef;
+  margin: 5px 0;
+}
+.tmBar i {
+  display: block;
+  height: 100%;
+  background: #18786d;
+  border-radius: inherit;
+}
+.flow .tmCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 17px 0;
+}
+.tmCheck input {
+  flex-shrink: 0;
+}
+.stLab .tmWrap .stFields {
+  margin: 18px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+.stLab .tmWrap .tmQuestions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tmWrap pre {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 13px;
+  background: #edf6f6;
+  padding: 14px;
+  border-radius: 10px;
+}
+.tmWrap summary {
+  cursor: pointer;
+  font-weight: 650;
+  margin: 15px 0;
+}
+@media (max-width: 960px) {
+  .stLab .tmWrap .stFields,
+  .tmStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tmMethod {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tmMethod > div:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 14px;
+  }
+}
+@media (max-width: 620px) {
+  .stLab .tmWrap .stFields,
+  .tmMethod,
+  .tmCases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tmWrap .acChoices {
+    width: 100%;
+  }
+  .tmWrap .acChoices button {
+    flex: 1 1 90px;
+  }
+  .tmStrip > div {
+    padding: 10px;
+  }
+  .tmStrip b {
+    font-size: 16px;
+  }
+  .tmMethod {
+    gap: 6px;
+  }
+}

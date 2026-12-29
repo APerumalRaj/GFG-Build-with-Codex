@@ -1074,3 +1074,146 @@ test('V5.6 all three views including expanded results fit eight viewport widths'
     }
   }
 })
+
+async function timed57(p: Page) {
+  await click(p, 'Field checks')
+  await p.getByRole('button', { name: 'Timed review', exact: true }).focus()
+  await p.keyboard.press('Enter')
+  await expect(p.locator('.tmWrap')).toBeVisible()
+}
+test('V5.7 opens with keyboard, exposes a miss, source exclusions and historical gaps', async ({ page: p }) => {
+  await timed57(p)
+  const v = p.locator('.tmWrap')
+  await expect(v.locator('.tmBadge')).toHaveText('Miss')
+  await expect(v).toContainText('2024-10-09 at 08:30')
+  await expect(v.locator('.stStats b')).toHaveText(['53 / 56', '4 / 5', '1', '11'])
+  await shot(p, 'v57-rain')
+  await p.getByLabel('Test period').selectOption('1')
+  await expect(v.locator('.stStats b')).toHaveText(['46 / 56', '8 / 10', '2', '4'])
+  await p.getByLabel('Report filter').selectOption('1')
+  await expect(v.locator('.stStats b')).toHaveText(['13 / 56', '—', '0', '1'])
+  await expect(v.locator('.tmBadge')).toHaveText('Excluded by current filter')
+  await p.getByLabel('Report date').selectOption('2024-12-01')
+  await expect(v.locator('.tmBadge')).toHaveText('No eligible report')
+  const pending = p.waitForEvent('download')
+  await click(p, 'Export both periods')
+  const d = await pending
+  const text = await readFile(await d.path(), 'utf8')
+  expect(d.suggestedFilename()).toBe('CrisisRoute-V5.7-morning.txt')
+  expect(text).toContain(WARNING)
+  expect(text).toContain('condition 3')
+  expect(text.split('\n').filter((s) => s.match(/^2024-\d\d-\d\d \|/))).toHaveLength(112)
+})
+test('V5.7 pairs synthetic cross-midnight readings and clears stale evidence without storage or calls', async ({
+  page: p,
+}) => {
+  await timed57(p)
+  const before = await p.evaluate(() => JSON.stringify(localStorage))
+  const web: string[] = []
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) web.push(r.url())
+  })
+  await click(p, 'Street & outlet')
+  const v = p.locator('.tmWrap'),
+    result = v.locator('[role=status]')
+  for (const [name, value] of Object.entries({
+    'Marker code': 'TEST01',
+    'Benchmark code': 'BM44',
+    'Street record code': 'R1',
+    'Street time IST': '2024-03-12T23:55',
+    'Road elevation (cm)': '30',
+    'Water elevation at road (cm)': '42',
+    'Measured road depth (cm)': '12',
+    'Error per reading (± cm)': '1',
+    'Outlet time IST': '2024-03-13T00:01',
+    'Outlet floor (cm)': '15',
+    'Outlet top (cm)': '45',
+    'Downstream water (cm)': '52',
+    'Observed obstruction (%)': '10',
+    'Outlet record code': 'R2',
+  }))
+    await v.getByLabel(name, { exact: true }).fill(value)
+  await v.getByLabel('I checked the marker').check()
+  await v.getByLabel('Surveyed reach').selectOption({ index: 1 })
+  await v.getByLabel('I independently verified').check()
+  await click(p, 'Check readings')
+  await expect(result).toContainText('6 min apart')
+  await expect(result).toContainText('Above crown')
+  await shot(p, 'v57-synthetic')
+  await v.getByLabel('Outlet time IST').fill('2024-03-13T00:16')
+  await expect(result).toHaveCount(0)
+  await expect(v.getByLabel('I independently verified')).not.toBeChecked()
+  await v.getByLabel('I independently verified').check()
+  await click(p, 'Check readings')
+  await expect(result).toContainText('Wet at marker · No pair')
+  await expect(result).toContainText('15 minutes')
+  await v.getByLabel('Marker code').fill('TEST02')
+  await expect(v.getByLabel('I checked the marker')).not.toBeChecked()
+  await expect(v.getByLabel('I independently verified')).not.toBeChecked()
+  await click(p, 'Morning rain')
+  await click(p, 'Street & outlet')
+  await expect(v.getByLabel('Marker code')).toHaveValue('')
+  expect(await p.evaluate(() => JSON.stringify(localStorage))).toBe(before)
+  expect(web).toHaveLength(0)
+})
+test('V5.7 practice withholds scoring until both rounds and preserves anonymous answers', async ({ page: p }) => {
+  await timed57(p)
+  await click(p, 'Planning trial')
+  const v = p.locator('.tmWrap')
+  await expect(v.getByRole('button', { name: 'Start worksheet round' })).toBeDisabled()
+  await v.getByLabel('I agree').check()
+  for (const mode of ['worksheet', 'assisted']) {
+    await click(p, 'Start ' + mode + ' round')
+    if (mode === 'worksheet') await expect(v).not.toContainText('3056 unmatched')
+    else await expect(v).toContainText('2477 unmatched')
+    await v.getByLabel('Baseline unmatched requests').fill('3056')
+    await v.getByLabel('Which intervention').selectOption('both')
+    await v.getByLabel('Reduction from baseline').fill('579')
+    await v.getByLabel('What does this difference').selectOption('requests')
+    await v.getByLabel('Can this exercise').selectOption(mode === 'worksheet' ? 'safe' : 'unknown')
+    await v.getByLabel('What could verify').selectOption('field')
+    await click(p, 'Submit round')
+    if (mode === 'worksheet') await expect(v.locator('pre')).toHaveCount(0)
+  }
+  await expect(v.locator('.stStats').first()).toContainText('5 / 6')
+  await expect(v.locator('.stStats').last()).toContainText('6 / 6')
+  await shot(p, 'v57-practice')
+  const pending = p.waitForEvent('download')
+  await click(p, 'Save anonymous trial')
+  const txt = await readFile(await (await pending).path(), 'utf8')
+  for (const s of [WARNING, 'Practice', '1 unsafe interpretation', 'Score difference 1', 'Time difference'])
+    expect(txt).toContain(s)
+  await click(p, 'Discard trial')
+  await expect(v.locator('.tmCheck input')).not.toBeChecked()
+})
+test('V5.7 counterbalances order and does not score a change on incomplete practice', async ({ page: p }) => {
+  await timed57(p)
+  await click(p, 'Planning trial')
+  const v = p.locator('.tmWrap')
+  await v.getByLabel('Round order').selectOption('assisted')
+  await v.getByLabel('I agree').check()
+  for (const name of ['assisted', 'worksheet']) {
+    await click(p, 'Start ' + name + ' round')
+    await click(p, 'Finish incomplete round')
+  }
+  await expect(v.locator('[role=status]')).toContainText('Incomplete pair')
+  await expect(v).not.toContainText('Time difference')
+})
+test('V5.7 all three views at eight widths including the timed questions', async ({ page: p }) => {
+  await timed57(p)
+  for (const [i, name] of ['Morning rain', 'Street & outlet', 'Planning trial'].entries()) {
+    if (i) await click(p, name)
+    if (i === 2) {
+      await p.locator('.tmCheck input').check()
+      await click(p, 'Start worksheet round')
+    }
+    for (const width of [320, 375, 530, 710, 820, 960, 1180, 1440]) {
+      await p.setViewportSize({ width, height: 880 })
+      expect(
+        await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        name + ' ' + width,
+      ).toBe(true)
+      if (width === 375) await shot(p, 'v57-phone-' + i)
+    }
+  }
+})

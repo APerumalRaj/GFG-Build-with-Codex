@@ -110,3 +110,8 @@ All following times are IST on 29 December 2026. These are developer checks. Eac
 | CR13-M · All stages | Developer model discipline | 13:39 onward · session.md, visible-excerpts.md, SCORECARD.md | Selector, effort, usage and cost unavailable. No added setting credit. |
 | CR13-D/S · Document / Ship | Lifecycle | V56-RESULTS.md, V56-REVIEW.md, CHECKS.md. See dated final.log, release.json, release-check.log, clean.log, reproduce.log, privacy.log and bundle.log for actual local release outcomes. | Private portable artifacts only. No remote run or deployment. |
 | CR13-F2 · Test / Review | Engineering, capability | 14:11 · e64b16f, clean-first.log and workers.log. Two timeouts, then 167 passes with two workers and unchanged limits. | Final package uses two workers. See clean.log for verification of the released default. |
+
+## CR-14 · V5.7 · 29 December 2026 IST
+
+- CR14-U/P · Understand and plan · 18:18–18:24. Prior f2a4f65 hashes checked in preflight.log. Discovered that one station CSV feed returned an HTML response, used the NOAA Global Hourly public mirror instead. See availability.log, noaa-discovery.log and protocol 7ac93de. First look at time and flag coverage only. Original SYNOP zero indicator separated from missing reports.
+- CR14-F · Build and test · 18:25–18:27. Missing module in red-clock.log, seven passing boundary and model tests in green-clock.log and train.log, 88 input identities before fitting. Limited training target decoding to the training period and prior persistence dates. Developer selector, effort and usage unavailable. No switch claimed.

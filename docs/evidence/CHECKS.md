@@ -85,3 +85,19 @@ During the first portable rebuild at e64b16f, two older simulation tests exceede
 - 13 new TypeScript tests initially passed after a missing module failure. A type error in a sparse dictionary was corrected. Five new Chromium checks passed. Review caught stale confirmation risks. Added invalidation and explicit missed shortage and closure metrics. The added metric test failed first, then all 14 and five browser workflows passed.
 - Full application revision 6a7b25e, 18:41:54–18:45:46 IST. Node 24.24.0 and Python 3.12.16. `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` passed 63 in 0.127 s. `npm run check` passed data integrity and historical replays, 181 tests across 13 files in 17.83 s, compilation, build and 65 local Chromium workflows in 2.9 minutes. Both offline and full-checkout artifact validation passed. Exit code 0. HTML SHA-256 a9ed67c16dc5e7e8f54f011c59c50d998a1882080df42e964afe9c53b6133ba6. Settings and token usage unavailable. Each count excludes repeated confirmations.
 - Release records are external to avoid self-referential hashes. Consult release-check.log, release.json, clean.log, reproduce.log, bundle.log, privacy.log and SHA256SUMS in the private supplement. Screenshots are selected local runs. No live site, GitHub Actions, device or human test is implied.
+
+## CR-15 · V5.8 · a8f8d5f · 29 December 2026 IST
+
+Node 24.24.0, Python 3.12.16, NumPy 2.3.5 for the reference and Chromium 143.0.7499.0. Local full run from 23:35:37 to 23:40:47 IST. The scripts and UI remain unchanged in the following documentation commit.
+
+| Check | Result | Proof in private supplement |
+|---|---|---|
+| Python discovery, test_*.py | 70 passed | final.log |
+| npm run check | 39 data identities, prior replay and locked gates, 190 tests across 14 files, build and 70 Chromium workflows passed | final.log |
+| Offline and full checkout validations | 2,696,651 bytes and valid default.fetch export | final.log. No remote test implied |
+| Numerical and spatial audit | 196 unique primary dates scored. Separate computation matched confusion matrices, Brier errors, calibration counts and weekly intervals | score, reference and spatial logs. See totals-checked for the corrected rendering of missing Brier values |
+| Survey traversal | 258 graphs, 29,254 matched endpoint comparisons | survey-reference.log and survey-check.cjs. Derived from one drawing |
+| Regression and rejection | Initial import errors, ambiguous selector and miniature map preserved. Deliberately suppressed misses rejected. Five new browser workflows passed after corrections | red and green logs, tamper, ui1–3, map-size-before and screens |
+| Public prospective request | Unavailable with HTTP error, abstained | receipt.log. No outcome label |
+
+For the packaged revision use release.json, release-check.log, clean.log, reproduce.log, bundle.log, privacy.log and release-files.sha256. The clean retry of the same material checks reproducibility only. No hosted CI result or independent reviewer.

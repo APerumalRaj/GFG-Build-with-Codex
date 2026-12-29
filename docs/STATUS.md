@@ -66,3 +66,7 @@ Baseline f2a4f65, private offline release. Protocol 7ac93de. The 03 UTC study us
 ## CR-15 · V5.8 · 29 December 2026 IST
 
 Plan 6e7e494. Testing 2025 Tharamani rainfall, survey assumptions and offline reviewer evidence. Existing V5.7 release ab96535 stays available. Three 2025 windows fixed before scoring. No actual service operation or changes to the independent V5.5 receipt. Separate public data only.
+
+**V5.8 private application accepted at a8f8d5f. No rainfall model accepted.** The fixed correction code 588dc90 preceded the score and f009b47 pinned all inputs. The prior fit caught 10 of 14 qualifying reports and the local correction caught 8, with 33 versus 23 false flags over 196 days. Both missed two high readings. Keep A, B and C retired. No connection or field status inferred from the drawing. No actual reviewer results.
+
+The 29 December local run passed 70 Python tests, 190 TypeScript tests, 70 browser workflows and both artifact checks. See [the findings](V58-RESULTS.md), [the review](V58-REVIEW.md) and [current blockers](evidence/RELEASE-READINESS.md). V5.5 stays pending, V5.7 public run unavailable on retry. No access change, deployment or owner-book action. Keep the release private. Internal estimate unchanged at 78/100. Next seek an independent planner trial and reliable gauge and street observations. Verify organizer eligibility and dataset rights before public delivery.

@@ -129,3 +129,15 @@ All following times are IST on 29 December 2026. These are developer checks. Eac
 
 - Understand and plan · 18:55–19:01 IST. Baseline ab96535, preflight.log, inventory.log, download.log, station-meta.log, shape.log, sources.log, V58-PROTOCOL.md at 6e7e494. 69 release checksums confirmed. Metadata conflicts recorded up front.
 - Build and test · red-local.log and green-local.log. Initial missing-module failure followed by seven new tests and seven V5.7 clock tests. Historical acquisition interrupted after 81 responses. Original runs.log kept and resume.log uses only missing dates. network.log matched the full drawn network. No selector, effort or usage record for this task.
+
+| Record | Stage | Evidence and outcome | Limit |
+|---|---|---|---|
+| CR15-P | Plan and Build | 6e7e494 protocol, 588dc90 frozen candidate and prior clock tests, a4694cf graph and reference, f009b47 pins | Station time semantics unresolved |
+| CR15-T | Test and Review | ff3fdb0, score.log, reference.log, totals-checked.log. 196 dates, 14 qualifying, frozen 10 hits, corrected 8. Each block failed | Three high reports. The stress period overlaps prior regional weather |
+| CR15-G | Review and Automate | 82f3a9c, spatial.log, verify58.log and tamper.log. Nearby gauge also qualified on both high misses. Altered miss count rejected | Descriptive second gauge. No new label |
+| CR15-N | Build and Test | network.log, graph.log, stops.log, survey-check.cjs and survey-reference.log. Original graph and 257 alternatives including all assumptions. Exact endpoint membership agreed | Drawing evidence only |
+| CR15-I | Build, Test and Review | a8f8d5f, red-audit and green-audit, ui1–3. First render inherited tiny icon sizing. Corrected, tested and inspected with map-size-before.png and screens/v58-* | Automated practice only, local Chromium |
+| CR15-D | Document and Ship | V58-RESULTS, V58-REVIEW, README, REVIEWER-TRIAL, STATUS, CHECKS, source credit, model and data cards. Use release.json, final, bundle, privacy, clean and reproduce logs for verification | Offline only. No remote pipeline or verification of site |
+| CR15-M | All | session.md, visible-excerpts.md, chronology.txt and SCORECARD. Actual development model and effort unavailable. receipt.log preserves failed public request | Partial conversation only. No usage evidence or successful issue |
+
+The evidence supplement is private and separate from the portable source. Never use a browser fixture as a volunteer or street outcome. Earlier supplements remain separate.

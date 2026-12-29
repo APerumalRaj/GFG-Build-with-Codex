@@ -247,3 +247,32 @@ Separate-pass self-review for the private candidate. Prior reference f2a4f65. Pr
 | **Total** | **78** | **78** | **0** |
 
 Remain at **78/100** internally. The earlier **89/100** conditional estimate assumes substantial verified progress and is not a competition result. No evidence for a verified score above 90. See RELEASE-READINESS for the five most important remaining actions.
+
+## CR-15 · Separate review of a8f8d5f against ab96535 · 29 December 2026 IST
+
+**Owner review of an offline candidate only. Public submission not ready.** This is a self-review using the same scoring choices and subcriteria as CR-14. The independent second calculation checks arithmetic and cannot stand in for external evaluation. No points for planned work or for extra commits. See [organizer page](https://www.geeksforgeeks.org/build-with-codex-access-code/) and the root playbook. The weights are category maxima. The fine-grained awards below are internal.
+
+| Category | Max | V5.7 | V5.8 | Change | Conditional | Strongest evidence | Gap |
+|---|---:|---:|---:|---:|---:|---|---|
+| Lifecycle | 30 | 27 | 27 | 0 | 28 | Protocol 6e7e494, input lock f009b47, failure record, local pipeline | External review and hosted automation |
+| Codex capabilities | 25 | 24 | 24 | 0 | 24 | Source audit, scoped Git changes, terminal and Chromium evidence | Partial transcript and no external verification |
+| Developer model and effort | 20 | 6 | 6 | 0 | 14 | Previous partial evidence and honest gaps only | No authenticated selection or scoped usage |
+| Engineering | 15 | 13 | 13 | 0 | 14 | Fixed map sizing, five new browser workflows, numeric and graph replays | Device and end-user testing, verified field process |
+| Originality and user value | 10 | 8 | 8 | 0 | 9 | Survey shortlist and private comparison of two decision modes | No measured human improvement |
+| **Total** | **100** | **78** | **78** | **0** | **89** | **Internal estimate** | **No organizer grade or demonstrated 90+** |
+
+The entire preceding CR-14 subcriterion table still applies with the following direct evidence updates. Confidence is in the observations and does not predict a judge's mark.
+
+| Subcriteria in playbook order | Awards | Observed proof and confidence | Next missing proof |
+|---|---|---|---|
+| Understand, Plan, Build | 3/3, 4/4, 4/4 | High. Source clocks, station coverage and manual survey task in protocol. Prior fit and logic frozen before scoring | Verify actual gauge period with source owner |
+| Test, Review | 4/5, 4/5 | High on local software and arithmetic, medium on science. score, reference, survey-reference, tamper, ui1–3 logs | Matched wet and confirmed dry observations and external assessment |
+| Document, Ship, Automate | 3/3, 3/3, 2/3 | High on existing offline delivery, medium on automation. README and V58-REVIEW, local data checks and prior releasable HTML | Inspect release logs for current package. Obtain hosted success and a completed prospective cycle |
+| Exploration, scoped edits, terminal | 4/4, 5/5, 5/5 | High. ab96535 preflight, chronological commits, failed tests, replay | Preserve visible task records at capture |
+| Security and verification, browser and release, automation and Git | 3/4, 4/4, 3/3 | Medium security, high local browser and history. Upload rejection, no network in trial, screenshots, identity tests | Independent access and privacy review before public use |
+| Identification, fit, switching | 1/6, 1/5, 0/4 | Low. Earlier CR-05 family record only, stated task demands. No CR-15 settings awarded | Capture actual model and effort with a task timestamp, explain the selection and record verified changes only |
+| Quality and resources, honest evidence | 2/3, 2/2 | Medium for resource discipline, high for disclosure. Command times in check logs. Session and partial visible exchange kept privately | Exact usage when available and fuller original records |
+| Working core, correctness, reproducibility, usability | 5/5, 3/4, 3/3, 2/3 | High local core and replay, medium safety and usability. Preserved simulator, duplicate exclusion, hashes and phone checks | Assistive and physical device review with independent users |
+| User need, distinction, measurable gain, practicality | 3/4, 3/3, 1/2, 1/1 | Medium. Existing originality record and timed exercise, now with duplicate handling. No planner effect estimate | Actual paired outcomes including harm and uncertainty |
+
+89 is the prior conditional scenario. It relies heavily on authentic future developer configuration evidence. An approved public repository, actual eligibility and a reviewed evidence pack are separate requirements. No weight is added for a decrease in false flags that comes with more misses.

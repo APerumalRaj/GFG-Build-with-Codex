@@ -43,3 +43,11 @@ The original independent protocol above is unchanged. This shorter pilot is a us
 - The answer key appears after both rounds. Save only with consent, keep anonymous downloads outside Git, and remove when no longer needed. Preserve volunteer feedback separately with permission. The pilot measures reading and arithmetic with repeated inputs. Obtain an independent full trial to study operational decisions or transfer to new incidents.
 
 No humans have been recruited or timed in this release. Simulated browser checks have no evidential weight for user impact.
+
+## V5.8 · Check a batch locally
+
+Keep the earlier protocol and never present practice or automated checks as human results. With the participants' permission, use **Field checks → Pilot review → Planner records**. Select the original anonymous two-round text files from Timed review together, at most 30 per comparison and 65,536 bytes per file. Avoid names in filenames. Timestamps can be identifying. Keep the originals private and delete them according to the agreed retention period.
+
+The app replays answers, recomputes grades and rejects format, date, order and summary discrepancies. It excludes practice, incomplete records, and every eligible copy sharing a round start within the batch. Never split a batch to include a duplicate. A consistent record can still be false. Verify participant independence and role separately with consent. Retry after correcting selection errors, without editing inputs. Clear the review when finished.
+
+Compare each self-declared role and order separately. Differences are assisted minus worksheet. Negative time means faster, positive score means more correct. Check absolute shortage, unjustified restriction and unsafe interpretation counts first. A faster but less safe decision is a warning. Small groups, repeated tasks, variable devices and practice effects limit claims. No real participant completed a recorded trial in this release.

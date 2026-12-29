@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5.7
+## Run V5.8
 
-Open CrisisRoute-V5.7.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.8.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -15,6 +15,12 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. Unit tests use at most two workers to avoid competing for CPU during simultaneous simulation runs. The five-second per-test limit remains unchanged. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## V5.8 · Pilot review
+
+Open **Field checks → Pilot review**. In **Tharamani rain**, inspect August–September and the two missed high readings. Change the cost of a miss from four to six and check the difference between model detection and workload. No setting changes past forecasts. In **Drain survey**, choose the first three endpoints, zoom and export the survey worksheet. All assumptions together still leave 185 drawn segments unresolved. In **Planner records**, check a practice file saved in **Timed review → Planning trial**. It should be excluded from any human comparison.
+
+See [the findings](docs/V58-RESULTS.md), [study design](docs/V58-PROTOCOL.md), [reproduction steps](docs/V58-REVIEW.md) and [pilot procedure](docs/REVIEWER-TRIAL.md). All three rainfall periods failed the acceptance criteria. Only aggregate comparisons are embedded. Keep this candidate private pending review of source terms and owner authorization. Leave private records, survey notes and trial files outside Git.
 
 ## V5.7 · Timed review
 

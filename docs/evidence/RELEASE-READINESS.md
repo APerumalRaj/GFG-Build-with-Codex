@@ -55,3 +55,17 @@ Before the 4 January 2027 personal target, in priority order:
 5. Collect time-stamped street wet and full-day dry observations, verified station periods and actual forecast receipt times. Require new held periods and a completed prospective cycle before considering operational use.
 
 **No-go for submission or operational use.** No publication, access change, remote push, live revalidation or external message was attempted.
+
+## V5.8 · CR-15 · Private offline candidate
+
+The simulation and study explorer are suitable for a supervised rehearsal. **No-go for operational use or competition submission.** Keep ab96535 as rollback. The source export omits owner-specific hosting configuration. The private evidence supplement contains Git history with earlier configuration. Never publish it as-is. No change to owner access, public visibility, forecast storage, deployment, live alerts or the V5.5 receipt. The failed public forecast retry produced no V5.7 issue.
+
+| Priority | Outstanding evidence | Potential relevance | Cost and risk before the 4 January 2027 target |
+|---|---|---|---|
+| 1 | Confirm workshop date, applicable submission window and account eligibility. Resolve NWDP non-commercial restrictions and older dataset rights | Mandatory. Prevent an ineligible or uncleared release | Start immediately. External timing unknown. A restricted source may require removing derived results and a fresh comparison |
+| 2 | Preserve visible Codex model and effort at each real remaining task, then connect original prompts, decisions, verified commits and outcomes in a reviewed private pack | Largest conditional scoring gap, up to eight internal points over the current category in the prior scenario | Low effort prospectively. Earlier missing settings cannot be reconstructed |
+| 3 | After rights review and owner approval, prepare public-safe Git history, a runnable release and documented success from hosted CI, without exposing the book | Mandatory delivery and partial automation gap | Moderate engineering work and substantial disclosure risk. Local checks alone are insufficient |
+| 4 | Have consenting independent users complete both planning rounds, counterbalance order and check for safety errors before time gains | Evidence for review, safety and practical value | Short per user. Recruitment timing and learning effects uncertain |
+| 5 | Obtain original gauge windows and receipt times, matched wet and complete dry street evidence and downstream survey references. Evaluate new dates only | Highest value for predictive credibility and real-world usefulness | Long lead time. Never invent a validation result for the deadline |
+
+A runnable HTML file, source archive, original operating instructions and playbook, private Git bundle, automated checks and review are scoped to this development milestone. The final consented evidence pack, public GitHub URL, hosted CI result, field evaluation and organizer mark are outstanding. No numeric target overrides these conditions.

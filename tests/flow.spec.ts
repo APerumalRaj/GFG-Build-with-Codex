@@ -794,3 +794,120 @@ test('V5.4 renders all station, period and subset combinations from the same rel
     }
   }
 })
+
+async function rapid(p: Page) {
+  await click(p, 'Field checks')
+  await p.getByRole('button', { name: 'Rapid rises', exact: true }).focus()
+  await p.keyboard.press('Enter')
+  await expect(p.locator('.rrPick')).toBeVisible()
+}
+test('V5.5 traces the largest storm miss in the original units', async ({ page: p }) => {
+  await rapid(p)
+  await expect(p.locator('.rrStats b')).toHaveText(['13 / 16', '1 / 4', '3', '5'])
+  await shot(p, 'v55-storm')
+  await p.getByRole('combobox', { name: 'Evaluation period' }).selectOption('3')
+  await p.getByRole('combobox', { name: 'Reservoir' }).selectOption('2')
+  await expect(p.locator('.rrFocus')).toContainText('2024-10-16')
+  await expect(p.locator('.rrFocus')).toContainText('+281.00 MCFT')
+  await expect(p.locator('.rrFocus')).toContainText('+1.57 ft')
+  await expect(p.locator('.rrFocus .acTag')).toHaveText('Miss')
+  await p.getByRole('combobox', { name: 'Method' }).selectOption('2')
+  await p.locator('.rrTrace select').selectOption({ label: '10-16 · Hit' })
+  await expect(p.locator('.rrFocus .acTag')).toHaveText('Hit')
+  await p.locator('.rrDetail summary').click()
+  await click(p, 'Restore trial method')
+  await expect(p.locator('.rrFocus .acTag')).toHaveText('Miss')
+})
+test('V5.5 all site and period counts agree with research artifacts', async ({ page: p }) => {
+  test.setTimeout(75000)
+  const cases = (
+    await Promise.all(
+      ['rapidTest', 'novemberTest', 'forecastTest'].map(async (k) =>
+        JSON.parse(await readFile('data/flow/' + k + '55.json', 'utf8')),
+      ),
+    )
+  ).flat()
+  await rapid(p)
+  for (const [i, z] of cases.entries()) {
+    await p.locator('.rrPick select').nth(0).selectOption(String(i))
+    for (const [j, g] of [z.total, ...z.sites].entries()) {
+      await p
+        .locator('.rrPick select')
+        .nth(1)
+        .selectOption(String(j - 1))
+      const m = g.scores.at(-1)
+      const ratio = (a: number, b: number) => (b ? a + ' / ' + b : 'No cases')
+      await expect(p.locator('.rrStats b')).toHaveText([
+        ratio(m.hits, m.hits + m.miss),
+        ratio(m.onset[0], m.onset[1]),
+        String(m.miss),
+        String(m.false),
+      ])
+      await expect(p.locator('.rrRate')).toContainText(m.n + ' of ' + g.possible)
+      await expect(p.locator('.rrCompare button')).toHaveCount(g.scores.length)
+    }
+  }
+})
+async function fillSurvey(p: Page) {
+  const form = p.locator('.rrSurvey')
+  await form.locator('input[type=datetime-local]').fill('2026-01-02T10:30')
+  await form.locator('summary').click()
+  for (const [i, v] of ['121', '135', '16', '1', '42.37161', '10', '70', '80', '8', '20'].entries())
+    await form.locator('input[type=text]').nth(i).fill(v)
+  return form
+}
+test('V5.5 checks survey evidence, resets stale results and stays private', async ({ page: p }) => {
+  const before = await p.evaluate(() => JSON.stringify(localStorage))
+  const network: string[] = []
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) network.push(r.url())
+  })
+  await rapid(p)
+  await click(p, 'Street measurement')
+  const form = await fillSurvey(p)
+  await click(p, 'Compare measurements')
+  await expect(form.getByRole('alert')).toContainText('Confirm survey')
+  await form.getByRole('checkbox').check()
+  await click(p, 'Compare measurements')
+  await expect(form.getByRole('status')).toContainText('12.0–16.0 cm')
+  await expect(form.getByRole('status')).toContainText('Above crown')
+  await expect(form.getByRole('status')).toContainText('40.0%')
+  await shot(p, 'v55-survey')
+  const file = p.waitForEvent('download')
+  await click(p, 'Export study results')
+  const text = await readFile(await (await file).path(), 'utf8')
+  for (const v of [WARNING, 'first 1/4', 'Puzhal', '26 Nov–20 Dec 2026']) expect(text).toContain(v)
+  expect(text).not.toContain('42.37161')
+  await form.getByLabel('Measured road depth').fill('30')
+  await expect(form.getByRole('status')).toHaveCount(0)
+  await click(p, 'Compare measurements')
+  await expect(form.getByRole('status')).toContainText('Disagreement')
+  await click(p, 'Clear readings')
+  await expect(form.getByRole('status')).toHaveCount(0)
+  await expect(form.getByRole('checkbox')).not.toBeChecked()
+  await expect(form.locator('input[type=text]').first()).toHaveValue('')
+  expect(await p.evaluate(() => JSON.stringify(localStorage))).toEqual(before)
+  expect(network).toHaveLength(0)
+})
+test('V5.5 long labels and both tabs fit small screens', async ({ page: p }) => {
+  await rapid(p)
+  await p.locator('.rrPick select').first().selectOption('7')
+  await p.locator('.rrPick select').nth(1).selectOption('3')
+  await p.locator('.rrDetail summary').click()
+  for (const tab of [0, 1]) {
+    if (tab) {
+      await click(p, 'Street measurement')
+      const form = await fillSurvey(p)
+      await form.getByRole('checkbox').check()
+      await click(p, 'Compare measurements')
+    }
+    for (const width of [320, 375, 530, 710, 820, 960, 1180, 1440]) {
+      await p.setViewportSize({ width, height: 880 })
+      expect(
+        await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        String(width),
+      ).toBe(true)
+      if (width === 375) await shot(p, tab ? 'v55-survey-phone' : 'v55-phone')
+    }
+  }
+})

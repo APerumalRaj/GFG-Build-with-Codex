@@ -1,0 +1,170 @@
+.rrGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.rrTitle h2,
+.rrPick h2,
+.rrTrace h2,
+.rrSurvey h2 {
+  margin: 4px 0;
+}
+.rrTitle .acChoices,
+.rrSurvey .acChoices,
+.rrFocus {
+  margin: 14px 0 0;
+}
+.rrRate {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.rrRate b {
+  font-weight: 750;
+  color: var(--navy);
+}
+.rrStats > div:nth-last-child(-n + 2) b {
+  color: #ffd7ae;
+}
+.rrPick .acNote {
+  margin-bottom: 0;
+}
+.flow .rrCompare button,
+.rrHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 42px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  margin: 5px 0;
+  text-align: left;
+  line-height: 1.4;
+}
+.rrCompare b,
+.rrHead span + span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rrHead {
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.rrTrack {
+  display: block;
+  height: 5px;
+  background: #d9e6e7;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+.rrTrack i {
+  display: block;
+  background: #118372;
+  border-radius: 8px;
+  height: 100%;
+}
+.rrFocus {
+  background: #f1f7f8;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  padding: 18px;
+}
+.rrFocus h3 {
+  font:
+    800 25px Manrope,
+    sans-serif;
+  line-height: 1.2;
+  margin: 10px 0 5px;
+}
+.rrFocus dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rrFocus dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+}
+.rrFocus dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+  margin-bottom: 0;
+}
+.rrCompare small,
+.rrTrace small,
+.rrSurvey small {
+  margin-top: 14px;
+}
+.rrTrace .stFields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rrDetail summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.5;
+}
+.rrSurvey .rrDetail {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--edge);
+  border-top: 1px solid var(--edge);
+  margin: 16px 0;
+}
+.flow .rrSurvey button[type='submit'],
+.flow .rrTitle button[aria-pressed='true'] {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+@media (max-width: 930px) {
+  .rrGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stLab .rrPick .stFields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .rrPick .stFields label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 560px) {
+  .stLab .rrPick .stFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow .rrCompare button,
+  .rrHead {
+    grid-template-columns: minmax(0, 1fr) 44px 35px;
+    font-size: 12px;
+    padding: 9px 7px;
+    gap: 5px;
+  }
+  .rrFocus {
+    padding: 12px;
+  }
+  .rrFocus h3 {
+    font-size: 21px;
+  }
+  .rrFocus dl {
+    font-size: 13px;
+  }
+  .rrTitle .acChoices button {
+    flex: 1;
+    flex-direction: column;
+  }
+  .rrRate {
+    display: grid;
+    gap: 6px;
+  }
+  .rrStats b {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,4277 @@
+{
+  "points": [
+    {
+      "name": "Alandur",
+      "code": "SRG_Alandur",
+      "gauge": [
+        13.0018,
+        80.2009
+      ],
+      "fine": [
+        12.970123,
+        80.181816
+      ],
+      "coarse": [
+        13.0,
+        80.25
+      ]
+    },
+    {
+      "name": "Tambaram",
+      "code": "CGLTAMSRG06",
+      "gauge": [
+        12.9353,
+        80.1268
+      ],
+      "fine": [
+        12.899824,
+        80.108986
+      ],
+      "coarse": [
+        13.0,
+        80.25
+      ]
+    },
+    {
+      "name": "Kelambakkam",
+      "code": "CGLTPPSRG03",
+      "gauge": [
+        12.7826,
+        80.2281
+      ],
+      "fine": [
+        12.759227,
+        80.20853
+      ],
+      "coarse": [
+        13.0,
+        80.25
+      ]
+    },
+    {
+      "name": "Chembarambakkam",
+      "code": "KPMKUNSRG01",
+      "gauge": [
+        13.008467,
+        80.084828
+      ],
+      "fine": [
+        13.0404215,
+        80.090996
+      ],
+      "coarse": [
+        13.0,
+        80.0
+      ]
+    },
+    {
+      "name": "Avadi",
+      "code": "TLRAVASRG01",
+      "gauge": [
+        13.123,
+        80.075
+      ],
+      "fine": [
+        13.110721,
+        80.08196
+      ],
+      "coarse": [
+        13.0,
+        80.0
+      ]
+    },
+    {
+      "name": "Chennai Collectorate",
+      "code": "CHNZ04SRG06",
+      "gauge": [
+        13.096485,
+        80.292213
+      ],
+      "fine": [
+        13.110721,
+        80.2459
+      ],
+      "coarse": [
+        13.0,
+        80.25
+      ]
+    },
+    {
+      "name": "DGP Office",
+      "code": "CHNZ09SRG08",
+      "gauge": [
+        13.041392,
+        80.279256
+      ],
+      "fine": [
+        13.0404215,
+        80.254776
+      ],
+      "coarse": [
+        13.0,
+        80.25
+      ]
+    },
+    {
+      "name": "Tondiarpet",
+      "code": "CHNZ06SRG05",
+      "gauge": [
+        13.1283,
+        80.2917
+      ],
+      "fine": [
+        13.110721,
+        80.2459
+      ],
+      "coarse": [
+        13.25,
+        80.25
+      ]
+    }
+  ],
+  "methods": [
+    "Regional mean",
+    "Local 0.25\u00b0",
+    "Shared 9 km",
+    "Local 9 km",
+    "Adaptive blend",
+    "Zero rain"
+  ],
+  "morning": [
+    {
+      "block": "A",
+      "start": "2025-10-15",
+      "end": "2025-11-19",
+      "total": {
+        "possible": 288,
+        "scores": [
+          {
+            "n": 288,
+            "mae": 9.362916666666667,
+            "bias": 0.230625,
+            "wetMAE": 32.6978947368421,
+            "hits": 4,
+            "miss": 34,
+            "false": 12,
+            "severe": 7,
+            "severeMiss": 7
+          },
+          {
+            "n": 288,
+            "mae": 9.288402777777778,
+            "bias": -0.8812500000000001,
+            "wetMAE": 32.57131578947369,
+            "hits": 2,
+            "miss": 36,
+            "false": 17,
+            "severe": 7,
+            "severeMiss": 7
+          },
+          {
+            "n": 288,
+            "mae": 9.419791666666667,
+            "bias": -0.20520833333333338,
+            "wetMAE": 30.84473684210526,
+            "hits": 9,
+            "miss": 29,
+            "false": 15,
+            "severe": 7,
+            "severeMiss": 4
+          },
+          {
+            "n": 288,
+            "mae": 9.176041666666666,
+            "bias": -0.15312500000000004,
+            "wetMAE": 29.713157894736838,
+            "hits": 11,
+            "miss": 27,
+            "false": 16,
+            "severe": 7,
+            "severeMiss": 4
+          },
+          {
+            "n": 288,
+            "mae": 9.073215869846196,
+            "bias": 0.050803501241486804,
+            "wetMAE": 30.737682031340718,
+            "hits": 9,
+            "miss": 29,
+            "false": 13,
+            "severe": 7,
+            "severeMiss": 4
+          },
+          {
+            "n": 288,
+            "mae": 9.230208333333334,
+            "bias": -9.230208333333334,
+            "wetMAE": 46.31842105263158,
+            "hits": 0,
+            "miss": 38,
+            "false": 0,
+            "severe": 7,
+            "severeMiss": 7
+          }
+        ],
+        "updated": 288,
+        "dates": 15
+      },
+      "ci": {
+        "blocks": 6,
+        "bounds": [
+          [
+            -0.7839201305198459,
+            1.057440774349323
+          ],
+          [
+            -0.39742329803656534,
+            0.9912514608639483
+          ],
+          [
+            -1.8275,
+            1.4505357142857145
+          ],
+          [
+            -0.9775,
+            0.9463392857142859
+          ]
+        ]
+      },
+      "passed": false,
+      "sites": [
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 9.933333333333334,
+              "bias": 1.2608333333333333,
+              "wetMAE": 29.461000000000002,
+              "hits": 0,
+              "miss": 5,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.48611111111111,
+              "bias": 0.11333333333333323,
+              "wetMAE": 29.322000000000003,
+              "hits": 0,
+              "miss": 5,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.852777777777778,
+              "bias": 0.825,
+              "wetMAE": 28.46,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.852777777777778,
+              "bias": 0.825,
+              "wetMAE": 28.46,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.899227594705462,
+              "bias": 1.0715346994642292,
+              "wetMAE": 28.9678973164134,
+              "hits": 0,
+              "miss": 5,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.2,
+              "bias": -8.2,
+              "wetMAE": 42.12,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 8.789166666666667,
+              "bias": 2.2219444444444445,
+              "wetMAE": 32.36833333333333,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 8.51611111111111,
+              "bias": 1.0744444444444443,
+              "wetMAE": 35.13666666666666,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 8.475000000000001,
+              "bias": 1.786111111111111,
+              "wetMAE": 29.46666666666667,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.038888888888888,
+              "bias": 2.283333333333333,
+              "wetMAE": 28.866666666666664,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.898083210600012,
+              "bias": 2.2706580254095394,
+              "wetMAE": 30.873536747322266,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.23888888888889,
+              "bias": -7.23888888888889,
+              "wetMAE": 46.666666666666664,
+              "hits": 0,
+              "miss": 3,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 36,
+          "dates": 3
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 8.453888888888889,
+              "bias": 3.405277777777778,
+              "wetMAE": 24.895,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.5055555555555555,
+              "bias": 2.2577777777777777,
+              "wetMAE": 25.35666666666667,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.930555555555555,
+              "bias": 2.969444444444444,
+              "wetMAE": 22.7,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.058333333333334,
+              "bias": 2.647222222222222,
+              "wetMAE": 22.666666666666668,
+              "hits": 1,
+              "miss": 2,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.111407640958808,
+              "bias": 3.0417126110187116,
+              "wetMAE": 23.903475333603136,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.055555555555555,
+              "bias": -6.055555555555555,
+              "wetMAE": 38.666666666666664,
+              "hits": 0,
+              "miss": 3,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 3
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 6.816666666666666,
+              "bias": 1.5441666666666665,
+              "wetMAE": 33.932500000000005,
+              "hits": 0,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 7.366944444444444,
+              "bias": 0.029166666666666317,
+              "wetMAE": 38.255,
+              "hits": 0,
+              "miss": 2,
+              "false": 3,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 6.875,
+              "bias": 1.1083333333333332,
+              "wetMAE": 28.6,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.002777777777778,
+              "bias": 0.6416666666666665,
+              "wetMAE": 26.750000000000004,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.124567130442831,
+              "bias": 1.1405801538931983,
+              "wetMAE": 30.432187184168775,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.916666666666667,
+              "bias": -7.916666666666667,
+              "wetMAE": 49.7,
+              "hits": 0,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 36,
+          "dates": 2
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 15.230833333333335,
+              "bias": -6.794722222222223,
+              "wetMAE": 39.7935,
+              "hits": 1,
+              "miss": 9,
+              "false": 1,
+              "severe": 4,
+              "severeMiss": 4
+            },
+            {
+              "n": 36,
+              "mae": 15.909166666666668,
+              "bias": -8.309722222222224,
+              "wetMAE": 40.741,
+              "hits": 0,
+              "miss": 10,
+              "false": 3,
+              "severe": 4,
+              "severeMiss": 4
+            },
+            {
+              "n": 36,
+              "mae": 15.024999999999999,
+              "bias": -7.230555555555556,
+              "wetMAE": 37.9,
+              "hits": 1,
+              "miss": 9,
+              "false": 2,
+              "severe": 4,
+              "severeMiss": 3
+            },
+            {
+              "n": 36,
+              "mae": 15.494444444444444,
+              "bias": -6.738888888888889,
+              "wetMAE": 37.660000000000004,
+              "hits": 1,
+              "miss": 9,
+              "false": 2,
+              "severe": 4,
+              "severeMiss": 3
+            },
+            {
+              "n": 36,
+              "mae": 14.89307881494761,
+              "bias": -6.771928371793612,
+              "wetMAE": 37.919496350676106,
+              "hits": 2,
+              "miss": 8,
+              "false": 2,
+              "severe": 4,
+              "severeMiss": 3
+            },
+            {
+              "n": 36,
+              "mae": 16.255555555555556,
+              "bias": -16.255555555555556,
+              "wetMAE": 51.4,
+              "hits": 0,
+              "miss": 10,
+              "false": 0,
+              "severe": 4,
+              "severeMiss": 4
+            }
+          ],
+          "updated": 36,
+          "dates": 10
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 7.749722222222222,
+              "bias": 1.2441666666666669,
+              "wetMAE": 26.821000000000005,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.2155555555555555,
+              "bias": 0.09666666666666654,
+              "wetMAE": 21.774,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.302777777777777,
+              "bias": 0.8083333333333332,
+              "wetMAE": 21.72,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.23888888888889,
+              "bias": 1.2611111111111113,
+              "wetMAE": 18.56,
+              "hits": 2,
+              "miss": 3,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.376675669791863,
+              "bias": 1.257943836671397,
+              "wetMAE": 22.456734039625985,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.216666666666667,
+              "bias": -8.216666666666667,
+              "wetMAE": 37.56,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 8.826666666666666,
+              "bias": 0.3747222222222224,
+              "wetMAE": 32.602999999999994,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.603333333333333,
+              "bias": -0.7727777777777776,
+              "wetMAE": 31.43,
+              "hits": 0,
+              "miss": 5,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.522222222222222,
+              "bias": -0.06111111111111082,
+              "wetMAE": 29.179999999999996,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.7444444444444445,
+              "bias": -0.7499999999999999,
+              "wetMAE": 28.5,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.096901705089106,
+              "bias": -0.20574670546191054,
+              "wetMAE": 30.350339542031698,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.086111111111112,
+              "bias": -9.086111111111112,
+              "wetMAE": 46.1,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 9.103055555555555,
+              "bias": -1.4113888888888892,
+              "wetMAE": 32.101,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 9.704444444444444,
+              "bias": -1.5388888888888894,
+              "wetMAE": 31.936,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 10.375,
+              "bias": -1.8472222222222225,
+              "wetMAE": 36.519999999999996,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 9.977777777777778,
+              "bias": -1.3944444444444448,
+              "wetMAE": 33.36,
+              "hits": 2,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 9.18578519223387,
+              "bias": -1.398326239269658,
+              "wetMAE": 30.9533377165434,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 10.872222222222224,
+              "bias": -10.872222222222224,
+              "wetMAE": 52.36,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "start": "2025-11-20",
+      "end": "2025-12-31",
+      "total": {
+        "possible": 336,
+        "scores": [
+          {
+            "n": 336,
+            "mae": 6.949523809523809,
+            "bias": -1.8118452380952381,
+            "wetMAE": 47.64807692307692,
+            "hits": 12,
+            "miss": 14,
+            "false": 12,
+            "severe": 9,
+            "severeMiss": 2
+          },
+          {
+            "n": 336,
+            "mae": 6.112083333333333,
+            "bias": -2.09125,
+            "wetMAE": 44.03615384615385,
+            "hits": 11,
+            "miss": 15,
+            "false": 9,
+            "severe": 9,
+            "severeMiss": 2
+          },
+          {
+            "n": 336,
+            "mae": 6.805059523809524,
+            "bias": -1.3288690476190477,
+            "wetMAE": 45.37307692307692,
+            "hits": 12,
+            "miss": 14,
+            "false": 12,
+            "severe": 9,
+            "severeMiss": 2
+          },
+          {
+            "n": 336,
+            "mae": 6.4,
+            "bias": -1.5184523809523809,
+            "wetMAE": 43.95,
+            "hits": 12,
+            "miss": 14,
+            "false": 11,
+            "severe": 9,
+            "severeMiss": 2
+          },
+          {
+            "n": 336,
+            "mae": 6.625506495417456,
+            "bias": -1.6490780608729187,
+            "wetMAE": 45.33940747053615,
+            "hits": 12,
+            "miss": 14,
+            "false": 12,
+            "severe": 9,
+            "severeMiss": 2
+          },
+          {
+            "n": 336,
+            "mae": 6.702678571428571,
+            "bias": -6.702678571428571,
+            "wetMAE": 64.5576923076923,
+            "hits": 0,
+            "miss": 26,
+            "false": 0,
+            "severe": 9,
+            "severeMiss": 9
+          }
+        ],
+        "updated": 336,
+        "dates": 7
+      },
+      "ci": {
+        "blocks": 6,
+        "bounds": [
+          [
+            -0.020727739979672893,
+            0.8249766537903457
+          ],
+          [
+            -0.703267393828702,
+            0.03962663126409641
+          ],
+          [
+            -0.05336309523809526,
+            1.5236011904761904
+          ],
+          [
+            -0.939940476190476,
+            0.16136904761904755
+          ]
+        ]
+      },
+      "passed": false,
+      "sites": [
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 5.586309523809524,
+              "bias": 0.21226190476190496,
+              "wetMAE": 40.135,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.607380952380952,
+              "bias": -0.13499999999999984,
+              "wetMAE": 33.769999999999996,
+              "hits": 1,
+              "miss": 1,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 5.704761904761905,
+              "bias": 0.6952380952380955,
+              "wetMAE": 36.8,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 5.704761904761905,
+              "bias": 0.6952380952380955,
+              "wetMAE": 36.8,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 5.648107004898465,
+              "bias": 0.47264329680327255,
+              "wetMAE": 38.39418853301922,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.678571428571429,
+              "bias": -4.678571428571429,
+              "wetMAE": 60.05,
+              "hits": 0,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 2
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 4.3875,
+              "bias": 1.5241666666666667,
+              "wetMAE": 22.715000000000003,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.7273809523809525,
+              "bias": 1.176904761904762,
+              "wetMAE": 18.53,
+              "hits": 0,
+              "miss": 1,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.7976190476190474,
+              "bias": 2.0071428571428576,
+              "wetMAE": 22.0,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 5.061904761904763,
+              "bias": 1.7761904761904763,
+              "wetMAE": 27.0,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.721640947473071,
+              "bias": 1.6461575013987986,
+              "wetMAE": 24.796641094754303,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.3666666666666667,
+              "bias": -3.3666666666666667,
+              "wetMAE": 30.8,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 42,
+          "dates": 1
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 6.658214285714287,
+              "bias": -0.4948809523809527,
+              "wetMAE": 46.400000000000006,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 5.583095238095238,
+              "bias": -0.8421428571428573,
+              "wetMAE": 41.73333333333334,
+              "hits": 1,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.826190476190476,
+              "bias": -0.011904761904762055,
+              "wetMAE": 43.93333333333334,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.285714285714286,
+              "bias": -0.48571428571428593,
+              "wetMAE": 44.76666666666667,
+              "hits": 1,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.477775222369448,
+              "bias": -0.4831788448040297,
+              "wetMAE": 45.58481152085982,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 5.385714285714286,
+              "bias": -5.385714285714286,
+              "wetMAE": 60.73333333333334,
+              "hits": 0,
+              "miss": 3,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 3
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 4.2944047619047625,
+              "bias": 1.3813095238095239,
+              "wetMAE": 3.855000000000004,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.6645238095238093,
+              "bias": 0.6840476190476189,
+              "wetMAE": 9.939999999999998,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.492857142857143,
+              "bias": 1.8642857142857145,
+              "wetMAE": 2.1000000000000014,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.121428571428571,
+              "bias": 1.3833333333333333,
+              "wetMAE": 9.799999999999997,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.136298595754914,
+              "bias": 1.393059238920713,
+              "wetMAE": 3.8743926149824333,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.5095238095238095,
+              "bias": -3.5095238095238095,
+              "wetMAE": 35.6,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 42,
+          "dates": 1
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 7.634166666666666,
+              "bias": -3.5139285714285715,
+              "wetMAE": 45.632,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.946428571428571,
+              "bias": -4.211190476190477,
+              "wetMAE": 44.782000000000004,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.730952380952381,
+              "bias": -3.030952380952381,
+              "wetMAE": 39.72,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.545238095238095,
+              "bias": -3.4023809523809527,
+              "wetMAE": 39.7,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 7.016641186495279,
+              "bias": -3.4467981090797144,
+              "wetMAE": 42.68393313176628,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 8.404761904761905,
+              "bias": -8.404761904761905,
+              "wetMAE": 61.6,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 3,
+              "severeMiss": 3
+            }
+          ],
+          "updated": 42,
+          "dates": 5
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 8.682261904761905,
+              "bias": -4.12345238095238,
+              "wetMAE": 59.6125,
+              "hits": 2,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.173095238095238,
+              "bias": -4.470714285714286,
+              "wetMAE": 59.225,
+              "hits": 1,
+              "miss": 3,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.416666666666666,
+              "bias": -3.6404761904761904,
+              "wetMAE": 59.225,
+              "hits": 2,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 7.911904761904762,
+              "bias": -3.6785714285714284,
+              "wetMAE": 56.925,
+              "hits": 2,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.08153959774954,
+              "bias": -3.8698945427568647,
+              "wetMAE": 56.41403705254508,
+              "hits": 2,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 9.014285714285714,
+              "bias": -9.014285714285714,
+              "wetMAE": 79.1,
+              "hits": 0,
+              "miss": 4,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 4
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 8.568690476190476,
+              "bias": -4.261547619047619,
+              "wetMAE": 47.439,
+              "hits": 3,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 7.713571428571429,
+              "bias": -4.608809523809525,
+              "wetMAE": 43.358000000000004,
+              "hits": 2,
+              "miss": 3,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.635714285714286,
+              "bias": -3.778571428571429,
+              "wetMAE": 50.760000000000005,
+              "hits": 3,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 7.633333333333334,
+              "bias": -3.661904761904762,
+              "wetMAE": 44.06,
+              "hits": 3,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.048701715368463,
+              "bias": -3.9203781013848293,
+              "wetMAE": 45.53616616374117,
+              "hits": 3,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 9.152380952380952,
+              "bias": -9.152380952380952,
+              "wetMAE": 63.67999999999999,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 5
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 9.784642857142856,
+              "bias": -5.218690476190476,
+              "wetMAE": 57.801,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.481190476190475,
+              "bias": -4.323095238095238,
+              "wetMAE": 49.226,
+              "hits": 3,
+              "miss": 2,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.835714285714285,
+              "bias": -4.735714285714286,
+              "wetMAE": 52.18000000000001,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 7.935714285714286,
+              "bias": -4.773809523809525,
+              "wetMAE": 50.3,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 8.873347693230466,
+              "bias": -4.984234926080696,
+              "wetMAE": 53.97082084157353,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 10.109523809523811,
+              "bias": -10.109523809523811,
+              "wetMAE": 73.4,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 2,
+              "severeMiss": 2
+            }
+          ],
+          "updated": 42,
+          "dates": 5
+        }
+      ]
+    },
+    {
+      "block": "C",
+      "start": "2026-01-01",
+      "end": "2026-02-17",
+      "total": {
+        "possible": 384,
+        "scores": [
+          {
+            "n": 384,
+            "mae": 1.7396874999999998,
+            "bias": 0.7447395833333332,
+            "wetMAE": 24.2,
+            "hits": 0,
+            "miss": 3,
+            "false": 0,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 2.3322395833333336,
+            "bias": 1.4318229166666665,
+            "wetMAE": 19.6,
+            "hits": 0,
+            "miss": 3,
+            "false": 10,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 3.5200520833333333,
+            "bias": 2.6549479166666665,
+            "wetMAE": 19.599999999999998,
+            "hits": 0,
+            "miss": 3,
+            "false": 24,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 2.7302083333333336,
+            "bias": 1.8979166666666665,
+            "wetMAE": 18.733333333333334,
+            "hits": 1,
+            "miss": 2,
+            "false": 13,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 2.170959749555597,
+            "bias": 1.2481525037956285,
+            "wetMAE": 21.93642184715847,
+            "hits": 0,
+            "miss": 3,
+            "false": 3,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 0.7513020833333334,
+            "bias": -0.7513020833333334,
+            "wetMAE": 33.199999999999996,
+            "hits": 0,
+            "miss": 3,
+            "false": 0,
+            "severe": 0,
+            "severeMiss": 0
+          }
+        ],
+        "updated": 384,
+        "dates": 1
+      },
+      "ci": {
+        "blocks": 7,
+        "bounds": [
+          [
+            -1.1170213504577104,
+            -0.01596004460231362
+          ],
+          [
+            0.017998288731019715,
+            1.3464480372973917
+          ],
+          [
+            -2.463469387755102,
+            -0.03395833333333334
+          ],
+          [
+            -0.9833854166666667,
+            0.0335204081632653
+          ]
+        ]
+      },
+      "passed": false,
+      "sites": [
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.9397916666666666,
+              "bias": 0.6522916666666666,
+              "wetMAE": 26.200000000000003,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.63375,
+              "bias": 1.70875,
+              "wetMAE": 17.500000000000004,
+              "hits": 0,
+              "miss": 1,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.658333333333333,
+              "bias": 2.5625,
+              "wetMAE": 21.6,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.658333333333333,
+              "bias": 2.5625,
+              "wetMAE": 21.6,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.6340644332691756,
+              "bias": 1.4124196695486253,
+              "wetMAE": 24.619474329293205,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.84375,
+              "bias": -0.84375,
+              "wetMAE": 35.2,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 1
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.3566666666666667,
+              "bias": 1.1585416666666666,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.3945833333333333,
+              "bias": 2.215,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.310416666666667,
+              "bias": 3.06875,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.6479166666666667,
+              "bias": 2.4229166666666666,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.885912366741574,
+              "bias": 1.6778724564910528,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.33749999999999997,
+              "bias": -0.33749999999999997,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 2.0691666666666664,
+              "bias": 0.4127083333333333,
+              "wetMAE": 18.4,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.7445833333333334,
+              "bias": 1.4691666666666665,
+              "wetMAE": 9.7,
+              "hits": 0,
+              "miss": 1,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.8312500000000003,
+              "bias": 2.3229166666666665,
+              "wetMAE": 13.799999999999999,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.691666666666667,
+              "bias": 1.9666666666666668,
+              "wetMAE": 1.6000000000000014,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.376291356669071,
+              "bias": 1.091280903240966,
+              "wetMAE": 10.938196155741743,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.0833333333333333,
+              "bias": -1.0833333333333333,
+              "wetMAE": 27.4,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 1
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.615,
+              "bias": 0.866875,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.9654166666666668,
+              "bias": 0.9908333333333332,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.377083333333333,
+              "bias": 2.7770833333333336,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.3541666666666665,
+              "bias": 1.4041666666666666,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.9535805550185519,
+              "bias": 1.1172736927010896,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.6291666666666667,
+              "bias": -0.6291666666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.891875,
+              "bias": 0.7252083333333332,
+              "wetMAE": 28.0,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.165833333333333,
+              "bias": 0.8491666666666666,
+              "wetMAE": 31.6,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.610416666666667,
+              "bias": 2.6354166666666665,
+              "wetMAE": 23.4,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.2041666666666666,
+              "bias": 0.8291666666666666,
+              "wetMAE": 33.0,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.038560743987988,
+              "bias": 0.7780776166363021,
+              "wetMAE": 30.251595056440458,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.7708333333333334,
+              "bias": -0.7708333333333334,
+              "wetMAE": 37.0,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 1
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.5608333333333333,
+              "bias": 0.879375,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.23625,
+              "bias": 1.9358333333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.3229166666666665,
+              "bias": 2.7895833333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.525,
+              "bias": 2.095833333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.0209936660622296,
+              "bias": 1.4355580290478713,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.6166666666666666,
+              "bias": -0.6166666666666666,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.7941666666666667,
+              "bias": 0.654375,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.6820833333333334,
+              "bias": 1.7108333333333332,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.5979166666666664,
+              "bias": 2.564583333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.1062499999999997,
+              "bias": 2.0770833333333334,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.300755333262646,
+              "bias": 1.2959978439944295,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.8416666666666667,
+              "bias": -0.8416666666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.6900000000000002,
+              "bias": 0.6085416666666666,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.8354166666666665,
+              "bias": 0.5750000000000001,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.452083333333334,
+              "bias": 2.5187500000000003,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.654166666666667,
+              "bias": 1.825,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.15751954143354,
+              "bias": 1.1767398187046914,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.8875000000000001,
+              "bias": -0.8875000000000001,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        }
+      ]
+    }
+  ],
+  "alternate": [
+    {
+      "block": "A",
+      "start": "2025-10-15",
+      "end": "2025-11-19",
+      "total": {
+        "possible": 288,
+        "scores": [
+          {
+            "n": 288,
+            "mae": 8.9015625,
+            "bias": 0.7436805555555552,
+            "wetMAE": 27.208815789473682,
+            "hits": 16,
+            "miss": 22,
+            "false": 16,
+            "severe": 7,
+            "severeMiss": 2
+          },
+          {
+            "n": 288,
+            "mae": 9.155381944444445,
+            "bias": -1.1213541666666667,
+            "wetMAE": 31.21157894736842,
+            "hits": 10,
+            "miss": 28,
+            "false": 10,
+            "severe": 7,
+            "severeMiss": 4
+          },
+          {
+            "n": 288,
+            "mae": 9.314930555555556,
+            "bias": -0.4024305555555557,
+            "wetMAE": 30.57894736842105,
+            "hits": 9,
+            "miss": 29,
+            "false": 15,
+            "severe": 7,
+            "severeMiss": 4
+          },
+          {
+            "n": 288,
+            "mae": 9.100000000000001,
+            "bias": -0.8194444444444445,
+            "wetMAE": 30.33421052631579,
+            "hits": 5,
+            "miss": 33,
+            "false": 10,
+            "severe": 7,
+            "severeMiss": 5
+          },
+          {
+            "n": 288,
+            "mae": 8.592848528595017,
+            "bias": -0.03121324920829223,
+            "wetMAE": 27.81481283931086,
+            "hits": 13,
+            "miss": 25,
+            "false": 7,
+            "severe": 7,
+            "severeMiss": 3
+          },
+          {
+            "n": 288,
+            "mae": 9.230208333333334,
+            "bias": -9.230208333333334,
+            "wetMAE": 46.31842105263158,
+            "hits": 0,
+            "miss": 38,
+            "false": 0,
+            "severe": 7,
+            "severeMiss": 7
+          }
+        ],
+        "updated": 288,
+        "dates": 15
+      },
+      "ci": {
+        "blocks": 6,
+        "bounds": [
+          [
+            -0.7857052868694471,
+            1.6527315289960778
+          ],
+          [
+            -0.11246331279639055,
+            1.0973214403771037
+          ],
+          [
+            -1.6720833333333331,
+            1.0593749999999997
+          ],
+          [
+            -0.7069166666666667,
+            0.6835069444444444
+          ]
+        ]
+      },
+      "passed": false,
+      "sites": [
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 9.439166666666667,
+              "bias": 1.7738888888888886,
+              "wetMAE": 25.017000000000003,
+              "hits": 2,
+              "miss": 3,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.254444444444445,
+              "bias": -0.2550000000000001,
+              "wetMAE": 29.238,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.827777777777778,
+              "bias": 0.6277777777777778,
+              "wetMAE": 26.52,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.827777777777778,
+              "bias": 0.6277777777777778,
+              "wetMAE": 26.52,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.14123640920292,
+              "bias": 1.1945274787200377,
+              "wetMAE": 24.03486493135454,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.2,
+              "bias": -8.2,
+              "wetMAE": 42.12,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 9.118333333333332,
+              "bias": 2.735,
+              "wetMAE": 31.271666666666665,
+              "hits": 1,
+              "miss": 2,
+              "false": 3,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.784444444444444,
+              "bias": 0.7061111111111111,
+              "wetMAE": 34.276666666666664,
+              "hits": 1,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.238888888888889,
+              "bias": 1.5888888888888888,
+              "wetMAE": 32.9,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.68611111111111,
+              "bias": 0.6083333333333333,
+              "wetMAE": 32.733333333333334,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 8.40620816307921,
+              "bias": 1.7376640288445973,
+              "wetMAE": 31.99368563332736,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 7.23888888888889,
+              "bias": -7.23888888888889,
+              "wetMAE": 46.666666666666664,
+              "hits": 0,
+              "miss": 3,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 36,
+          "dates": 3
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 8.352222222222222,
+              "bias": 3.9183333333333334,
+              "wetMAE": 23.388333333333332,
+              "hits": 1,
+              "miss": 2,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.952222222222222,
+              "bias": 1.8894444444444443,
+              "wetMAE": 23.176666666666666,
+              "hits": 1,
+              "miss": 2,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.800000000000001,
+              "bias": 2.772222222222222,
+              "wetMAE": 20.633333333333333,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.913888888888889,
+              "bias": 0.9416666666666669,
+              "wetMAE": 23.5,
+              "hits": 0,
+              "miss": 3,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.057218732594658,
+              "bias": 2.4652317238649943,
+              "wetMAE": 23.457105172000983,
+              "hits": 1,
+              "miss": 2,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.055555555555555,
+              "bias": -6.055555555555555,
+              "wetMAE": 38.666666666666664,
+              "hits": 0,
+              "miss": 3,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 3
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 7.006111111111111,
+              "bias": 2.057222222222222,
+              "wetMAE": 35.227500000000006,
+              "hits": 2,
+              "miss": 0,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.708611111111111,
+              "bias": 0.1091666666666666,
+              "wetMAE": 31.625,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.255555555555556,
+              "bias": 0.9111111111111109,
+              "wetMAE": 28.000000000000004,
+              "hits": 1,
+              "miss": 1,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 6.111111111111111,
+              "bias": 0.31666666666666654,
+              "wetMAE": 28.6,
+              "hits": 1,
+              "miss": 1,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 5.849057364278182,
+              "bias": 1.2001734304014433,
+              "wetMAE": 25.129236558317437,
+              "hits": 2,
+              "miss": 0,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.916666666666667,
+              "bias": -7.916666666666667,
+              "wetMAE": 49.7,
+              "hits": 0,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 36,
+          "dates": 2
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 13.807777777777778,
+              "bias": -6.281666666666667,
+              "wetMAE": 34.234,
+              "hits": 3,
+              "miss": 7,
+              "false": 1,
+              "severe": 4,
+              "severeMiss": 2
+            },
+            {
+              "n": 36,
+              "mae": 14.76861111111111,
+              "bias": -8.229722222222222,
+              "wetMAE": 38.343,
+              "hits": 2,
+              "miss": 8,
+              "false": 1,
+              "severe": 4,
+              "severeMiss": 3
+            },
+            {
+              "n": 36,
+              "mae": 15.005555555555556,
+              "bias": -7.427777777777779,
+              "wetMAE": 38.480000000000004,
+              "hits": 1,
+              "miss": 9,
+              "false": 2,
+              "severe": 4,
+              "severeMiss": 3
+            },
+            {
+              "n": 36,
+              "mae": 15.144444444444446,
+              "bias": -6.888888888888889,
+              "wetMAE": 37.269999999999996,
+              "hits": 1,
+              "miss": 9,
+              "false": 1,
+              "severe": 4,
+              "severeMiss": 3
+            },
+            {
+              "n": 36,
+              "mae": 14.19365600228834,
+              "bias": -6.6238028773761375,
+              "wetMAE": 34.79644031126318,
+              "hits": 2,
+              "miss": 8,
+              "false": 1,
+              "severe": 4,
+              "severeMiss": 2
+            },
+            {
+              "n": 36,
+              "mae": 16.255555555555556,
+              "bias": -16.255555555555556,
+              "wetMAE": 51.4,
+              "hits": 0,
+              "miss": 10,
+              "false": 0,
+              "severe": 4,
+              "severeMiss": 4
+            }
+          ],
+          "updated": 36,
+          "dates": 10
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 6.958333333333333,
+              "bias": 1.7572222222222222,
+              "wetMAE": 14.531,
+              "hits": 2,
+              "miss": 3,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.912777777777778,
+              "bias": -0.2716666666666667,
+              "wetMAE": 21.822,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.838888888888889,
+              "bias": 0.611111111111111,
+              "wetMAE": 21.419999999999998,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.383333333333334,
+              "bias": 0.6555555555555554,
+              "wetMAE": 19.44,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.0656588950838035,
+              "bias": 1.1887701620516054,
+              "wetMAE": 17.096876871487247,
+              "hits": 2,
+              "miss": 3,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.216666666666667,
+              "bias": -8.216666666666667,
+              "wetMAE": 37.56,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 7.315277777777776,
+              "bias": 0.8877777777777776,
+              "wetMAE": 22.552999999999997,
+              "hits": 3,
+              "miss": 2,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.076666666666666,
+              "bias": -1.141111111111111,
+              "wetMAE": 32.102,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.963888888888889,
+              "bias": -0.2583333333333331,
+              "wetMAE": 27.959999999999997,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.005555555555555,
+              "bias": -0.8166666666666667,
+              "wetMAE": 30.619999999999997,
+              "hits": 0,
+              "miss": 5,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 7.872863475336124,
+              "bias": 0.049912123833146325,
+              "wetMAE": 25.496871501027165,
+              "hits": 2,
+              "miss": 3,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 9.086111111111112,
+              "bias": -9.086111111111112,
+              "wetMAE": 46.1,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        },
+        {
+          "possible": 36,
+          "scores": [
+            {
+              "n": 36,
+              "mae": 9.215277777777779,
+              "bias": -0.8983333333333337,
+              "wetMAE": 29.331,
+              "hits": 2,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 8.785277777777777,
+              "bias": -1.7780555555555557,
+              "wetMAE": 30.238,
+              "hits": 2,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 9.588888888888889,
+              "bias": -2.0444444444444447,
+              "wetMAE": 36.22,
+              "hits": 1,
+              "miss": 4,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 9.727777777777778,
+              "bias": -2.0000000000000004,
+              "wetMAE": 34.24,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 36,
+              "mae": 9.156889186896898,
+              "bias": -1.4621820640060248,
+              "wetMAE": 31.84891454584321,
+              "hits": 2,
+              "miss": 3,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 0
+            },
+            {
+              "n": 36,
+              "mae": 10.872222222222224,
+              "bias": -10.872222222222224,
+              "wetMAE": 52.36,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 36,
+          "dates": 5
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "start": "2025-11-20",
+      "end": "2025-12-31",
+      "total": {
+        "possible": 336,
+        "scores": [
+          {
+            "n": 336,
+            "mae": 7.38952380952381,
+            "bias": -1.810654761904762,
+            "wetMAE": 52.36673076923076,
+            "hits": 10,
+            "miss": 16,
+            "false": 14,
+            "severe": 9,
+            "severeMiss": 7
+          },
+          {
+            "n": 336,
+            "mae": 7.597886904761904,
+            "bias": -2.0058035714285714,
+            "wetMAE": 55.026923076923076,
+            "hits": 6,
+            "miss": 20,
+            "false": 10,
+            "severe": 9,
+            "severeMiss": 9
+          },
+          {
+            "n": 336,
+            "mae": 7.093154761904763,
+            "bias": -2.7860119047619047,
+            "wetMAE": 56.69615384615384,
+            "hits": 1,
+            "miss": 25,
+            "false": 7,
+            "severe": 9,
+            "severeMiss": 9
+          },
+          {
+            "n": 336,
+            "mae": 7.211904761904761,
+            "bias": -2.7226190476190477,
+            "wetMAE": 56.67307692307692,
+            "hits": 1,
+            "miss": 25,
+            "false": 8,
+            "severe": 9,
+            "severeMiss": 9
+          },
+          {
+            "n": 336,
+            "mae": 7.203765424819261,
+            "bias": -2.2526745957751415,
+            "wetMAE": 54.215762874231345,
+            "hits": 2,
+            "miss": 24,
+            "false": 7,
+            "severe": 9,
+            "severeMiss": 9
+          },
+          {
+            "n": 336,
+            "mae": 6.702678571428571,
+            "bias": -6.702678571428571,
+            "wetMAE": 64.5576923076923,
+            "hits": 0,
+            "miss": 26,
+            "false": 0,
+            "severe": 9,
+            "severeMiss": 9
+          }
+        ],
+        "updated": 336,
+        "dates": 7
+      },
+      "ci": {
+        "blocks": 6,
+        "bounds": [
+          [
+            0.010787444946283605,
+            0.3909027916168371
+          ],
+          [
+            -0.34381513533232355,
+            0.3327780210804147
+          ],
+          [
+            -0.15002976190476255,
+            0.6829464285714288
+          ],
+          [
+            0.013392857142857161,
+            0.8602083333333332
+          ]
+        ]
+      },
+      "passed": false,
+      "sites": [
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 7.160833333333334,
+              "bias": 0.21345238095238095,
+              "wetMAE": 56.6675,
+              "hits": 0,
+              "miss": 2,
+              "false": 3,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 7.020714285714286,
+              "bias": 0.38642857142857145,
+              "wetMAE": 54.184999999999995,
+              "hits": 0,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 5.971428571428571,
+              "bias": -0.7619047619047618,
+              "wetMAE": 56.349999999999994,
+              "hits": 0,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 5.971428571428571,
+              "bias": -0.7619047619047618,
+              "wetMAE": 56.349999999999994,
+              "hits": 0,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.443758298398795,
+              "bias": -0.25274259143047706,
+              "wetMAE": 56.500502457151995,
+              "hits": 0,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 4.678571428571429,
+              "bias": -4.678571428571429,
+              "wetMAE": 60.05,
+              "hits": 0,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 2
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 4.708214285714286,
+              "bias": 1.5253571428571424,
+              "wetMAE": 25.115000000000002,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.617857142857143,
+              "bias": 1.6983333333333333,
+              "wetMAE": 20.33,
+              "hits": 0,
+              "miss": 1,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.8880952380952385,
+              "bias": 0.55,
+              "wetMAE": 24.4,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.5452380952380955,
+              "bias": 0.29761904761904756,
+              "wetMAE": 28.6,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.055270152749369,
+              "bias": 0.9301643072561309,
+              "wetMAE": 26.945004192565186,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.3666666666666667,
+              "bias": -3.3666666666666667,
+              "wetMAE": 30.8,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 42,
+          "dates": 1
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 6.808690476190477,
+              "bias": -0.49369047619047646,
+              "wetMAE": 48.38,
+              "hits": 1,
+              "miss": 2,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.84547619047619,
+              "bias": -0.3207142857142861,
+              "wetMAE": 48.39333333333334,
+              "hits": 1,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.469047619047619,
+              "bias": -1.469047619047619,
+              "wetMAE": 53.76666666666667,
+              "hits": 0,
+              "miss": 3,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.961904761904763,
+              "bias": -0.5952380952380951,
+              "wetMAE": 50.96666666666667,
+              "hits": 0,
+              "miss": 3,
+              "false": 2,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 6.81874557413156,
+              "bias": -0.5083344742495106,
+              "wetMAE": 49.56839796307252,
+              "hits": 1,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 5.385714285714286,
+              "bias": -5.385714285714286,
+              "wetMAE": 60.73333333333334,
+              "hits": 0,
+              "miss": 3,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 3
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 4.671785714285714,
+              "bias": 1.3824999999999998,
+              "wetMAE": 34.52,
+              "hits": 0,
+              "miss": 1,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.1811904761904755,
+              "bias": 0.08404761904761901,
+              "wetMAE": 34.01,
+              "hits": 0,
+              "miss": 1,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.6404761904761904,
+              "bias": 0.4071428571428572,
+              "wetMAE": 34.6,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.135714285714286,
+              "bias": 0.0547619047619048,
+              "wetMAE": 34.1,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 4.064483763697031,
+              "bias": 0.6921721928186918,
+              "wetMAE": 34.30342958141432,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 42,
+              "mae": 3.5095238095238095,
+              "bias": -3.5095238095238095,
+              "wetMAE": 35.6,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 42,
+          "dates": 1
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 7.80797619047619,
+              "bias": -3.5127380952380953,
+              "wetMAE": 46.228,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 2
+            },
+            {
+              "n": 42,
+              "mae": 8.278333333333332,
+              "bias": -4.811190476190476,
+              "wetMAE": 52.306,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 3
+            },
+            {
+              "n": 42,
+              "mae": 8.140476190476189,
+              "bias": -4.488095238095238,
+              "wetMAE": 51.620000000000005,
+              "hits": 0,
+              "miss": 5,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 3
+            },
+            {
+              "n": 42,
+              "mae": 8.314285714285713,
+              "bias": -4.895238095238095,
+              "wetMAE": 53.44,
+              "hits": 0,
+              "miss": 5,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 3
+            },
+            {
+              "n": 42,
+              "mae": 8.108690311371575,
+              "bias": -4.186214247724588,
+              "wetMAE": 49.99235201863642,
+              "hits": 0,
+              "miss": 5,
+              "false": 1,
+              "severe": 3,
+              "severeMiss": 3
+            },
+            {
+              "n": 42,
+              "mae": 8.404761904761905,
+              "bias": -8.404761904761905,
+              "wetMAE": 61.6,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 3,
+              "severeMiss": 3
+            }
+          ],
+          "updated": 42,
+          "dates": 5
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 9.237499999999999,
+              "bias": -4.1222619047619045,
+              "wetMAE": 63.94874999999999,
+              "hits": 2,
+              "miss": 2,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 10.122619047619047,
+              "bias": -3.9492857142857143,
+              "wetMAE": 67.9025,
+              "hits": 1,
+              "miss": 3,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 9.55,
+              "bias": -5.097619047619047,
+              "wetMAE": 71.27499999999999,
+              "hits": 0,
+              "miss": 4,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 9.657142857142857,
+              "bias": -4.880952380952381,
+              "wetMAE": 70.8,
+              "hits": 0,
+              "miss": 4,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 9.359618416669164,
+              "bias": -4.482975807783127,
+              "wetMAE": 66.66161448626764,
+              "hits": 0,
+              "miss": 4,
+              "false": 1,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 9.014285714285714,
+              "bias": -9.014285714285714,
+              "wetMAE": 79.1,
+              "hits": 0,
+              "miss": 4,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 4
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 8.867738095238096,
+              "bias": -4.260357142857143,
+              "wetMAE": 50.57899999999999,
+              "hits": 3,
+              "miss": 2,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 9.37547619047619,
+              "bias": -4.087380952380952,
+              "wetMAE": 55.814,
+              "hits": 2,
+              "miss": 3,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 8.945238095238095,
+              "bias": -5.235714285714286,
+              "wetMAE": 52.44,
+              "hits": 1,
+              "miss": 4,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 8.742857142857142,
+              "bias": -5.023809523809524,
+              "wetMAE": 52.2,
+              "hits": 1,
+              "miss": 4,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 8.681959781189082,
+              "bias": -4.625724170878767,
+              "wetMAE": 50.500271405426986,
+              "hits": 1,
+              "miss": 4,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 9.152380952380952,
+              "bias": -9.152380952380952,
+              "wetMAE": 63.67999999999999,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 1,
+              "severeMiss": 1
+            }
+          ],
+          "updated": 42,
+          "dates": 5
+        },
+        {
+          "possible": 42,
+          "scores": [
+            {
+              "n": 42,
+              "mae": 9.85345238095238,
+              "bias": -5.217499999999999,
+              "wetMAE": 60.718999999999994,
+              "hits": 2,
+              "miss": 3,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 1
+            },
+            {
+              "n": 42,
+              "mae": 10.341428571428573,
+              "bias": -5.046666666666667,
+              "wetMAE": 62.120000000000005,
+              "hits": 1,
+              "miss": 4,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 2
+            },
+            {
+              "n": 42,
+              "mae": 10.14047619047619,
+              "bias": -6.192857142857143,
+              "wetMAE": 67.14,
+              "hits": 0,
+              "miss": 5,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 2
+            },
+            {
+              "n": 42,
+              "mae": 10.366666666666665,
+              "bias": -5.976190476190477,
+              "wetMAE": 66.76,
+              "hits": 0,
+              "miss": 5,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 2
+            },
+            {
+              "n": 42,
+              "mae": 10.097597100347517,
+              "bias": -5.587741974209486,
+              "wetMAE": 63.50912541742525,
+              "hits": 0,
+              "miss": 5,
+              "false": 1,
+              "severe": 2,
+              "severeMiss": 2
+            },
+            {
+              "n": 42,
+              "mae": 10.109523809523811,
+              "bias": -10.109523809523811,
+              "wetMAE": 73.4,
+              "hits": 0,
+              "miss": 5,
+              "false": 0,
+              "severe": 2,
+              "severeMiss": 2
+            }
+          ],
+          "updated": 42,
+          "dates": 5
+        }
+      ]
+    },
+    {
+      "block": "C",
+      "start": "2026-01-01",
+      "end": "2026-02-17",
+      "total": {
+        "possible": 384,
+        "scores": [
+          {
+            "n": 384,
+            "mae": 1.4214583333333335,
+            "bias": 0.97546875,
+            "wetMAE": 14.495000000000003,
+            "hits": 0,
+            "miss": 3,
+            "false": 0,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 2.6226041666666666,
+            "bias": 2.3835416666666664,
+            "wetMAE": 7.736666666666664,
+            "hits": 3,
+            "miss": 0,
+            "false": 21,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 2.21328125,
+            "bias": 2.01953125,
+            "wetMAE": 3.300000000000002,
+            "hits": 3,
+            "miss": 0,
+            "false": 21,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 2.339583333333333,
+            "bias": 2.06875,
+            "wetMAE": 5.233333333333334,
+            "hits": 2,
+            "miss": 1,
+            "false": 18,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 1.8327347713150817,
+            "bias": 1.4659059113784016,
+            "wetMAE": 10.724046780112468,
+            "hits": 1,
+            "miss": 2,
+            "false": 14,
+            "severe": 0,
+            "severeMiss": 0
+          },
+          {
+            "n": 384,
+            "mae": 0.7513020833333334,
+            "bias": -0.7513020833333334,
+            "wetMAE": 33.199999999999996,
+            "hits": 0,
+            "miss": 3,
+            "false": 0,
+            "severe": 0,
+            "severeMiss": 0
+          }
+        ],
+        "updated": 384,
+        "dates": 1
+      },
+      "ci": {
+        "blocks": 7,
+        "bounds": [
+          [
+            -0.9798225747820076,
+            -0.0029723490787424505
+          ],
+          [
+            0.003521866527064684,
+            1.146624853768612
+          ],
+          [
+            -2.1049479166666667,
+            -0.006472222222222222
+          ],
+          [
+            -0.0011197916666666379,
+            0.8440104166666665
+          ]
+        ]
+      },
+      "passed": false,
+      "sites": [
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.7767708333333336,
+              "bias": 0.8830208333333333,
+              "wetMAE": 16.495000000000005,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.6289583333333333,
+              "bias": 2.424375,
+              "wetMAE": 2.2099999999999937,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.1395833333333334,
+              "bias": 1.9270833333333333,
+              "wetMAE": 0.30000000000000426,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.1395833333333334,
+              "bias": 1.9270833333333333,
+              "wetMAE": 0.30000000000000426,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.9812840211879648,
+              "bias": 1.3647981666569287,
+              "wetMAE": 9.925169758487929,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.84375,
+              "bias": -0.84375,
+              "wetMAE": 35.2,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 1
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.4726041666666667,
+              "bias": 1.3892708333333335,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 3.013958333333333,
+              "bias": 2.9306249999999996,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.5166666666666666,
+              "bias": 2.433333333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.464583333333333,
+              "bias": 2.38125,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.9177210900291957,
+              "bias": 1.8343877566958622,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.33749999999999997,
+              "bias": -0.33749999999999997,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.1307291666666666,
+              "bias": 0.6434375,
+              "wetMAE": 8.695,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.309791666666667,
+              "bias": 2.184791666666667,
+              "wetMAE": 10.009999999999998,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.8125,
+              "bias": 1.6875,
+              "wetMAE": 7.5,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.252083333333333,
+              "bias": 2.127083333333333,
+              "wetMAE": 0.5,
+              "hits": 1,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.5757795379583397,
+              "bias": 1.2367625231760377,
+              "wetMAE": 5.1364083547752415,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.0833333333333333,
+              "bias": -1.0833333333333333,
+              "wetMAE": 27.4,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 1
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.3182291666666668,
+              "bias": 1.0976041666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.401875,
+              "bias": 2.3602083333333335,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.183333333333333,
+              "bias": 2.1416666666666666,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.8895833333333334,
+              "bias": 1.7645833333333334,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.6160851929010944,
+              "bias": 1.4332306088490843,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.6291666666666667,
+              "bias": -0.6291666666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.718229166666667,
+              "bias": 0.9559375,
+              "wetMAE": 18.295,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.676458333333333,
+              "bias": 2.218541666666667,
+              "wetMAE": 10.989999999999998,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.0875,
+              "bias": 2.0,
+              "wetMAE": 2.1000000000000014,
+              "hits": 1,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.497916666666667,
+              "bias": 1.8770833333333334,
+              "wetMAE": 14.899999999999999,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.11901087543477,
+              "bias": 1.4060707826400096,
+              "wetMAE": 17.110562227074237,
+              "hits": 0,
+              "miss": 1,
+              "false": 1,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.7708333333333334,
+              "bias": -0.7708333333333334,
+              "wetMAE": 37.0,
+              "hits": 0,
+              "miss": 1,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 1
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.3267708333333335,
+              "bias": 1.1101041666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.8681249999999996,
+              "bias": 2.6514583333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.370833333333333,
+              "bias": 2.154166666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.5,
+              "bias": 2.2833333333333337,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.8426555602502024,
+              "bias": 1.6259888935835358,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.6166666666666666,
+              "bias": -0.6166666666666666,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.2767708333333332,
+              "bias": 0.8851041666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.818125,
+              "bias": 2.426458333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.3208333333333333,
+              "bias": 1.9291666666666665,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.56875,
+              "bias": 2.1770833333333335,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.8544972102525688,
+              "bias": 1.4628305435859021,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.8416666666666667,
+              "bias": -0.8416666666666667,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        },
+        {
+          "possible": 48,
+          "scores": [
+            {
+              "n": 48,
+              "mae": 1.3515625,
+              "bias": 0.8392708333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.2635416666666663,
+              "bias": 1.871875,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.275,
+              "bias": 1.883333333333333,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 2.4041666666666663,
+              "bias": 2.0124999999999997,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 3,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 1.7548446825065185,
+              "bias": 1.3631780158398519,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 2,
+              "severe": 0,
+              "severeMiss": 0
+            },
+            {
+              "n": 48,
+              "mae": 0.8875000000000001,
+              "bias": -0.8875000000000001,
+              "wetMAE": null,
+              "hits": 0,
+              "miss": 0,
+              "false": 0,
+              "severe": 0,
+              "severeMiss": 0
+            }
+          ],
+          "updated": 48,
+          "dates": 0
+        }
+      ]
+    }
+  ],
+  "municipal": {
+    "older": 356,
+    "later": 329,
+    "depths": {
+      "2 .5 Feet": 1,
+      "2 Feet": 10,
+      "3 Feet": 4,
+      "4 Feet": 8
+    },
+    "withDepth": 23,
+    "wards": [
+      "15",
+      "16"
+    ],
+    "zone13": 4,
+    "zone15": 12
+  }
+}

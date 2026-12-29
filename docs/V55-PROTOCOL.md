@@ -22,3 +22,7 @@ Use four Chennai reservoirs in the version 5 Sudalai Rajkumar archive of water b
 ## Delivery safeguards
 
 Add a private offline review to Field checks. Show misses alongside detections, preserve previous views and provide a way to record a future check before its outcome. Keep co-located surveyed street and outlet measurements distinct from reservoir data. Do not create another forecast book, infer street depth from reservoir levels, persist personal data or certify safe routes. Verify time isolation, units, source integrity, reproducibility, screen and export consistency and mobile use.
+
+## Calibration lock before first scoring
+
+Protocol 530d561. Archive version and the numeric inputs from all 32 dated pages are pinned in scripts/sources55.json. On four training days, 16 rain values and 14 positive storage values agreed, with two board dashes encoded as zero in the archive. Training yielded 9,164 cases with 613 events. Calibration yielded 4,193 with 165 events. The full model cutoff is 0.21, the model without rain uses 0.35 and seasonal frequency uses 1.00 (no flags). Calibration costs were 488, 514 and 825, respectively. The full model had 98 hits and 153 false flags. This is a reason to check precision even if probability error improves. Keep all choices fixed. Fit SHA-256 d874a620d2975148c52028ab6fbd1bb81d3db08d956f5ecc1ab6519c73daf3e8. No test outcomes scored at this lock.

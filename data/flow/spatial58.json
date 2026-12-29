@@ -1,0 +1,110 @@
+[
+  [
+    [
+      {
+        "days": 1,
+        "paired": 1,
+        "also25": 1
+      },
+      {
+        "days": 0,
+        "paired": 0,
+        "also25": 0
+      },
+      {
+        "days": 1,
+        "paired": 1,
+        "also25": 1
+      }
+    ],
+    [
+      {
+        "days": 0,
+        "paired": 0,
+        "also25": 0
+      },
+      {
+        "days": 0,
+        "paired": 0,
+        "also25": 0
+      },
+      {
+        "days": 0,
+        "paired": 0,
+        "also25": 0
+      }
+    ]
+  ],
+  [
+    [
+      {
+        "days": 3,
+        "paired": 3,
+        "also25": 2
+      },
+      {
+        "days": 3,
+        "paired": 3,
+        "also25": 2
+      },
+      {
+        "days": 3,
+        "paired": 3,
+        "also25": 2
+      }
+    ],
+    [
+      {
+        "days": 2,
+        "paired": 2,
+        "also25": 2
+      },
+      {
+        "days": 2,
+        "paired": 2,
+        "also25": 2
+      },
+      {
+        "days": 2,
+        "paired": 2,
+        "also25": 2
+      }
+    ]
+  ],
+  [
+    [
+      {
+        "days": 10,
+        "paired": 10,
+        "also25": 8
+      },
+      {
+        "days": 1,
+        "paired": 1,
+        "also25": 0
+      },
+      {
+        "days": 2,
+        "paired": 2,
+        "also25": 1
+      }
+    ],
+    [
+      {
+        "days": 1,
+        "paired": 1,
+        "also25": 1
+      },
+      {
+        "days": 0,
+        "paired": 0,
+        "also25": 0
+      },
+      {
+        "days": 0,
+        "paired": 0,
+        "also25": 0
+      }
+    ]
+  ]
+]

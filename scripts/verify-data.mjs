@@ -141,4 +141,5 @@ for(const [id,s] of Object.entries(trained)){
   }
 }
 await import('./verify54.mjs')
+await import('./verify55.mjs')
 console.log(JSON.stringify({status:'verified',files:expected.length,cells:n,surveyed:survey.links.length,transfers:survey.links.filter(l=>l.ok&&l.a!==l.b).length,outlets:survey.out.length,manifest:resolve(manifest)}))

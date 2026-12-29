@@ -187,3 +187,18 @@ Ready for offline owner review. Public submission and operational deployment on 
 | Total | 78 / 100 | Prior conditional estimate 89 | No verified 90+ score |
 
 Prioritize a timed independent planning trial and authentic session captures. Further experiments need verified checkpoint readings, release schedules and complete dated rainfall records. No additional marks for forecast volume, duplicated verification, simulated observations or unsupported impact.
+
+## CR-13 · V5.6 private development review
+
+29 December 2026 IST. Carry forward the prior internal assessment under the recorded competition weights. This review considers d9f2624 and the further comparison 1419eae. The existing detailed subcriteria and deductions still apply. This is a developer self-review. It does not update the independent V4 review of 69/100, assign organizer marks, or certify the aspirational target.
+
+| Category | Internal / maximum | Evidence and confidence | Missing proof and priority |
+|---|---:|---|---|
+| Lifecycle | 27 / 30 | High for the frozen 6a661e1 protocol and observed local checks in CHECKS.md | Hosted CI, independent user review and mature prospective evidence |
+| Codex capability | 24 / 25 | High for traceable commits, second calculation, browser correction and artifacts | Complete session coverage and observed online automation |
+| Model and effort | 6 / 20 | Low, carry forward prior evidence only. No setting points added | Actual visible selector, reasoning effort, task-scoped usage and justified selection |
+| Engineering | 13 / 15 | High for local software, limited for field use. Timing reversal retained | Verified gauge intervals, receipt times and street outcomes |
+| Problem and originality | 8 / 10 | Medium for relevant decisions and traceable field data gaps | Timed comparison with independent planners |
+| **Total** | **78 / 100** | **Prior conditional estimate 89/100** | **No verified 90+ score** |
+
+The current model selector, reasoning effort, token usage and cost were unavailable. An earlier owner-reported preference does not identify the model used by this task. No switch was made. Actual future UI capture at task start would improve evidence. The adaptive rainfall method and earlier classifier are application algorithms and cannot establish any developer setting. Treat submission as blocked until release gates are reviewed.

@@ -35,3 +35,9 @@ V5.4 preserves the public release gates above. Application 670922b validated loc
 ## CR-12 · V5.5 offline review
 
 Run the portable HTML and source per README.md. The private supplement retains the restore bundle and scientific receipt. Neither belongs in the portable source. Do not publish that supplement. Verify the 30 December 2026 outcome after its day closes if a complete public report exists. The public Git repository, redistribution checks, hosted CI, external reviewer, complete selector evidence and eligibility remain open. No public alerts, access changes, remote pushes or deployment. Owner target 4 January 2027 is unchanged.
+
+## CR-13 · V5.6 offline review
+
+Use the standalone release for a private rehearsal. See V56-RESULTS.md and V56-REVIEW.md. Preserve V5.5 at 1fe557c and its dated receipt for rollback. V5.6 does not migrate the owner book, publicize the site or change a service. The portable ZIP omits private hosting configuration. The separate evidence bundle contains prior hosting metadata and private Git history and must remain private. A pattern scan is insufficient for publication clearance.
+
+Before the target of 4 January 2027, prioritize confirmation of the eligible window, authentic developer setting captures, review of redistribution terms and historical identifiers, owner authorization for a public-safe repository, actual hosted checks and an independent timed planning review. A public release is still blocked. Neither a scored gauge day nor a mock browser transaction is evidence that an authority made a better decision.

@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5.5
+## Run V5.6
 
-Open CrisisRoute-V5.5.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.6.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -15,6 +15,12 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## V5.6 · Local evidence
+
+Open **Field checks → Local evidence → Rain comparison**. Switch from the morning window to the same-date calculation to see the timing risk. Compare Alandur and all eight gauges. Under **Outlet paths**, check the traced path from W178_F5 through F2. Move outlet availability to zero, then select an unresolved reach. Only the former yields a zero path estimate. **Street outcomes** reviews up to 31 separate daily sheets against previously issued local forecasts and completed owner confirmations. No upload is stored. Missing records stay unscored. No private service is required or bundled with the offline exercise.
+
+Read [the review](docs/V56-RESULTS.md), [the frozen test design](docs/V56-PROTOCOL.md) and [the replication steps](docs/V56-REVIEW.md). Neither primary rainfall period passed. Each observed gauge-day is counted once per method and comparison. The alternative timing is a sensitivity test. The earlier dated V5.5 research receipt is separate. Keep all private evidence separate from the source.
 
 ## V5.5 · Rapid rises
 

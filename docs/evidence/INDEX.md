@@ -96,3 +96,16 @@ Prior evidence archive manifest verified in recovered files. Private supplement 
 
 - Understand / Plan. Prior artifact 1fe557c, private preflight.log and checksums. Protocol 6a661e1. Source probes and registry metadata in availability.log, grids.log, street-source.log and street-retry.log.
 - Build / Test. scripts/local56.py, scripts/sources56.json, tests/test_local56.py. Initial missing module and six passing cases in rain-red.log and rain-green.log. No promotion or changes to the existing book.
+
+All following times are IST on 29 December 2026. These are developer checks. Each log name refers to the private supplement, outside the source archive.
+
+| ID and stage | Rubric coverage | Verified evidence | Boundary and next action |
+|---|---|---|---|
+| CR13-U/P · Understand / Plan | Lifecycle, value | 13:46 · 6a661e1, source availability and preflight | Report clock unknown. Obtain station metadata. |
+| CR13-B · Build | Lifecycle, capability | 13:48 · dadfd30, 28 identities and executable replay | Archive lead is nominal. Keep new receipt times. |
+| CR13-R · Review | Engineering, value | 13:50 · 354739f, rain-first.log, totals.log, station-summary.log | Failed primary and stress tests. Retire windows. |
+| CR13-A · Automate | Lifecycle, capability | 13:55 · 67818d3, npm run verify:data, tamper.log and network.log | Altered count rejected. 185 incomplete paths. Local execution only. |
+| CR13-F · Build / Test | Engineering, capability | 14:03 · d9f2624, local-red.log, local-green.log, ui1.log, ui2.log, tests/flow.spec.ts and screens/v56-* | Browser fixture corrected. Synthetic private checks only. |
+| CR13-V · Review | Engineering, capability | 14:05 · 1419eae, python3 -B -m scripts.pairs56, pairs.log | All values matched. Same inputs. Needs independent field validation. |
+| CR13-M · All stages | Developer model discipline | 13:39 onward · session.md, visible-excerpts.md, SCORECARD.md | Selector, effort, usage and cost unavailable. No added setting credit. |
+| CR13-D/S · Document / Ship | Lifecycle | V56-RESULTS.md, V56-REVIEW.md, CHECKS.md. See dated final.log, release.json, release-check.log, clean.log, reproduce.log, privacy.log and bundle.log for actual local release outcomes. | Private portable artifacts only. No remote run or deployment. |

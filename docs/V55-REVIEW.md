@@ -59,3 +59,7 @@ python3 -B -m scripts.checkpoint55 settle "$raw" "$work/one-result.json" "$work/
 ~~~
 
 A missing current page prevents issue. A changed prior page, premature comparison or changed receipt prevents scoring. Keep missing target observations unknown. The one-off receipt tests only the original rain-plus-storage model against yesterday. No completed real future pair is claimed. The software timing, synthetic-source and integrity checks are distinct from evidence of prediction performance.
+
+## Later source availability
+
+The morning abstention stands. The workspace resumed later on the same day. The exact public 29 December URL now returned all four reservoirs, so the existing issue command was run with 26–29 December inputs. Four research probabilities were recorded once for 30 December at 13:13:03 IST. The original receipt is kept only in the private supplement. Early settlement rebuilt the prediction using those four dates, matched the retained fingerprint and correctly declined to score until after the target date. Never rerun issue to replace this receipt. Compare from 31 December IST when observations are available. This was a manual check on the developer system and no scheduler or field validation is implied.

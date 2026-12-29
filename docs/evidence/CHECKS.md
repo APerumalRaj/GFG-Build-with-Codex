@@ -63,3 +63,9 @@ node scripts/validate-artifact.mjs --offline
 Use Node 24.24.0, Python 3.12.16 and Chromium. The commands in AGENTS.md passed 36 Python unit tests, npm run check with 28 pinned JSON files, 145 TypeScript tests, production build and 51 Playwright workflows. Offline structure and full-checkout Worker validation passed locally. Expanded V5.4 views fit the seven tested widths between 320 and 1440 pixels. These are browser emulations.
 
 The missing-module and missing-control reproductions preceded implementation. Review found the first responsive check saw the calculator only. Corrected the test to open and check results and both expanded panels, then exercised the longer weekly form. Added all 60 combinations and highlighted the losses on large changes. See ui2.log and final.log. The alternate calculation matched 419/419 values and all scored intervals. A deliberately altered summary with refreshed file checksum was rejected in isolation. No actual hosted test, field review or confirmed street score.
+
+## V5.5 · 29 December 2026
+
+Checked f01fa39 with Node 24.24.0, Python 3.12.16 and headless Chromium. Full Python discovery 47 passed, npm run check passed with 32 input hashes, previous replays, 157 TypeScript tests, production build and 55 browser workflows. Local offline and Worker validators passed. The new workflows cover 40 site-period combinations, two views across eight widths, keyboard activation, changed readings, unresolved uncertainty, no form data export and local storage isolation. A disposable changed probability failed reconciliation.
+
+Replayed from public caches using docs/V55-REVIEW.md. Exact fit and all three score files matched. The second implementation matched 7,031 pairs and 348 traces. Actual morning absence prevented issue. The later complete table allowed a 30 December reservoir research receipt. Early scoring was correctly refused. No real field forecast validation, remote CI or deployment proof.

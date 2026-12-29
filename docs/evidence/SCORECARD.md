@@ -172,3 +172,18 @@ Priority order is authentic future settings capture, eligibility and public rele
 | Total | 100 | 78 | 78 | 89 | Conditional potential is a planning estimate only |
 
 Ready for offline owner review. Public submission and operational deployment on hold. Prioritize genuine configuration evidence when available, eligibility and distribution clearance, public-safe source history and real hosted checks after authorization, an independent timed planning exercise, and prospective field observations with frozen forecasts. An incident or statistically adequate sample cannot be guaranteed before the 4 January target. The 90-point goal is unverified.
+
+## CR-12 · V5.5 internal evidence review
+
+29 December 2026 IST. Conservative carry-forward from V5.4. This is an internal estimate only. The newer checks strengthen existing evidence within the same categories. None closes the missing gates for a higher score.
+
+| Category | Current / max | Evidence in this revision | Remaining proof |
+|---|---:|---|---|
+| Lifecycle | 27 / 30 | Frozen protocols, negative results retained, release checks, one real prospective issue | Completed pair, independent evaluation and hosted CI |
+| Codex capability | 24 / 25 | Source retrieval, numerical work, tests, review, offline release | Complete visible record and live automation |
+| Model and effort | 6 / 20 | Prior documented evidence only | Actual selector, effort and scoped usage unavailable for CR-12 |
+| Engineering | 13 / 15 | Two parsers, 32 data identities, artifact checks and 55 browser workflows | No reliable detection of first rises |
+| Originality and impact | 8 / 10 | Explicit false flags and measured street agreement checks | Independent local field evidence and measured decision benefit |
+| Total | 78 / 100 | Prior conditional estimate 89 | No verified 90+ score |
+
+Prioritize a timed independent planning trial and authentic session captures. Further experiments need verified checkpoint readings, release schedules and complete dated rainfall records. No additional marks for forecast volume, duplicated verification, simulated observations or unsupported impact.

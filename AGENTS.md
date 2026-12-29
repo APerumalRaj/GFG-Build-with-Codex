@@ -78,3 +78,9 @@ At the start of each development or evaluation task, read CODEX_COMPETITION_PLAY
 ## V5.4 · CR-11 verification
 
 Continue reading CODEX_COMPETITION_PLAYBOOK.md at the beginning of every development or evaluation task. Retain the previous checks and evidence boundaries. Read docs/V54-PROTOCOL.md, docs/V54-REVIEW.md and docs/V54-RESULTS.md, latest STATUS and evidence index. On Node 24 run npm run check with Chromium. Run the full Python suite with `python3 -B -m unittest discover -s tests -p 'test_*.py' -v`. Use docs/V54-REVIEW.md for the optional numerical replay. The May–August target periods have been scored. Keep them retired. No private readings in exports or Git. An instrument MAE gain cannot certify a road, a forecast book entry or an emergency action. Retain the V5.3 comparator and the unchanged-reading baseline. Do not publish or change the owner service.
+
+## V5.5 · CR-12 verification
+
+Read CODEX_COMPETITION_PLAYBOOK.md at the start of every development and evaluation task. Preserve all earlier operating instructions. Read latest STATUS, evidence index, docs/V55-PROTOCOL.md, V55-SECOND.md, V55-FORECAST.md, V55-REVIEW.md and V55-RESULTS.md. Keep the eight scored windows retired. Reservoir volume, reservoir height, surveyed road depth and simulated access are different measures. Retain the original no-rain, repeat and seasonal controls. No model passed. Never activate a warning or write field readings into the simulation or owner book from this study.
+
+On Node 24 run npm run check with Chromium, plus `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` and `node scripts/validate-artifact.mjs --offline`. See V55-REVIEW for optional verification against public inputs. Keep scientific receipts separate and private. Do not replace an issued receipt or score before the target day has ended in IST. Do not change site access, publish or push from this task.

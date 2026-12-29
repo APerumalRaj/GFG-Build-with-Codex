@@ -44,3 +44,5 @@ Local verification passed 145 TypeScript tests, 36 Python tests, 51 browser work
 ## CR-12 · V5.5 · 29 December 2026 IST
 
 The archived research and negative results are preserved at 380c109. See V55-PROTOCOL, V55-SECOND and V55-FORECAST for the three locked studies. No operational model promotion. The 29 December source check returned an empty table and the one-off prospective comparison abstained. Current work covers offline review and reproducible release verification.
+
+The 13:13 IST recheck used the newly available 29 December public reports. Four next-report research predictions were captured for 30 December, and early scoring was blocked. No observed outcome yet. Keep the private receipt separate. The unchanged application build f01fa39 passed 47 Python and 157 TypeScript tests, 55 Chromium workflows and the two artifact checks. The second implementation 1fdd600 matched all 7,031 eligible rows. [Read the review](V55-RESULTS.md). Offline review only. V5.4 rollback dd1ff57.

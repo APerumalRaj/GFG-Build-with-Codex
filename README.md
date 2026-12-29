@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5.4
+## Run V5.5
 
-Open CrisisRoute-V5.4.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.5.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -16,7 +16,13 @@ npm run dev
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
 
-## New in V5.4 · Next-day accuracy
+## V5.5 · Rapid rises
+
+Open **Field checks → Rapid rises**. Compare the first rise with later days, switch the site and test period, and select a method to inspect missed events and false flags. Begin with Puzhal on 16 October 2024. **Street measurement** compares independent local depth with surveyed elevations. It accepts an optional connected outlet survey and keeps inputs in memory until you leave. The reservoir research cannot establish street depth. There are no new routing rules or alerts.
+
+Read [the results](docs/V55-RESULTS.md), [source and replay instructions](docs/V55-REVIEW.md) and [the first locked protocol](docs/V55-PROTOCOL.md). All eight test windows are consumed. The prospective receipt is a separate private check. Never publish the private supplement. Use `node scripts/validate-artifact.mjs --offline` on a portable checkout. Full Worker validation requires the original hosting configuration.
+
+## V5.4 · Next-day accuracy
 
 Open **Field checks → Next-day accuracy**. V5.4 compares tomorrow’s 11:00 instrument reading with two frozen V5.3 estimates, the latest observed reading and a seven-day median. The study covers 419 matched site-days, including 88 at MGR Canal. No street depth or safety claims follow from the sensor estimates.
 

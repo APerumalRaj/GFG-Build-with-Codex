@@ -31,3 +31,7 @@ Do not record the app's statistical models as Codex model use. Current assistant
 ## CR-11 · Offline review only
 
 V5.4 preserves the public release gates above. Application 670922b validated locally. For the offline HTML identity see docs/V54-RESULTS.md. Public Git hosting, publication clearance, final organizer eligibility, verified hosted CI and independent review remain outstanding. The private supplement includes local history and must stay separate. No owner service access, new deployment or visibility change.
+
+## CR-12 · V5.5 offline review
+
+Run the portable HTML and source per README.md. The private supplement retains the restore bundle and scientific receipt. Neither belongs in the portable source. Do not publish that supplement. Verify the 30 December 2026 outcome after its day closes if a complete public report exists. The public Git repository, redistribution checks, hosted CI, external reviewer, complete selector evidence and eligibility remain open. No public alerts, access changes, remote pushes or deployment. Owner target 4 January 2027 is unchanged.

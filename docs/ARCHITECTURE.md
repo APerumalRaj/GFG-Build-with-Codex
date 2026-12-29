@@ -48,3 +48,9 @@ The parent passes an already validated book or an explicit unavailable state. Th
 - src/flow/field53.ts projects the current group counts into two alternate copies of the drill and recomputes water, roads and assignment. The main state is preserved. The map classifies each edge as unverified, added, removed or common using the same graph in both cases. Rehearsed blockage relief starts at H+0. The rating of a reach excludes downstream dynamics.
 - FieldChecks.tsx keeps form values and parsed files in transient view state. The local audit reads an existing issue and effective labels without writing. A change to the form invalidates its certification and result. Unmounting discards the preview. The exported audit contains aggregate performance and counts only. The blank sheet retains the selected day, issue timestamp and pilot checkpoints. Keep sheets private.
 - Forecast APIs, credentials, field storage, adaptive weights and hydraulic equations were unchanged.
+
+## V5.4 · Next-day accuracy
+
+The Python pipeline in scripts/levels54.py reads eight versioned sources. It separates rule selection, calibration and paired testing. The prior forecast regression and per-station choices are locked by digest. scripts/reference54.py independently parses times and records, recomputes scores and optionally checks the TypeScript estimator with anonymous inputs over a local pipe. Only summaries, thresholds and model choices enter data/flow.
+
+src/flow/NextDay.tsx and levels54.ts consume these summaries. The offline calculator selects a rule by instrument. Required endpoint measurements precede all optional data checks. The form creates neither alerts nor records. Edits invalidate an estimate, and changes to the date, instrument or view discard entered data. The historical export has no form argument. Optional evidence inputs and the original private log remain separate.

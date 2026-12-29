@@ -70,3 +70,16 @@ Prior evidence archive manifest verified in recovered files. Private supplement 
 | Document | V53-RESULTS.md, MODEL-REGISTRY.md, SCORECARD.md | session.md, visible-excerpts.md. Partial selector and transcript evidence |
 | Ship | README, scripts/release-proof.mjs | release.json, bundle.log, release-files.sha256, clean.log, reproduce.log, privacy.log. Offline only |
 | Automate | scripts/verify-data.mjs, npm run check, Python discovery | Local checks only. No reported hosted workflow or new scheduled run |
+
+## CR-11 · V5.4 · 29 December 2026 IST
+
+| Stage | Repository evidence | Owner supplement and limits |
+|---|---|---|
+| Understand | 63bab53, V54-PROTOCOL.md, data/flow/SOURCES.md | preflight.log, coverage.log, possible.log, access.log. No matched road depth |
+| Plan | bae0e8d, scripts/sources54.json | training evidence, calendar splits and frozen requirements. One shared weather series |
+| Build | 775cb6c, 36c9c7b, 670922b | fit.log, calibration.log, git.log. V5.3 restored as comparator only |
+| Test | 9b8d321, scripts/reference54.py, tests | first-score.log, reference.log, parity.log, final.log. Local historical and software checks |
+| Review | V54-REVIEW.md, scripts/verify54.mjs | levels-red.log, ts-red.log, ui-red.log, ui1.log, ui2.log, altered.log, screens. Developer second pass |
+| Document | V54-RESULTS.md, MODEL-REGISTRY.md, SCORECARD.md | session.md, visible-excerpts.md. Missing exact selector and effort |
+| Ship | README and release proof script | release.json, release-files.sha256, clean.log, reproduce.log, bundle.log. Offline artifact only |
+| Automate | verify-data.mjs, verify54.mjs, existing Python discovery and npm test | gates.log, final.log. Hosted CI and live forecast execution unverified |

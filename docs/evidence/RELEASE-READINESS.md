@@ -27,3 +27,7 @@ Do not record the app's statistical models as Codex model use. Current assistant
 
 ## Priority and timeline
 28 Dec: preserve evidence, clarify offline check and prepare reviewer packet. Before 30 Dec: confirm data rights and public-copy strategy; observe genuine scheduled result. 30–31 Dec: run consented independent tabletop sessions; record misses. 1–2 Jan: finalize only verified fixes and authorized publication with actual CI. 3 Jan: freeze, independent audit, review evidence and actual form. 4 Jan: owner submission target, subject to eligibility. Keep baseline and failed trial evidence. If data rights or real-world accuracy remain unresolved, do not hide the limitation or label the prototype an operational flood forecast.
+
+## CR-11 · Offline review only
+
+V5.4 preserves the public release gates above. Application 670922b validated locally. For the offline HTML identity see docs/V54-RESULTS.md. Public Git hosting, publication clearance, final organizer eligibility, verified hosted CI and independent review remain outstanding. The private supplement includes local history and must stay separate. No owner service access, new deployment or visibility change.

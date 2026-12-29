@@ -4,9 +4,9 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
-## Run V5.3
+## Run V5.4
 
-Open CrisisRoute-V5.3.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.4.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -15,6 +15,16 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure and fingerprint. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## New in V5.4 · Next-day accuracy
+
+Open **Field checks → Next-day accuracy**. V5.4 compares tomorrow’s 11:00 instrument reading with two frozen V5.3 estimates, the latest observed reading and a seven-day median. The study covers 419 matched site-days, including 88 at MGR Canal. No street depth or safety claims follow from the sensor estimates.
+
+For a two-minute walkthrough, select **MGR Canal**, switch between the two periods, then choose **Padi Kuppam Canal** in the first period to inspect a loss. Try **Ambattur Lake** in the later period for missing evidence. Compare the large-change subset with all pairs and export the full study. The historical samples are already consumed.
+
+**Try a reading** uses dated instrument data in memory. Supply 10:00 and 11:00 IST readings on a valid issue date and leave missing values blank. Use the indicated station’s native units. The method is frozen for that station. The export excludes entered readings. Neither calculator nor study changes the daily book, drill or routing.
+
+See [V5.4 results](docs/V54-RESULTS.md), [pre-score protocol](docs/V54-PROTOCOL.md) and [replay instructions](docs/V54-REVIEW.md). The original **Sensor study** tab retains the V5.3 results. Run `npm run verify:data` to check data identity and matched comparisons without the raw archives.
 
 ## Field checks in V5.3
 

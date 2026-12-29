@@ -34,3 +34,9 @@ The airport classifier caught 65/101 positives at 20%, the grouped reference 64/
 ## CR-10 · V5.3 · 28 December 2026 IST
 
 Owner review in progress for the offline release. Application 6722c44 adds Field checks, with six sensor studies, a matched drainage stress test and private street report previews. See [results](V53-RESULTS.md). A frozen weather model beat no change in only 1/12 comparisons. No promotion. All 491 scored site-days are consumed. No scenario changes the issued book. V5.2 at eb2ba6e remains available for rollback. Local tests passed. Check release.json, clean.log and reproduce.log for independent packaging checks. No new public release, live deployment, service verification or hosted automation claim. Next priority is a prospective checkpoint protocol with source and time verification.
+
+## CR-11 · V5.4 · 29 December 2026 IST
+
+Ready for private offline review of 670922b. Field checks → Next-day accuracy shows paired results and a local calculator. See [review](V54-RESULTS.md) and [protocol](V54-PROTOCOL.md). Improvement over no change was supported at MGR Canal in both periods. Limited evidence at the remaining sites. No verified improvement on streets or measurements of a real evacuation. Never reuse the test dates as new evidence.
+
+Local verification passed 145 TypeScript tests, 36 Python tests, 51 browser workflows and 28 data identities. Portable package, history and replay receipts are kept separately. No authorizations changed. No push, public deployment, access to the owner book or hosted CI result. Retain V5.3 at 63bab53. Next step is an externally checked prospective comparison under docs/PROSPECTIVE-EVALUATION.md.

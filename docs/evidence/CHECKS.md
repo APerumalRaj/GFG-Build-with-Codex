@@ -57,3 +57,9 @@ node scripts/validate-artifact.mjs --offline
 - First archive test and first TypeScript test lacked their modules. A malformed test fixture had two CR bytes. Corrected the fixture. Browser run one passed 4/5. Added explicit accessible form names. Visual review exposed mismatched map colours. A new failing legend check preceded the correction. All 5/5 targeted workflows passed, including three views at seven widths.
 - Fixed protocol, fit and evidence retained. Two later periods failed the joint test. The second solver matched all site, period and subset means. Numerical checks used the same data. The supplementary sensitivity script checked 36 simulations including 495 and 990 nominal places.
 - Use AGENTS.md for local commands and docs/V53-REVIEW.md for study reproduction. Verify portable package, history, privacy checks and digest receipts in the separate owner supplement. No network delivery or field observation is implied by local tests.
+
+## CR-11 · Verification of 670922b
+
+Use Node 24.24.0, Python 3.12.16 and Chromium. The commands in AGENTS.md passed 36 Python unit tests, npm run check with 28 pinned JSON files, 145 TypeScript tests, production build and 51 Playwright workflows. Offline structure and full-checkout Worker validation passed locally. Expanded V5.4 views fit the seven tested widths between 320 and 1440 pixels. These are browser emulations.
+
+The missing-module and missing-control reproductions preceded implementation. Review found the first responsive check saw the calculator only. Corrected the test to open and check results and both expanded panels, then exercised the longer weekly form. Added all 60 combinations and highlighted the losses on large changes. See ui2.log and final.log. The alternate calculation matched 419/419 values and all scored intervals. A deliberately altered summary with refreshed file checksum was rejected in isolation. No actual hosted test, field review or confirmed street score.

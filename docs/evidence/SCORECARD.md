@@ -157,3 +157,18 @@ Retain the five CR-08 release priorities. Verify eligibility, rights and public-
 | Total | 100 | 78 | 78 | 89 | No verified competition score |
 
 Priority order is authentic future settings capture, eligibility and public release clearance with hosted checks, independent timed duty-officer exercise, paired prospective wet/dry validation and verification of the autonomous forecast cycle. Settings capture is low cost and addresses the largest rubric gap. Publishing requires approval and careful review of private material. A timed exercise is feasible before the personal target if a reviewer is available. Storm observations and a complete verified cycle depend on outside events and cannot be promised. No score uplift is booked for feature count or attempted prediction.
+
+## CR-11 · Internal review of V5.4
+
+29 December 2026. Developer self-assessment against the current competition playbook. Baseline main 63bab53. Application 670922b. No independent score. Preserve the prior conservative estimate. No new marks for repeated runs, added screens or a single instrument.
+
+| Category | Max | Prior | Current | Conditional | Evidence and risk |
+|---|---:|---:|---:|---:|---|
+| Lifecycle | 30 | 27 | 27 | 28 | Dated calibration, later periods, rejected methods, offline proofs. External reviewer and hosted run still missing |
+| Codex capability | 25 | 24 | 24 | 24 | Source audit, scoped implementation, numerical and UI tests, release scripts. Transcript excerpts only |
+| Model and effort | 20 | 6 | 6 | 14 | Inherited evidence. Precise CR-11 selector, effort and token use unavailable |
+| Engineering | 15 | 13 | 13 | 14 | Predeclared comparisons, calculator verification, missing evidence and private preview. Limits in station data and field safety |
+| Originality and value | 10 | 8 | 8 | 9 | One instrument met both screens. No validated benefit to an actual authority |
+| Total | 100 | 78 | 78 | 89 | Conditional potential is a planning estimate only |
+
+Ready for offline owner review. Public submission and operational deployment on hold. Prioritize genuine configuration evidence when available, eligibility and distribution clearance, public-safe source history and real hosted checks after authorization, an independent timed planning exercise, and prospective field observations with frozen forecasts. An incident or statistically adequate sample cannot be guaranteed before the 4 January target. The 90-point goal is unverified.

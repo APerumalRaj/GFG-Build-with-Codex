@@ -38,3 +38,9 @@ The [pre-score plans and results](V52-RESULTS.md) cover all studies. The compari
 ## CR-10 · 24-hour instrument change
 
 Protocol 669a234, fit 9d61350, consumed scores 43cb293, independent solver check a7c9fdb. For each instrument hold the last value, predict its change from recent level history, or add archived forecast rain. Fixed ridge penalty 10 with training-only scaling and 16–30 pairs per site. Short training history and uncertain sensor stability restrict generalization. Weather lost against no change in 11/12 comparisons. Even the one improvement failed the interval test. No site passed the combined gate. Native units only. No operational or online learner change. The separate checkpoint comparison tests frozen forecasts in memory. No actual street score available. See [review](V53-RESULTS.md).
+
+## CR-11 · V5.4 bounded observation rules
+
+Frozen protocol bae0e8d, selected rules 775cb6c and retired results 9b8d321. Predict each station’s reading 24 hours after 11:00 IST. Compare the unchanged reading, prior level and weather regressions, seven-day median, hourly median and midpoint. Training MAE chose one of four bounded rules per instrument. A later block assessed the choice against no change. The trial uses observed prior levels up to the issue time and never refits during either test block.
+
+Korattur uses seven days. MGR and Padi Kuppam use the last hour. Ambattur, Ganesapuram and Villivakkam retain the latest reading. Overall 11/11 scorable comparisons improve on V5.3 weather. Five improve on no change, five tie and one worsens. Only MGR passes both periods. The worst MGR miss is unchanged against no change. Study status is research only. No production changes. See [complete evidence](V54-RESULTS.md).

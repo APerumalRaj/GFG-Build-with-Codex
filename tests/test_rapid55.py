@@ -58,3 +58,20 @@ class RapidStudy(unittest.TestCase):
         self.assertEqual(r.pick([.1, .1, .1], [True, False, False]), .1)
         self.assertEqual(r.pick([.3, .4], [False, False]), 1.)
         self.assertEqual(r.pick([.1] * 6, [True] + [False] * 5), .1)
+
+    def test_gate_and_missing_flow(self):
+        from scripts.november55 import actions
+        self.assertEqual(actions(True, 24.9, True, 20, 50), (True, False, False))
+        self.assertEqual(actions(True, 25, False, 20, 50), (True, True, False))
+        self.assertEqual(actions(False, 60, True, 80, 50), (False, False, False))
+        self.assertEqual(actions(True, 0, True, None, 50), (True, True, True))
+        self.assertEqual(actions(True, 0, True, 0, 0), (True, False, False))
+
+    def test_unseen_dates_and_history(self):
+        from scripts.november55 import days
+        self.assertFalse(set(days()) & set(r.official_days()))
+        a = r.sample(self.rows, self.t, 0)
+        del self.rows[self.t]
+        b = r.sample(self.rows, self.t, 0)
+        self.assertNotIn('event', b)
+        self.assertEqual(a['x'], b['x'])

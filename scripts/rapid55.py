@@ -232,8 +232,8 @@ def intervals(cases, ps):
     return dict(blocks=len(a), season=result[:, 0].tolist(), dry=result[:, 1].tolist())
 
 
-def summarize(cases, fit, possible):
-    ps = [predict(fit, r) for r in cases]
+def summarize(cases, fit, possible, forecasts=predict):
+    ps = [forecasts(fit, r) for r in cases]
     y = [r['event'] for r in cases]
     values = []
     for j, threshold in enumerate(fit['cutoffs']):
@@ -248,7 +248,7 @@ def summarize(cases, fit, possible):
     mistakes = [r for r, p in zip(cases, ps) if r['event'] and p[-1] < fit['cutoffs'][-1]]
     worst = max(mistakes, key=lambda r: r['diff'], default=None)
     return dict(possible=possible, scores=values, worst=None if not worst else
-                dict(t=worst['t'], site=worst['site'], diff=worst['diff'], p=predict(fit, worst)[-1]))
+                dict(t=worst['t'], site=worst['site'], diff=worst['diff'], p=forecasts(fit, worst)[-1]))
 
 
 def grade(folder, fit):

@@ -911,3 +911,166 @@ test('V5.5 long labels and both tabs fit small screens', async ({ page: p }) => 
     }
   }
 })
+
+async function evidence56(p: Page) {
+  await click(p, 'Field checks')
+  await p.getByRole('button', { name: 'Local evidence', exact: true }).focus()
+  await p.keyboard.press('Enter')
+  await expect(p.locator('.leRain')).toBeVisible()
+}
+test('V5.6 shows the clock reversal and exports only station evidence', async ({ page: p }) => {
+  await evidence56(p)
+  await expect(p.locator('.leStats b')).toHaveText(['23 / 64', '16 / 64', '21 / 64', '22'])
+  await expect(p.locator('.leMethod3')).toContainText('7.68')
+  await shot(p, 'v56-rain')
+  await p.getByLabel('Reporting window').selectOption('alternate')
+  await expect(p.locator('.leStats b')).toHaveText(['6 / 64', '26 / 64', '15 / 64', '22'])
+  const pending = p.waitForEvent('download')
+  await click(p, 'Export rain study')
+  const d = await pending
+  expect(d.suggestedFilename()).toBe('CrisisRoute-V5.6-local.txt')
+  const text = await readFile(await d.path(), 'utf8')
+  expect(text).toContain(WARNING)
+  expect(text).toContain('Local 9 km | 624 | 7.6813')
+  expect(text).toContain('Local 9 km | 624 | 8.0833')
+  expect(text).not.toContain('issue_ms')
+})
+test('V5.6 shows the correct stress case and missing wet days at each gauge', async ({ page: p }) => {
+  await evidence56(p)
+  const trial = JSON.parse(await readFile('data/flow/local56.json', 'utf8'))
+  await p.locator('.leMore summary').click()
+  for (const clock of ['morning', 'alternate']) {
+    await p.getByLabel('Reporting window').selectOption(clock)
+    await p.getByLabel('Study dates').selectOption('2')
+    for (const [j, pt] of trial.points.entries()) {
+      await p.getByRole('combobox', { name: 'Gauge', exact: true }).selectOption(String(j))
+      const site = trial[clock][2].sites[j]
+      const hit = (k: number) => {
+        const r = site.scores[k]
+        return r.hits + r.miss ? r.hits + ' / ' + (r.hits + r.miss) : '—'
+      }
+      await expect(p.locator('.leStats b')).toHaveText([hit(3), hit(0), hit(4), String(site.dates)])
+      await expect(p.locator('.leMore')).toContainText(pt.name)
+      if (!site.dates) await expect(p.locator('.leRain')).toContainText('Detection rates are unavailable')
+    }
+  }
+})
+test('V5.6 distinguishes a shut outlet from an unresolved path', async ({ page: p }) => {
+  await evidence56(p)
+  await click(p, 'Outlet paths')
+  await expect(p.locator('.leSection')).toHaveCount(2)
+  await expect(p.locator('.leSection').last()).toContainText('Recheck placement')
+  await shot(p, 'v56-path')
+  await p.getByRole('slider', { name: 'Outlet availability' }).press('Home')
+  await expect(p.locator('.leRoute strong')).toHaveText('0 L/s')
+  await p.getByLabel('Starting reach').selectOption({ index: 3 })
+  await expect(p.locator('.leRoute strong')).toHaveText('Unknown')
+  await click(p, 'Rain comparison')
+  await click(p, 'Outlet paths')
+  await expect(p.getByRole('slider', { name: 'Outlet availability' })).toHaveValue('70')
+})
+test('V5.6 cross-checks private synthetic sheets, discards stale scores and never writes', async ({ page: p }) => {
+  // Exercise the release itself so a different CSV format or forecast version fails this workflow.
+  test.setTimeout(60000)
+  const key = 'velachery-forecast-book-v1'
+  const input: { name: string; mimeType: string; buffer: Buffer }[] = []
+  let start = 0
+  await p.route('https://api.open-meteo.com/**', (route) => {
+    const time = Array.from({ length: 96 }, (_, i) => new Date(start + i * 3600000).toISOString().slice(0, 16))
+    return route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: {
+        latitude: 12.98,
+        longitude: 80.22,
+        utc_offset_seconds: 19800,
+        hourly_units: { precipitation_gfs_global: 'mm', precipitation_ecmwf_ifs025: 'mm' },
+        hourly: {
+          time,
+          precipitation_gfs_global: time.map(() => 1),
+          precipitation_ecmwf_ifs025: time.map(() => 2),
+        },
+      },
+    })
+  })
+  for (const k of [0, 4]) {
+    start = Date.parse('2025-06-30') + k * 86400000
+    const stamp = start + 86400000 + 36000000
+    await p.clock.setFixedTime(new Date(stamp))
+    await p.reload()
+    await click(p, 'Load tomorrow')
+    await expect(
+      p.getByText(new Date(stamp + 86400000).toISOString().slice(0, 10) + ' IST', { exact: true }),
+    ).toBeVisible()
+    await p.clock.setFixedTime(new Date(stamp + 2 * 86400000))
+    await p.reload()
+    await click(p, 'Forecast log')
+    await p.getByLabel('Field outcome').selectOption(k ? '0' : '1')
+    await p.getByLabel('Evidence ID').fill('SYNTH-VERIFY' + k)
+    await p.getByRole('checkbox').check()
+    await click(p, 'Save verified outcome')
+    await expect(p.getByText('Recorded · locked')).toBeVisible()
+    await click(p, 'Field checks')
+    await click(p, 'Street reports')
+    const sheet = p.waitForEvent('download')
+    await click(p, 'Empty field sheet')
+    const rows = (await readFile(await (await sheet).path(), 'utf8')).trim().split(/\r?\n/)
+    const keys = rows[0].split(','),
+      values = rows[6].split(',')
+    for (const [field, value] of Object.entries({
+      time_ist: '12:00',
+      marker: 'SYNTH',
+      source: 'field',
+      ref: 'OTHER' + k,
+      verified: 'yes',
+      status: k ? 'dry' : 'wet',
+      coverage: 'day',
+      depth_cm: k ? '0' : '15',
+      road: 'unknown',
+    }))
+      values[keys.indexOf(field)] = value
+    rows[6] = values.join(',')
+    input.push({ name: 'fixture' + k + '.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\r\n')) })
+  }
+  const saved = await p.evaluate((k) => localStorage.getItem(k), key)
+  await p.reload()
+  const web: string[] = []
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) web.push(r.url())
+  })
+  await evidence56(p)
+  await click(p, 'Street outcomes')
+  const load = p.locator('.leStreet input[type=file]')
+  await expect(load).toBeDisabled()
+  await p.locator('.leStreet input[type=checkbox]').check()
+  await load.setInputFiles(input)
+  await expect(p.locator('.leOutcome b').first()).toHaveText('2')
+  await expect(p.locator('.leStats b')).toHaveText(['2', '2', '1', '0'])
+  await expect(p.locator('.leOutcome')).not.toContainText('OTHER')
+  await shot(p, 'v56-synthetic')
+  await load.setInputFiles([input[0], input[0]])
+  await expect(p.locator('.leStreet [role=status]')).toContainText('one sheet per date')
+  await expect(p.locator('.leOutcome')).toHaveCount(0)
+  await load.setInputFiles({ ...input[0], buffer: Buffer.alloc(65537) })
+  await expect(p.locator('.leStreet [role=status]')).toContainText('64 KB')
+  await load.setInputFiles(input)
+  await click(p, 'Clear review')
+  await expect(load).toBeDisabled()
+  expect(await p.evaluate((k) => localStorage.getItem(k), key)).toBe(saved)
+  expect(web).toHaveLength(0)
+})
+test('V5.6 all three views including expanded results fit eight viewport widths', async ({ page: p }) => {
+  await evidence56(p)
+  await p.locator('.leMore summary').click()
+  for (const [index, name] of ['Rain comparison', 'Outlet paths', 'Street outcomes'].entries()) {
+    if (index) await click(p, name)
+    if (index === 2) await expect(p.locator('.leStreet')).toContainText('No saved forecasts')
+    for (const width of [320, 375, 530, 710, 820, 960, 1180, 1440]) {
+      await p.setViewportSize({ width, height: 880 })
+      expect(
+        await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        name + ' ' + width,
+      ).toBe(true)
+      if (width === 375) await shot(p, 'v56-phone-' + index)
+    }
+  }
+})

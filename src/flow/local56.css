@@ -1,0 +1,211 @@
+.leNav,
+.leRain .fLine,
+.leSection .fLine,
+.leLegend,
+.leRoute,
+.leChain,
+.leChain span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.flow .leNav {
+  margin: 1px 0;
+}
+.leNav .fCap {
+  margin: 0;
+}
+.leStats,
+.leRain,
+.lePath,
+.leStreet,
+.leMore {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.leLegend,
+.leRow,
+.leLevels,
+.leSection {
+  font-size: 14px;
+}
+.leLegend {
+  justify-content: space-between;
+  margin: 18px 0 8px;
+}
+.leLegend span,
+.leCounts,
+.leLevels > div {
+  color: var(--muted);
+  font-size: 13px;
+}
+.leRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 145px minmax(90px, 1.1fr) minmax(310px, 1fr);
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+}
+.leMeter {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.leMeter b {
+  min-width: 46px;
+  text-align: right;
+}
+.leMeter span {
+  flex: 1;
+  background: #e9eef1;
+  border-radius: 3px;
+  height: 9px;
+}
+.leMeter i {
+  display: block;
+  background: #668397;
+  height: 100%;
+  border-radius: 3px;
+}
+.leMethod3 .leMeter i {
+  background: #087968;
+}
+.leMethod3 strong {
+  color: #006854;
+}
+.leMethod4 .leMeter i {
+  background: #ae722e;
+}
+.leCounts {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.leCounts b,
+.leLevels b {
+  color: var(--navy);
+}
+.leMore h3 {
+  padding-top: 12px;
+}
+.leMore summary {
+  margin-bottom: 9px;
+}
+.flow .lePick {
+  align-items: end;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.flow .lePick input {
+  padding: 0;
+  min-height: 25px;
+  cursor: pointer;
+}
+.lePick .stSlider {
+  width: 100%;
+}
+.leRoute {
+  background: #133649;
+  color: #fff;
+  padding: 18px 22px;
+  border-radius: 12px;
+  justify-content: space-between;
+}
+.leRoute strong {
+  display: block;
+  font:
+    800 28px Manrope,
+    sans-serif;
+  color: #91eed7;
+}
+.flow .leRoute .fCap {
+  color: #d5e6eb;
+}
+.leChain {
+  color: #b7f3e8;
+  font-size: 14px;
+  font-weight: bold;
+}
+.leSection {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.leLevels {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #f3f7f8;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.leLevels b {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.leStreet .stCheck input {
+  flex: none;
+}
+.leStreet input[type='file'] {
+  width: 100%;
+  min-width: 0;
+}
+.leStreet [role='status'] {
+  margin: 14px 0;
+}
+@media (max-width: 850px) {
+  .leRow {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 7px;
+  }
+  .leCounts {
+    grid-column: 1/-1;
+  }
+  .leLevels {
+    grid-template-columns: 1fr;
+  }
+  .leLevels > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .leLevels b {
+    margin-top: 0;
+  }
+  .flow .lePick,
+  .leRain .stFields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .leRow {
+    grid-template-columns: 1fr;
+  }
+  .leMeter {
+    order: 1;
+  }
+  .leLegend {
+    gap: 2px;
+  }
+  .leLegend span {
+    width: 100%;
+  }
+  .leCounts {
+    font-size: 12px;
+  }
+  .leStats b {
+    font-size: 21px;
+  }
+  .leChain,
+  .leChain span {
+    gap: 5px;
+  }
+}

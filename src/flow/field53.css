@@ -1,10 +1,7 @@
 .stLab .stTabs {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 @media (max-width: 900px) {
-  .stLab .stTabs button:last-child {
-    grid-column: 1 / -1;
-  }
   .stLab .stTabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

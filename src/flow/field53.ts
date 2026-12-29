@@ -293,7 +293,7 @@ export function auditReports(rows: Report[], log: Log | null, now: number) {
   return { results, context, base: metrics(base, truth), learned: metrics(learned, truth) }
 }
 export type Audit = ReturnType<typeof auditReports>
-export function auditFile(text: string, log: Log | null, now: number) {
+export function parseSheet(text: string) {
   if (text.length > 65536) throw Error('Use a single CSV up to 64 KB.')
   const [first, ...body] = text
     .replace(/^\uFEFF/, '')
@@ -316,7 +316,10 @@ export function auditFile(text: string, log: Log | null, now: number) {
       throw Error('Only plain text, unquoted values and decimal numbers are supported.')
     return Object.fromEntries(fields.map((k, j) => [k, values[j]])) as Report
   })
-  return auditReports(rows, log, now)
+  return rows
+}
+export function auditFile(text: string, log: Log | null, now: number) {
+  return auditReports(parseSheet(text), log, now)
 }
 export function fieldSummary(a: Audit) {
   const show = (name: string, v: Audit['base']) =>

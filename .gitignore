@@ -22,3 +22,7 @@ playwright-report/
 *.tsbuildinfo
 
 /verification/
+
+# Hosting metadata and private Git/history exports are never public payloads.
+/.openai/
+*.bundle

@@ -103,3 +103,11 @@ Node 24.24.0, Python 3.12.16, NumPy 2.3.5 for the reference and Chromium 143.0.7
 For the packaged revision use release.json, release-check.log, clean.log, reproduce.log, bundle.log, privacy.log and release-files.sha256. The clean retry of the same material checks reproducibility only. No hosted CI result or independent reviewer.
 
 **Packaging correction.** The initial clean build found a stale source-credit template. clean-before-notice.log retains the failure. The added offline validator refused the old file and accepted the rebuilt 2,698,129-byte HTML with all five data credits. notice-diff.log confirms that the 1,478 additional bytes are exactly the new source notice text. No app behavior or test code changed. See stale-credits.log and notice-rebuild.log. The extracted package check includes a repeat of the five V5.8 workflows and the prior simulated forecast workflow on the final HTML.
+
+## CR-16 · Public history reconciliation · 30 December 2026 IST
+
+Verified reconstruction b40b4285a3f5232aa1d2f8ec9647aa11196eafaf from the original 804724d V5.8 bundle. The private original and two existing remote starter commits are retained. The one-to-one [history mapping](GIT-HISTORY.md) verifies the original dates, messages and source trees, excluding only historical hosting metadata. The existing source and product inputs did not change.
+
+A fresh local package install and full regression ran from 00:10:56 to 00:17:43 IST. Node 24.24.0, Python 3.12.16, Chromium 143.0.7499.0. Results: 70 Python, 190 TypeScript, 70 browser tests passed, 39 pinned data identities verified, prior replay and accuracy gates passed. Offline validator verified all five data-credit notices. SHA-256 **8a360a7c482dd7ac2e0d7ef7d431078f9b3f412c1cd558799f542d6d3bb62ca6**, 2,698,129 bytes, byte-identical to saved V5.8. The final source-only documentation changes leave the tested application and data untouched. The [exact selected local output](check-runs/CR16-LOCAL.md) and [selected previous run output](check-runs/HISTORICAL-EXCERPTS.md) retain actual verified evidence; raw logs and transcripts are private.
+
+Hosted CI must be checked against the exact published revision. See the GitHub Actions page for live status. No hosted success is claimed by these local results.

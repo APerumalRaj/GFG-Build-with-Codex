@@ -4,6 +4,10 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
+## Competition repository navigation
+
+Review the [judge guide](docs/evidence/JUDGE-GUIDE.md), [lifecycle evidence index](docs/evidence/INDEX.md), [history cross-reference](docs/evidence/GIT-HISTORY.md), [publication scope and data limitations](docs/evidence/PUBLICATION-SCOPE.md) and [internal rubric scorecard](docs/evidence/SCORECARD.md). Original commit identifiers in older reports map to reconstructed public revisions. The private Codex evidence supplement and owner forecast service are not published here. Check the latest actual GitHub Actions result before claiming remote validation.
+
 ## Run V5.8
 
 Open CrisisRoute-V5.8.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
@@ -20,7 +24,7 @@ Open dist/index.html after building, or use the development URL. Install Chromiu
 
 Open **Field checks → Pilot review**. In **Tharamani rain**, inspect August–September and the two missed high readings. Change the cost of a miss from four to six and check the difference between model detection and workload. No setting changes past forecasts. In **Drain survey**, choose the first three endpoints, zoom and export the survey worksheet. All assumptions together still leave 185 drawn segments unresolved. In **Planner records**, check a practice file saved in **Timed review → Planning trial**. It should be excluded from any human comparison.
 
-See [the findings](docs/V58-RESULTS.md), [study design](docs/V58-PROTOCOL.md), [reproduction steps](docs/V58-REVIEW.md) and [pilot procedure](docs/REVIEWER-TRIAL.md). All three rainfall periods failed the acceptance criteria. Only aggregate comparisons are embedded. Keep this candidate private pending review of source terms and owner authorization. Leave private records, survey notes and trial files outside Git.
+See [the findings](docs/V58-RESULTS.md), [study design](docs/V58-PROTOCOL.md), [reproduction steps](docs/V58-REVIEW.md) and [pilot procedure](docs/REVIEWER-TRIAL.md). All three rainfall periods failed the acceptance criteria. Only aggregate comparisons are embedded. The owner authorized public-safe source and research evidence on 30 December. Source-data rights restrictions and private record boundaries remain. See the publication scope and leave private records, survey notes and trial files outside Git.
 
 ## V5.7 · Timed review
 

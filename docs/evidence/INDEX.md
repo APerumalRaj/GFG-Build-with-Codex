@@ -143,3 +143,16 @@ All following times are IST on 29 December 2026. These are developer checks. Eac
 The evidence supplement is private and separate from the portable source. Never use a browser fixture as a volunteer or street outcome. Earlier supplements remain separate.
 
 CR15-R · Ship and Automate. The first clean byte comparison at a139d3a exposed an out-of-date attribution template. Keep clean-before-notice.log, notice-diff.log, stale-credits.log and notice-rebuild.log. The replacement checks the current data notices as part of offline validation. release.json and clean.log refer to the replacement only.
+
+## CR-16 · 30 December 2026 IST · Repository synchronization
+
+| Record | Stage / rubric | Evidence | Scope |
+|---|---|---|---|
+| CR16-A | Understand, Plan, Review / lifecycle, engineering | PUBLICATION-SCOPE.md, owner request, complete history audit, existing starter ancestry | Public-safe code and derived research only. Original archives remain private |
+| CR16-G | Ship, Automate / Codex, engineering | GIT-HISTORY.md, one-to-one reconstruction and preserved timestamps/messages | Reconstructed commit IDs differ; no historical public push claim |
+| CR16-D | Document / lifecycle | JUDGE-GUIDE.md, README, appended AGENTS.md and ignore rules, preserved playbook | Eligibility and actual model/effort still unverified |
+| CR16-T | Test / engineering | Recorded validation in the synchronization check entry; prior V5.8 artifact hashes and full tests preserved | Local runs distinct from remote CI; no real-world prediction claim |
+
+The original private artifact and bundle remain unchanged. Only public-safe evidence and source are part of the reconciliation. Report exact remote head and CI outcome only when observed.
+
+Actual selected command output is now public-safe in [historical test excerpts](check-runs/HISTORICAL-EXCERPTS.md) and [CR-16 local regression](check-runs/CR16-LOCAL.md). The original complete logs remain separate. The reconstructed V5.8 app passed all 330 software checks and rebuilt the saved offline HTML byte for byte.

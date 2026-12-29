@@ -46,7 +46,15 @@ describe('V5.8 network survey', () => {
     expect(end.upstream.size).toBeGreaterThan(1)
     expect(end.trail.at(-1)?.to).toBe(end.id)
     const text = networkReview(lines, [end])
-    for (const t of [WARNING, end.id, '185', 'No verified connection added']) expect(text).toContain(t)
+    for (const t of [
+      WARNING,
+      end.id,
+      '185',
+      'Approx. lat, lon',
+      'Site reference ____',
+      'No verified connection added',
+    ])
+      expect(text).toContain(t)
     for (let i = 1; i < end.trail.length; i++) expect(end.trail[i - 1].to).toBe(end.trail[i].from)
   })
 })

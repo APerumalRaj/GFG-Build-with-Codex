@@ -1,9 +1,20 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
+import { Pilot58 } from './Pilot58'
 import { Timed } from './Timed'
 import { LocalEvidence } from './LocalEvidence'
 import { Rapid } from './Rapid'
 import { NextDay } from './NextDay'
-import { Download, Activity, ClipboardCheck, Waves, ChartSpline, TrendingUp, MapPinned, Timer } from 'lucide-react'
+import {
+  Download,
+  Activity,
+  ClipboardCheck,
+  Waves,
+  ChartSpline,
+  TrendingUp,
+  MapPinned,
+  Timer,
+  ClipboardList,
+} from 'lucide-react'
 import { accessDifference, areas, fmt, type Assessment, type Setup } from './core'
 import { coords, points, W, H, geo } from '../pilot/model'
 import { edges } from '../pilot/analysis'
@@ -713,6 +724,7 @@ const tabs = [
   ['Rapid rises', TrendingUp],
   ['Local evidence', MapPinned],
   ['Timed review', Timer],
+  ['Pilot review', ClipboardList],
 ] as const
 export function FieldChecks({ s, r, log }: { s: Setup; r: Assessment; log: Log | null }) {
   const [tab, set] = useState(0)
@@ -742,8 +754,10 @@ export function FieldChecks({ s, r, log }: { s: Setup; r: Assessment; log: Log |
         <Rapid />
       ) : tab === 5 ? (
         <LocalEvidence setup={s} book={log} />
-      ) : (
+      ) : tab === 6 ? (
         <Timed />
+      ) : (
+        <Pilot58 />
       )}
     </div>
   )

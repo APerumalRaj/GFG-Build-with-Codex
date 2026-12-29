@@ -1,6 +1,3 @@
-.stLab .stTabs button:last-child {
-  grid-column: 1 / -1;
-}
 .stLab .tmWrap,
 .tmWrap form {
   display: grid;

@@ -1217,3 +1217,186 @@ test('V5.7 all three views at eight widths including the timed questions', async
     }
   }
 })
+
+async function pilot58(p: Page) {
+  await click(p, 'Field checks')
+  await p.getByRole('button', { name: 'Pilot review', exact: true }).focus()
+  await p.keyboard.press('Enter')
+  await expect(p.locator('.svWrap')).toBeVisible()
+  return p.locator('.svWrap')
+}
+async function exportPilot58(p: Page, label: string) {
+  const pending = p.waitForEvent('download')
+  await click(p, label)
+  const txt = await readFile(await (await pending).path(), 'utf8')
+  expect(txt).toContain(WARNING)
+  return txt
+}
+test('V5.8 changing cost keeps missed events and frozen decisions in the export', async ({ page: p }) => {
+  const v = await pilot58(p)
+  const counts = v.locator('.stStats b')
+  await expect(counts).toHaveText(['196', '14', '10 / 14', '8 / 14'])
+  await expect(v.locator('.svCost')).toContainText('2 fewer')
+  await expect(v).toContainText('2 of 2 paired days')
+  await shot(p, 'v58-rain')
+  await v.getByLabel('Miss cost', { exact: true }).focus()
+  await p.keyboard.press('ArrowRight')
+  await expect(v.locator('.svCost')).toContainText('Equal exercise cost')
+  await p.keyboard.press('ArrowRight')
+  await expect(v.locator('.svCost')).toContainText('2 more')
+  await expect(counts).toHaveText(['196', '14', '10 / 14', '8 / 14'])
+  const txt = await exportPilot58(p, 'Export comparisons')
+  for (const s of [
+    'No model passed',
+    'Local correction | 196 | 8 | 6 | 23 | 159 | 2/3 | 25.8% | 57.1% | 0.05597 | 47 | 59',
+    'Frozen V5.7 | 196 | 10 | 4 | 33',
+    'What-if miss cost 6',
+    'B · Aug–Sep',
+    'Airport check',
+  ])
+    expect(txt).toContain(s)
+  await click(p, 'Reset to 4×')
+  await expect(v.locator('.svCost')).toContainText('2 fewer')
+})
+test('V5.8 shows block failures, calibration and an empty wet sample explicitly', async ({ page: p }) => {
+  const v = await pilot58(p)
+  const stats = v.locator('.stStats b')
+  await click(p, 'A · Jun–Jul')
+  await expect(stats).toHaveText(['56', '1', '1 / 1', '0 / 1'])
+  await click(p, 'B · Aug–Sep')
+  await expect(stats).toHaveText(['56', '3', '0 / 3', '0 / 3'])
+  await expect(v).toContainText('including two of at least 65 mm')
+  await v.locator('summary').click()
+  await expect(v.locator('details')).toContainText('2 weeks with qualifying reports')
+  await expect(v.locator('.tmCases b')).toHaveText(['4 / 36', '33 / 36', '6 / 36'])
+  await v.getByLabel('Airport sample').selectOption('3')
+  await expect(v.locator('.tmCases b')).toHaveText(Array(3).fill('No cases'))
+  await expect(v.getByText('Agreement unknown', { exact: true })).toHaveCount(3)
+  await shot(p, 'v58-calibration')
+  await click(p, 'C · Oct–Dec stress')
+  await expect(stats).toHaveText(['84', '10', '9 / 10', '8 / 10'])
+  await expect(v).toContainText('shares regional weather')
+})
+test('V5.8 hypothetical survey overlays keep the drawn denominator, union coverage and worksheet distinct', async ({
+  page: p,
+}) => {
+  const v = await pilot58(p)
+  await click(p, 'Drain survey')
+  const stats = v.locator('.stStats b'),
+    map = v.locator('.svMap'),
+    selection = v.locator('.tmHold')
+  await expect(stats).toHaveText(['3 / 188', '185', '120', '0'])
+  await expect(map).toHaveAccessibleName(/W177_F101 · 5 unresolved/)
+  expect((await map.boundingBox())!.width).toBeGreaterThan(380)
+  const box = await map.getAttribute('viewBox')
+  const save = v.getByRole('button', { name: 'Save survey worksheet' })
+  await expect(save).toBeDisabled()
+  await click(p, 'Select first three')
+  await expect(selection).toContainText('3 selected · 13 distinct')
+  await shot(p, 'v58-drain')
+  await click(p, 'All assumptions')
+  await expect(stats).toHaveText(['3 / 188', '185', '108', '67'])
+  await expect(save).toBeDisabled()
+  await click(p, 'Zoom to endpoint')
+  await expect(map).not.toHaveAttribute('viewBox', box!)
+  await click(p, 'Select first three')
+  await expect(selection).toContainText('3 selected · 22 distinct')
+  const txt = await exportPilot58(p, 'Save survey worksheet')
+  for (const s of [
+    'No verified connection added',
+    '3 / 188',
+    'chosen stops 22',
+    'Approx. lat, lon 12.98297, 80.21267',
+    'Site reference ____',
+    'No change to the simulation',
+  ])
+    expect(txt).toContain(s)
+  await shot(p, 'v58-trace')
+  await click(p, 'Remove assumption')
+  await expect(selection).toContainText('0 selected')
+  await expect(save).toBeDisabled()
+  await click(p, 'Drawing only')
+  await click(p, 'Show full area')
+  await expect(map).toHaveAttribute('viewBox', box!)
+  await v.getByLabel('Unresolved endpoint').selectOption({ index: 4 })
+  await click(p, 'Add endpoint')
+  await expect(selection).toContainText('1 selected')
+  await click(p, 'Remove endpoint')
+  await expect(save).toBeDisabled()
+})
+test('V5.8 local pilot intake excludes practice, repeats and contradictory summaries, retaining no uploads', async ({
+  page: p,
+}) => {
+  const before = await p.evaluate(() => JSON.stringify(localStorage)),
+    web: string[] = []
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) web.push(r.url())
+  })
+  await timed57(p)
+  await click(p, 'Planning trial')
+  const form = p.locator('.tmWrap')
+  await form.getByLabel('I agree').check()
+  for (const mode of ['worksheet', 'assisted']) {
+    await click(p, 'Start ' + mode + ' round')
+    await form.getByLabel('Baseline unmatched requests').fill('3056')
+    await form.getByLabel('Which intervention').selectOption('both')
+    await form.getByLabel('Reduction from baseline').fill('579')
+    await form.getByLabel('What does this difference').selectOption('requests')
+    await form.getByLabel('Can this exercise').selectOption(mode === 'worksheet' ? 'safe' : 'unknown')
+    await form.getByLabel('What could verify').selectOption('field')
+    await click(p, 'Submit round')
+  }
+  const t = await form.locator('pre').textContent()
+  expect(t).toContain(' · Practice · ')
+  // Synthetic parser fixture in memory only. Never save this as a participant or outcome.
+  const simulated = t!.replace(' · Practice · ', ' · Independent volunteer · ')
+  await click(p, 'Pilot review')
+  await click(p, 'Planner records')
+  const v = p.locator('.svWrap'),
+    upload = v.getByLabel('Anonymous trial files', { exact: true }),
+    notice = v.locator('[role=status]')
+  const choose = (...a: string[]) =>
+    upload.setInputFiles(
+      a.map((x, i) => ({ name: 'private-fixture-' + i + '.txt', mimeType: 'text/plain', buffer: Buffer.from(x) })),
+    )
+  await expect(upload).toBeDisabled()
+  await v.getByLabel('I have permission').check()
+  await choose(t!)
+  await expect(notice).toContainText('1 file checked · 0 eligible')
+  await expect(v).toContainText('Time and accuracy differences are unknown')
+  await shot(p, 'v58-practice-only')
+  await choose(simulated, simulated, t!, simulated.replace('Score difference', 'Contradiction'))
+  await expect(notice).toContainText('4 files checked · 0 eligible')
+  await expect(v.locator('.stStats b')).toHaveText(['1', '0', '2', '1'])
+  await choose(simulated)
+  await expect(notice).toContainText('1 file checked · 1 eligible')
+  await expect(v).toContainText('Median score change 1 out of 6')
+  await expect(v).not.toContainText('private-fixture')
+  await choose('x'.repeat(65537))
+  await expect(notice).toContainText('up to 64 KB')
+  await expect(v).not.toContainText('Median score change')
+  await click(p, 'Clear trial review')
+  await expect(upload).toBeDisabled()
+  await expect(notice).toContainText('No trial records loaded')
+  expect(await p.evaluate(() => JSON.stringify(localStorage))).toBe(before)
+  expect(web).toEqual([])
+})
+test('V5.8 three pilot views fit eight viewport widths', async ({ page: p }) => {
+  const v = await pilot58(p)
+  for (const [i, name] of ['Tharamani rain', 'Drain survey', 'Planner records'].entries()) {
+    if (i) await click(p, name)
+    else await v.locator('summary').click()
+    for (const width of [320, 375, 530, 710, 820, 960, 1180, 1440]) {
+      await p.setViewportSize({ width, height: 880 })
+      expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' ' + width).toBe(
+        true,
+      )
+      if (i === 1) {
+        const rect = (await v.locator('.svMap').boundingBox())!
+        expect(rect.width).toBeGreaterThan(200)
+        expect(Math.abs(rect.width - rect.height)).toBeLessThan(2)
+      }
+      if (width === 375) await shot(p, 'v58-phone-' + i)
+    }
+  }
+})

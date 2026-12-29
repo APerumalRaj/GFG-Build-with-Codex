@@ -1,5 +1,6 @@
 import { networks } from './drainage'
 import { grade, questions, trialReport, type pilot, type Round } from './timed57'
+import { coords } from '../pilot/model'
 import { WARNING } from '../engine'
 import check from '../../data/flow/links58.json'
 
@@ -81,10 +82,13 @@ export function networkReview(g: ReturnType<typeof survey58>, ends: End[]) {
     ...ends.map(
       (e) =>
         e.id +
+        ' · Approx. lat, lon ' +
+        coords(e.trail.at(-1)!.path.at(-1)! as [number, number]) +
         ' · ' +
         e.upstream.size +
         ' upstream. One chain ' +
-        e.trail.map((l) => l.name + (l.kind === 'survey' ? '' : ' [assumed]')).join(' | '),
+        e.trail.map((l) => l.name + (l.kind === 'survey' ? '' : ' [assumed]')).join(' | ') +
+        '\n  Site reference ____   IST ____   Direction / blockage ____   Elevation datum ____   Discharge ____',
     ),
     'Record separate references for marker, elevations, obstruction and outlet time. No change to the simulation.',
   ].join('\n')

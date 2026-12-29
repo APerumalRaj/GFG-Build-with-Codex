@@ -1,0 +1,342 @@
+{
+  "total": 188,
+  "documented": 3,
+  "hypothetical": 3,
+  "checks": [
+    {
+      "name": "W177_F104->W177_F103",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F107->W177_F106",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F108->W177_F107",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F116->W177_F115",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F116->W177_F117",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F118->W177_F117",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F122->W177_F123",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F125->W177_F124",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F135->W177_F134",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F138->W177_F137",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F155->W177_F156",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F31->W177_F32",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F4->W177_F75",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F40->W177_F10",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F41->W177_F10",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F44->W177_F45",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F62->W177_F63",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W177_F75->W177_F76",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_E10->W178_E11",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_E14->W178_E15",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_E16->W178_E15",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_E4->W178_E3",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_E5->W178_E4",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_E6->W178_E5",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_E9->W178_E10",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_F6->W178_F5",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_H14->W178_H13",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_H15->W178_H14",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_H17->W178_H16",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_H17->W178_H18",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_H19->W178_H18",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_J3->W178_J2",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W178_K10->W178_K5",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_A22->W179_A28",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_A25->W179_A24",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_A47->W179_A48",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_A52->W179_A54",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C100->W179_C99",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C101->W180_K4",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C113->W180_K1",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C14->W179_C15",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C18->W179_C17",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C22->W179_C21",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C26->W179_C25",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C28->W179_C27",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C30->W179_C29",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C33->W179_C34",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C4->W179_C5",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C40->W179_C39",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C43->W179_C42",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C45->W179_C44",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C48->W179_C49",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C53->W179_C54",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C57->W179_C56",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C57->W179_C58",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C58->W179_C59",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C59->W179_C60",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C61->W179_C62",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C65->W179_C66",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C66->W179_C67",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C76->W179_C75",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C79->W179_C80",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C85->W179_C86",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C90->W179_C91",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W179_C98->W179_C97",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W180_K2->W180_K1",
+      "alone": 0,
+      "dependent": 0
+    },
+    {
+      "name": "W180_K4->W179_C5",
+      "alone": 0,
+      "dependent": 0
+    }
+  ]
+}

@@ -1,0 +1,1511 @@
+{
+  "paths": {
+    "W178_F5->W178_F3": [
+      "W178_F3"
+    ],
+    "W178_F5->W178_F2": [
+      "W178_F1"
+    ],
+    "W178_F2->W178_F1": [
+      "W178_F1"
+    ]
+  },
+  "count": 188,
+  "refs": {
+    "W177_E3": {
+      "road": 4.726,
+      "bed": 3.79,
+      "identified": true
+    },
+    "W177_E4": {
+      "road": 4.834,
+      "bed": 3.736,
+      "identified": true
+    },
+    "W177_E5": {
+      "road": 4.869,
+      "bed": 3.906,
+      "identified": true
+    },
+    "W177_E6": {
+      "road": 4.902,
+      "bed": 3.922,
+      "identified": true
+    },
+    "W177_E7": {
+      "road": 4.897,
+      "bed": 3.896,
+      "identified": true
+    },
+    "W177_E8": {
+      "road": 4.826,
+      "bed": 3.896,
+      "identified": true
+    },
+    "W177_E9": {
+      "road": 4.834,
+      "bed": 3.969,
+      "identified": true
+    },
+    "W177_F1": {
+      "road": 2.7,
+      "bed": 1.965,
+      "identified": false
+    },
+    "W177_F10": {
+      "road": 3.695,
+      "bed": 2.744,
+      "identified": true
+    },
+    "W177_F100": {
+      "road": 3.749,
+      "bed": 2.543,
+      "identified": true
+    },
+    "W177_F101": {
+      "road": 3.384,
+      "bed": 2.35,
+      "identified": true
+    },
+    "W177_F102": {
+      "road": 3.544,
+      "bed": 2.452,
+      "identified": true
+    },
+    "W177_F103": {
+      "road": 3.761,
+      "bed": 2.656,
+      "identified": true
+    },
+    "W177_F104": {
+      "road": 3.911,
+      "bed": 2.853,
+      "identified": true
+    },
+    "W177_F105": {
+      "road": 4.178,
+      "bed": 3.315,
+      "identified": true
+    },
+    "W177_F106": {
+      "road": 4.407,
+      "bed": 3.086,
+      "identified": true
+    },
+    "W177_F107": {
+      "road": 4.123,
+      "bed": 3.222,
+      "identified": true
+    },
+    "W177_F108": {
+      "road": 4.186,
+      "bed": 3.36,
+      "identified": true
+    },
+    "W177_F109": {
+      "road": 4.14,
+      "bed": 3.217,
+      "identified": true
+    },
+    "W177_F11": {
+      "road": 3.761,
+      "bed": 2.27,
+      "identified": true
+    },
+    "W177_F110": {
+      "road": 4.111,
+      "bed": 3.333,
+      "identified": true
+    },
+    "W177_F111": {
+      "road": 4.225,
+      "bed": 3.312,
+      "identified": true
+    },
+    "W177_F112": {
+      "road": 4.081,
+      "bed": 3.24,
+      "identified": true
+    },
+    "W177_F114": {
+      "road": 4.349,
+      "bed": 3.292,
+      "identified": true
+    },
+    "W177_F115": {
+      "road": 4.648,
+      "bed": 3.815,
+      "identified": true
+    },
+    "W177_F116": {
+      "road": 5.107,
+      "bed": 4.252,
+      "identified": true
+    },
+    "W177_F117": {
+      "road": 4.382,
+      "bed": 3.462,
+      "identified": true
+    },
+    "W177_F118": {
+      "road": 4.23,
+      "bed": 3.523,
+      "identified": true
+    },
+    "W177_F119": {
+      "road": 4.272,
+      "bed": 3.32,
+      "identified": true
+    },
+    "W177_F12": {
+      "road": 4.953,
+      "bed": 3.07,
+      "identified": true
+    },
+    "W177_F123": {
+      "road": 4.066,
+      "bed": 3.058,
+      "identified": true
+    },
+    "W177_F124": {
+      "road": 4.031,
+      "bed": 2.908,
+      "identified": true
+    },
+    "W177_F125": {
+      "road": 3.993,
+      "bed": 3.093,
+      "identified": true
+    },
+    "W177_F126": {
+      "road": 4.017,
+      "bed": 3.102,
+      "identified": true
+    },
+    "W177_F127": {
+      "road": 4.009,
+      "bed": 3.116,
+      "identified": true
+    },
+    "W177_F128": {
+      "road": 3.897,
+      "bed": 3.084,
+      "identified": true
+    },
+    "W177_F129": {
+      "road": 3.861,
+      "bed": 2.936,
+      "identified": true
+    },
+    "W177_F13": {
+      "road": 4.443,
+      "bed": 3.383,
+      "identified": true
+    },
+    "W177_F134": {
+      "road": 3.685,
+      "bed": 2.602,
+      "identified": true
+    },
+    "W177_F135": {
+      "road": 3.719,
+      "bed": 2.781,
+      "identified": true
+    },
+    "W177_F136": {
+      "road": 3.893,
+      "bed": 2.902,
+      "identified": true
+    },
+    "W177_F138": {
+      "road": 4.017,
+      "bed": 3.033,
+      "identified": true
+    },
+    "W177_F139": {
+      "road": 4.096,
+      "bed": 3.139,
+      "identified": true
+    },
+    "W177_F14": {
+      "road": 4.877,
+      "bed": 3.867,
+      "identified": true
+    },
+    "W177_F140": {
+      "road": 4.186,
+      "bed": 3.773,
+      "identified": true
+    },
+    "W177_F141": {
+      "road": 4.541,
+      "bed": 3.708,
+      "identified": true
+    },
+    "W177_F142": {
+      "road": 4.566,
+      "bed": 3.613,
+      "identified": true
+    },
+    "W177_F143": {
+      "road": 4.642,
+      "bed": 3.7,
+      "identified": true
+    },
+    "W177_F146": {
+      "road": 3.635,
+      "bed": 2.745,
+      "identified": true
+    },
+    "W177_F147": {
+      "road": 4.114,
+      "bed": 3.122,
+      "identified": true
+    },
+    "W177_F15": {
+      "road": 4.881,
+      "bed": 4.025,
+      "identified": true
+    },
+    "W177_F152": {
+      "road": 3.726,
+      "bed": 3.002,
+      "identified": true
+    },
+    "W177_F153": {
+      "road": 3.92,
+      "bed": 3.234,
+      "identified": true
+    },
+    "W177_F154": {
+      "road": 3.942,
+      "bed": 3.173,
+      "identified": true
+    },
+    "W177_F160": {
+      "road": 3.839,
+      "bed": 3.064,
+      "identified": true
+    },
+    "W177_F161": {
+      "road": 3.834,
+      "bed": 3.032,
+      "identified": true
+    },
+    "W177_F162": {
+      "road": 3.41,
+      "bed": 2.439,
+      "identified": true
+    },
+    "W177_F163": {
+      "road": 3.489,
+      "bed": 2.697,
+      "identified": true
+    },
+    "W177_F164": {
+      "road": 3.658,
+      "bed": 2.738,
+      "identified": true
+    },
+    "W177_F165": {
+      "road": 3.965,
+      "bed": 3.014,
+      "identified": true
+    },
+    "W177_F19": {
+      "road": 3.627,
+      "bed": 2.829,
+      "identified": true
+    },
+    "W177_F20": {
+      "road": 3.504,
+      "bed": 2.815,
+      "identified": true
+    },
+    "W177_F21": {
+      "road": 3.716,
+      "bed": 2.922,
+      "identified": true
+    },
+    "W177_F22": {
+      "road": 3.85,
+      "bed": 3.035,
+      "identified": true
+    },
+    "W177_F23": {
+      "road": 3.791,
+      "bed": 2.945,
+      "identified": true
+    },
+    "W177_F25": {
+      "road": 3.73,
+      "bed": 3.012,
+      "identified": true
+    },
+    "W177_F26": {
+      "road": 3.77,
+      "bed": 2.997,
+      "identified": true
+    },
+    "W177_F27": {
+      "road": 3.607,
+      "bed": 2.955,
+      "identified": true
+    },
+    "W177_F28": {
+      "road": 3.696,
+      "bed": 2.845,
+      "identified": true
+    },
+    "W177_F30": {
+      "road": 3.769,
+      "bed": 2.771,
+      "identified": true
+    },
+    "W177_F31": {
+      "road": 3.633,
+      "bed": 2.754,
+      "identified": true
+    },
+    "W177_F32": {
+      "road": 3.61,
+      "bed": 2.742,
+      "identified": true
+    },
+    "W177_F33": {
+      "road": 3.829,
+      "bed": 3.102,
+      "identified": true
+    },
+    "W177_F34": {
+      "road": 3.754,
+      "bed": 2.951,
+      "identified": true
+    },
+    "W177_F35": {
+      "road": 4.063,
+      "bed": 2.998,
+      "identified": true
+    },
+    "W177_F36": {
+      "road": 3.801,
+      "bed": 2.838,
+      "identified": true
+    },
+    "W177_F37": {
+      "road": 3.88,
+      "bed": 2.886,
+      "identified": true
+    },
+    "W177_F39": {
+      "road": 3.764,
+      "bed": 3.002,
+      "identified": true
+    },
+    "W177_F40": {
+      "road": 3.737,
+      "bed": 2.784,
+      "identified": true
+    },
+    "W177_F41": {
+      "road": 3.864,
+      "bed": 2.87,
+      "identified": false
+    },
+    "W177_F45": {
+      "road": 4.095,
+      "bed": 3.226,
+      "identified": true
+    },
+    "W177_F46": {
+      "road": 4.229,
+      "bed": 3.139,
+      "identified": true
+    },
+    "W177_F47": {
+      "road": 4.07,
+      "bed": 2.973,
+      "identified": true
+    },
+    "W177_F5": {
+      "road": 4.723,
+      "bed": 3.775,
+      "identified": true
+    },
+    "W177_F50": {
+      "road": 4.49,
+      "bed": 3.847,
+      "identified": true
+    },
+    "W177_F51": {
+      "road": 4.735,
+      "bed": 3.803,
+      "identified": true
+    },
+    "W177_F52": {
+      "road": 4.435,
+      "bed": 4.001,
+      "identified": true
+    },
+    "W177_F53": {
+      "road": 4.511,
+      "bed": 4.153,
+      "identified": true
+    },
+    "W177_F54": {
+      "road": 4.684,
+      "bed": 4.15,
+      "identified": true
+    },
+    "W177_F55": {
+      "road": 4.641,
+      "bed": 3.691,
+      "identified": true
+    },
+    "W177_F56": {
+      "road": 4.589,
+      "bed": 4.058,
+      "identified": true
+    },
+    "W177_F57": {
+      "road": 4.667,
+      "bed": 4.297,
+      "identified": true
+    },
+    "W177_F58": {
+      "road": 4.685,
+      "bed": 4.266,
+      "identified": true
+    },
+    "W177_F59": {
+      "road": 4.637,
+      "bed": 4.365,
+      "identified": true
+    },
+    "W177_F6": {
+      "road": 3.086,
+      "bed": 2.052,
+      "identified": true
+    },
+    "W177_F60": {
+      "road": 4.716,
+      "bed": 4.166,
+      "identified": true
+    },
+    "W177_F61": {
+      "road": 4.716,
+      "bed": 4.214,
+      "identified": true
+    },
+    "W177_F62": {
+      "road": 4.727,
+      "bed": 4.367,
+      "identified": true
+    },
+    "W177_F63": {
+      "road": 3.791,
+      "bed": 3.068,
+      "identified": true
+    },
+    "W177_F64": {
+      "road": 3.866,
+      "bed": 2.912,
+      "identified": true
+    },
+    "W177_F65": {
+      "road": 3.844,
+      "bed": 2.952,
+      "identified": true
+    },
+    "W177_F66": {
+      "road": 4.005,
+      "bed": 3.107,
+      "identified": true
+    },
+    "W177_F67": {
+      "road": 4.057,
+      "bed": 3.113,
+      "identified": true
+    },
+    "W177_F68": {
+      "road": 3.848,
+      "bed": 3.08,
+      "identified": true
+    },
+    "W177_F69": {
+      "road": 3.963,
+      "bed": 3.142,
+      "identified": true
+    },
+    "W177_F7": {
+      "road": 3.029,
+      "bed": 1.878,
+      "identified": true
+    },
+    "W177_F70": {
+      "road": 4.22,
+      "bed": 3.401,
+      "identified": false
+    },
+    "W177_F72": {
+      "road": 3.64,
+      "bed": 2.789,
+      "identified": true
+    },
+    "W177_F73": {
+      "road": 3.664,
+      "bed": 2.681,
+      "identified": true
+    },
+    "W177_F74": {
+      "road": 3.848,
+      "bed": 2.837,
+      "identified": true
+    },
+    "W177_F75": {
+      "road": 2.904,
+      "bed": 1.838,
+      "identified": true
+    },
+    "W177_F77": {
+      "road": 2.867,
+      "bed": 1.267,
+      "identified": true
+    },
+    "W177_F78": {
+      "road": 2.95,
+      "bed": 2.019,
+      "identified": true
+    },
+    "W177_F8": {
+      "road": 3.248,
+      "bed": 2.218,
+      "identified": true
+    },
+    "W177_F80": {
+      "road": 3.156,
+      "bed": 1.992,
+      "identified": true
+    },
+    "W177_F81": {
+      "road": 3.214,
+      "bed": 2.236,
+      "identified": true
+    },
+    "W177_F82": {
+      "road": 3.282,
+      "bed": 2.322,
+      "identified": true
+    },
+    "W177_F83": {
+      "road": 3.369,
+      "bed": 2.413,
+      "identified": true
+    },
+    "W177_F84": {
+      "road": 3.442,
+      "bed": 2.216,
+      "identified": true
+    },
+    "W177_F85": {
+      "road": 3.512,
+      "bed": 2.403,
+      "identified": true
+    },
+    "W177_F86": {
+      "road": 3.557,
+      "bed": 2.469,
+      "identified": true
+    },
+    "W177_F89": {
+      "road": 3.553,
+      "bed": 2.655,
+      "identified": true
+    },
+    "W177_F9": {
+      "road": 3.343,
+      "bed": 2.295,
+      "identified": true
+    },
+    "W177_F90": {
+      "road": 3.456,
+      "bed": 2.572,
+      "identified": true
+    },
+    "W177_F92": {
+      "road": 3.711,
+      "bed": 2.824,
+      "identified": true
+    },
+    "W177_F95": {
+      "road": 3.392,
+      "bed": 2.185,
+      "identified": true
+    },
+    "W177_F96": {
+      "road": 3.125,
+      "bed": 2.555,
+      "identified": true
+    },
+    "W177_F97": {
+      "road": 3.294,
+      "bed": 2.127,
+      "identified": true
+    },
+    "W177_F98": {
+      "road": 3.208,
+      "bed": 2.033,
+      "identified": true
+    },
+    "W177_F99": {
+      "road": 3.662,
+      "bed": 2.489,
+      "identified": true
+    },
+    "W177_H3": {
+      "road": 3.192,
+      "bed": 2.292,
+      "identified": false
+    },
+    "W177_H4": {
+      "road": 3.187,
+      "bed": 2.221,
+      "identified": false
+    },
+    "W177_H5": {
+      "road": 3.352,
+      "bed": 2.396,
+      "identified": false
+    },
+    "W178_A1": {
+      "road": 6.744,
+      "bed": 5.536,
+      "identified": true
+    },
+    "W178_A2": {
+      "road": 7.007,
+      "bed": 5.725,
+      "identified": true
+    },
+    "W178_A3": {
+      "road": 7.872,
+      "bed": 6.048,
+      "identified": true
+    },
+    "W178_E11": {
+      "road": 5.818,
+      "bed": 4.449,
+      "identified": true
+    },
+    "W178_E12": {
+      "road": 5.824,
+      "bed": 4.895,
+      "identified": true
+    },
+    "W178_E16": {
+      "road": 5.849,
+      "bed": 5.014,
+      "identified": true
+    },
+    "W178_E17": {
+      "road": 5.705,
+      "bed": 5.157,
+      "identified": true
+    },
+    "W178_E19": {
+      "road": 4.062,
+      "bed": 3.051,
+      "identified": true
+    },
+    "W178_E20": {
+      "road": 4.814,
+      "bed": 4.022,
+      "identified": true
+    },
+    "W178_E21": {
+      "road": 4.877,
+      "bed": 4.283,
+      "identified": true
+    },
+    "W178_E3": {
+      "road": 5.183,
+      "bed": 3.838,
+      "identified": false
+    },
+    "W178_E4": {
+      "road": 5.566,
+      "bed": 4.077,
+      "identified": true
+    },
+    "W178_E5": {
+      "road": 5.205,
+      "bed": 4.286,
+      "identified": true
+    },
+    "W178_E8": {
+      "road": 5.923,
+      "bed": 5.017,
+      "identified": true
+    },
+    "W178_E9": {
+      "road": 6.355,
+      "bed": 5.492,
+      "identified": true
+    },
+    "W178_F1": {
+      "road": 2.917,
+      "bed": 1.74,
+      "identified": false
+    },
+    "W178_F2": {
+      "road": 2.979,
+      "bed": 1.875,
+      "identified": true
+    },
+    "W178_F3": {
+      "road": 5.108,
+      "bed": 2.11,
+      "identified": true
+    },
+    "W178_F5": {
+      "road": 3.202,
+      "bed": 2.228,
+      "identified": true
+    },
+    "W178_H10": {
+      "road": 2.355,
+      "bed": 1.48,
+      "identified": false
+    },
+    "W178_H11": {
+      "road": 2.71,
+      "bed": 1.786,
+      "identified": false
+    },
+    "W178_H12": {
+      "road": 2.819,
+      "bed": 1.625,
+      "identified": false
+    },
+    "W178_H13": {
+      "road": 2.858,
+      "bed": 1.872,
+      "identified": false
+    },
+    "W178_H14": {
+      "road": 3.031,
+      "bed": 1.951,
+      "identified": false
+    },
+    "W178_H15": {
+      "road": 3.269,
+      "bed": 2.441,
+      "identified": false
+    },
+    "W178_H16": {
+      "road": 3.199,
+      "bed": 2.336,
+      "identified": false
+    },
+    "W178_H17": {
+      "road": 3.464,
+      "bed": 2.504,
+      "identified": false
+    },
+    "W178_H18": {
+      "road": 3.385,
+      "bed": 2.467,
+      "identified": false
+    },
+    "W178_H19": {
+      "road": 3.546,
+      "bed": 2.562,
+      "identified": false
+    },
+    "W178_H25": {
+      "road": 3.236,
+      "bed": 2.076,
+      "identified": false
+    },
+    "W178_H26": {
+      "road": 3.195,
+      "bed": 2.123,
+      "identified": false
+    },
+    "W178_H27": {
+      "road": 3.215,
+      "bed": 2.136,
+      "identified": false
+    },
+    "W178_H3": {
+      "road": 2.371,
+      "bed": 1.11,
+      "identified": false
+    },
+    "W178_H33": {
+      "road": 3.417,
+      "bed": 2.531,
+      "identified": false
+    },
+    "W178_H34": {
+      "road": 3.537,
+      "bed": 2.472,
+      "identified": false
+    },
+    "W178_H35": {
+      "road": 2.712,
+      "bed": 1.758,
+      "identified": false
+    },
+    "W178_H36": {
+      "road": 2.471,
+      "bed": 1.49,
+      "identified": false
+    },
+    "W178_H4": {
+      "road": 2.341,
+      "bed": 1.114,
+      "identified": false
+    },
+    "W178_K11": {
+      "road": 2.635,
+      "bed": 1.9,
+      "identified": false
+    },
+    "W178_K13": {
+      "road": 2.635,
+      "bed": 1.957,
+      "identified": true
+    },
+    "W178_K15": {
+      "road": 2.68,
+      "bed": 1.646,
+      "identified": true
+    },
+    "W178_K16": {
+      "road": 2.678,
+      "bed": 1.772,
+      "identified": true
+    },
+    "W178_K3": {
+      "road": 2.673,
+      "bed": 1.633,
+      "identified": true
+    },
+    "W178_K4": {
+      "road": 2.586,
+      "bed": 1.515,
+      "identified": true
+    },
+    "W178_K5": {
+      "road": 2.709,
+      "bed": 1.808,
+      "identified": false
+    },
+    "W178_K6": {
+      "road": 2.66,
+      "bed": 1.809,
+      "identified": true
+    },
+    "W178_K7": {
+      "road": 2.703,
+      "bed": 1.759,
+      "identified": false
+    },
+    "W178_K9": {
+      "road": 2.614,
+      "bed": 1.408,
+      "identified": true
+    },
+    "W179_A10": {
+      "road": 3.455,
+      "bed": 2.971,
+      "identified": true
+    },
+    "W179_A11": {
+      "road": 4.092,
+      "bed": 3.384,
+      "identified": true
+    },
+    "W179_A14": {
+      "road": 4.056,
+      "bed": 2.894,
+      "identified": true
+    },
+    "W179_A15": {
+      "road": 4.459,
+      "bed": 3.468,
+      "identified": true
+    },
+    "W179_A16": {
+      "road": 5.149,
+      "bed": 3.991,
+      "identified": true
+    },
+    "W179_A17": {
+      "road": 5.064,
+      "bed": 4.235,
+      "identified": false
+    },
+    "W179_A18": {
+      "road": 5.331,
+      "bed": 4.545,
+      "identified": true
+    },
+    "W179_A2": {
+      "road": 2.611,
+      "bed": 1.782,
+      "identified": true
+    },
+    "W179_A22": {
+      "road": 3.334,
+      "bed": 2.708,
+      "identified": true
+    },
+    "W179_A23": {
+      "road": 3.971,
+      "bed": 3.422,
+      "identified": true
+    },
+    "W179_A24": {
+      "road": 4.62,
+      "bed": 3.488,
+      "identified": false
+    },
+    "W179_A27": {
+      "road": 3.441,
+      "bed": 3.083,
+      "identified": true
+    },
+    "W179_A28": {
+      "road": 3.423,
+      "bed": 2.683,
+      "identified": true
+    },
+    "W179_A3": {
+      "road": 2.656,
+      "bed": 2.087,
+      "identified": true
+    },
+    "W179_A30": {
+      "road": 3.533,
+      "bed": 3.053,
+      "identified": true
+    },
+    "W179_A31": {
+      "road": 3.666,
+      "bed": 2.949,
+      "identified": true
+    },
+    "W179_A32": {
+      "road": 3.735,
+      "bed": 2.685,
+      "identified": true
+    },
+    "W179_A33": {
+      "road": 3.444,
+      "bed": 2.617,
+      "identified": true
+    },
+    "W179_A34": {
+      "road": 3.448,
+      "bed": 2.697,
+      "identified": true
+    },
+    "W179_A35": {
+      "road": 3.874,
+      "bed": 2.941,
+      "identified": true
+    },
+    "W179_A36": {
+      "road": 5.364,
+      "bed": 4.393,
+      "identified": true
+    },
+    "W179_A38": {
+      "road": 7.852,
+      "bed": 6.795,
+      "identified": true
+    },
+    "W179_A39": {
+      "road": 7.653,
+      "bed": 6.773,
+      "identified": true
+    },
+    "W179_A40": {
+      "road": 7.651,
+      "bed": 6.848,
+      "identified": true
+    },
+    "W179_A41": {
+      "road": 7.278,
+      "bed": 6.318,
+      "identified": true
+    },
+    "W179_A42": {
+      "road": 7.035,
+      "bed": 6.222,
+      "identified": true
+    },
+    "W179_A46": {
+      "road": 7.848,
+      "bed": 7.246,
+      "identified": true
+    },
+    "W179_A47": {
+      "road": 7.907,
+      "bed": 6.931,
+      "identified": true
+    },
+    "W179_A49": {
+      "road": 7.044,
+      "bed": 6.238,
+      "identified": true
+    },
+    "W179_A5": {
+      "road": 3.1,
+      "bed": 1.933,
+      "identified": true
+    },
+    "W179_A50": {
+      "road": 6.513,
+      "bed": 5.628,
+      "identified": true
+    },
+    "W179_A51": {
+      "road": 3.911,
+      "bed": 2.927,
+      "identified": true
+    },
+    "W179_A52": {
+      "road": 3.803,
+      "bed": 2.586,
+      "identified": true
+    },
+    "W179_A53": {
+      "road": 3.636,
+      "bed": 2.465,
+      "identified": true
+    },
+    "W179_A54": {
+      "road": 3.478,
+      "bed": 2.528,
+      "identified": true
+    },
+    "W179_A55": {
+      "road": 3.689,
+      "bed": 2.716,
+      "identified": true
+    },
+    "W179_A56": {
+      "road": 4.157,
+      "bed": 3.314,
+      "identified": true
+    },
+    "W179_A6": {
+      "road": 3.752,
+      "bed": 2.413,
+      "identified": true
+    },
+    "W179_A7": {
+      "road": 3.549,
+      "bed": 2.489,
+      "identified": true
+    },
+    "W179_A8": {
+      "road": 3.531,
+      "bed": 2.867,
+      "identified": true
+    },
+    "W179_A9": {
+      "road": 3.596,
+      "bed": 2.659,
+      "identified": true
+    },
+    "W179_C10": {
+      "road": 2.312,
+      "bed": 1.231,
+      "identified": true
+    },
+    "W179_C100": {
+      "road": 4.661,
+      "bed": 3.934,
+      "identified": true
+    },
+    "W179_C101": {
+      "road": 2.718,
+      "bed": 1.951,
+      "identified": true
+    },
+    "W179_C102": {
+      "road": 2.722,
+      "bed": 2.036,
+      "identified": true
+    },
+    "W179_C103": {
+      "road": 2.498,
+      "bed": 1.94,
+      "identified": true
+    },
+    "W179_C104": {
+      "road": 2.686,
+      "bed": 2.2,
+      "identified": true
+    },
+    "W179_C105": {
+      "road": 2.988,
+      "bed": 2.406,
+      "identified": true
+    },
+    "W179_C106": {
+      "road": 2.729,
+      "bed": 2.248,
+      "identified": true
+    },
+    "W179_C107": {
+      "road": 2.611,
+      "bed": 1.934,
+      "identified": true
+    },
+    "W179_C108": {
+      "road": 2.818,
+      "bed": 2.076,
+      "identified": true
+    },
+    "W179_C110": {
+      "road": 2.643,
+      "bed": 1.855,
+      "identified": true
+    },
+    "W179_C111": {
+      "road": 2.672,
+      "bed": 1.762,
+      "identified": true
+    },
+    "W179_C12": {
+      "road": 2.404,
+      "bed": 1.682,
+      "identified": true
+    },
+    "W179_C13": {
+      "road": 2.807,
+      "bed": 1.559,
+      "identified": true
+    },
+    "W179_C14": {
+      "road": 2.759,
+      "bed": 1.733,
+      "identified": true
+    },
+    "W179_C16": {
+      "road": 2.277,
+      "bed": 1.044,
+      "identified": false
+    },
+    "W179_C17": {
+      "road": 2.801,
+      "bed": 1.055,
+      "identified": false
+    },
+    "W179_C18": {
+      "road": 2.458,
+      "bed": 1.37,
+      "identified": true
+    },
+    "W179_C19": {
+      "road": 2.504,
+      "bed": 1.445,
+      "identified": true
+    },
+    "W179_C25": {
+      "road": 2.354,
+      "bed": 1.497,
+      "identified": true
+    },
+    "W179_C26": {
+      "road": 2.542,
+      "bed": 1.673,
+      "identified": true
+    },
+    "W179_C27": {
+      "road": 2.447,
+      "bed": 1.475,
+      "identified": true
+    },
+    "W179_C28": {
+      "road": 2.597,
+      "bed": 1.599,
+      "identified": true
+    },
+    "W179_C29": {
+      "road": 2.356,
+      "bed": 1.418,
+      "identified": true
+    },
+    "W179_C30": {
+      "road": 2.498,
+      "bed": 1.542,
+      "identified": true
+    },
+    "W179_C31": {
+      "road": 2.194,
+      "bed": 1.214,
+      "identified": true
+    },
+    "W179_C32": {
+      "road": 2.446,
+      "bed": 1.26,
+      "identified": true
+    },
+    "W179_C35": {
+      "road": 2.625,
+      "bed": 1.857,
+      "identified": true
+    },
+    "W179_C37": {
+      "road": 2.195,
+      "bed": 1.176,
+      "identified": true
+    },
+    "W179_C38": {
+      "road": 2.293,
+      "bed": 1.442,
+      "identified": true
+    },
+    "W179_C39": {
+      "road": 2.338,
+      "bed": 1.551,
+      "identified": true
+    },
+    "W179_C40": {
+      "road": 2.273,
+      "bed": 1.574,
+      "identified": true
+    },
+    "W179_C44": {
+      "road": 2.402,
+      "bed": 1.568,
+      "identified": false
+    },
+    "W179_C46": {
+      "road": 2.567,
+      "bed": 1.699,
+      "identified": true
+    },
+    "W179_C47": {
+      "road": 2.456,
+      "bed": 1.619,
+      "identified": true
+    },
+    "W179_C48": {
+      "road": 2.377,
+      "bed": 1.542,
+      "identified": true
+    },
+    "W179_C49": {
+      "road": 2.358,
+      "bed": 1.349,
+      "identified": true
+    },
+    "W179_C53": {
+      "road": 2.564,
+      "bed": 1.865,
+      "identified": true
+    },
+    "W179_C54": {
+      "road": 2.102,
+      "bed": 1.222,
+      "identified": true
+    },
+    "W179_C55": {
+      "road": 2.185,
+      "bed": 1.338,
+      "identified": true
+    },
+    "W179_C56": {
+      "road": 2.155,
+      "bed": 1.184,
+      "identified": true
+    },
+    "W179_C57": {
+      "road": 2.154,
+      "bed": 1.501,
+      "identified": true
+    },
+    "W179_C58": {
+      "road": 2.203,
+      "bed": 1.471,
+      "identified": true
+    },
+    "W179_C59": {
+      "road": 2.206,
+      "bed": 1.39,
+      "identified": true
+    },
+    "W179_C60": {
+      "road": 2.223,
+      "bed": 1.373,
+      "identified": true
+    },
+    "W179_C62": {
+      "road": 2.112,
+      "bed": 1.18,
+      "identified": false
+    },
+    "W179_C63": {
+      "road": 2.162,
+      "bed": 1.319,
+      "identified": true
+    },
+    "W179_C64": {
+      "road": 2.396,
+      "bed": 1.482,
+      "identified": true
+    },
+    "W179_C65": {
+      "road": 2.385,
+      "bed": 1.745,
+      "identified": true
+    },
+    "W179_C66": {
+      "road": 2.735,
+      "bed": 1.725,
+      "identified": true
+    },
+    "W179_C68": {
+      "road": 2.218,
+      "bed": 1.388,
+      "identified": false
+    },
+    "W179_C69": {
+      "road": 2.187,
+      "bed": 1.01,
+      "identified": false
+    },
+    "W179_C7": {
+      "road": 2.817,
+      "bed": 2.022,
+      "identified": false
+    },
+    "W179_C70": {
+      "road": 2.203,
+      "bed": 0.997,
+      "identified": true
+    },
+    "W179_C71": {
+      "road": 2.232,
+      "bed": 1.156,
+      "identified": true
+    },
+    "W179_C72": {
+      "road": 2.18,
+      "bed": 1.035,
+      "identified": true
+    },
+    "W179_C73": {
+      "road": 2.293,
+      "bed": 1.173,
+      "identified": true
+    },
+    "W179_C74": {
+      "road": 2.173,
+      "bed": 0.978,
+      "identified": true
+    },
+    "W179_C75": {
+      "road": 2.547,
+      "bed": 1.367,
+      "identified": true
+    },
+    "W179_C76": {
+      "road": 2.482,
+      "bed": 1.677,
+      "identified": true
+    },
+    "W179_C78": {
+      "road": 2.252,
+      "bed": 1.368,
+      "identified": false
+    },
+    "W179_C79": {
+      "road": 2.544,
+      "bed": 1.682,
+      "identified": true
+    },
+    "W179_C8": {
+      "road": 2.798,
+      "bed": 1.712,
+      "identified": true
+    },
+    "W179_C80": {
+      "road": 2.275,
+      "bed": 1.259,
+      "identified": true
+    },
+    "W179_C81": {
+      "road": 2.257,
+      "bed": 1.175,
+      "identified": true
+    },
+    "W179_C82": {
+      "road": 2.53,
+      "bed": 1.41,
+      "identified": true
+    },
+    "W179_C83": {
+      "road": 2.48,
+      "bed": 1.3,
+      "identified": true
+    },
+    "W179_C84": {
+      "road": 2.433,
+      "bed": 1.364,
+      "identified": true
+    },
+    "W179_C85": {
+      "road": 2.712,
+      "bed": 1.801,
+      "identified": true
+    },
+    "W179_C86": {
+      "road": 2.18,
+      "bed": 1.209,
+      "identified": true
+    },
+    "W179_C89": {
+      "road": 2.319,
+      "bed": 1.344,
+      "identified": true
+    },
+    "W179_C9": {
+      "road": 2.326,
+      "bed": 1.269,
+      "identified": false
+    },
+    "W179_C90": {
+      "road": 2.682,
+      "bed": 1.893,
+      "identified": true
+    },
+    "W179_C91": {
+      "road": 2.772,
+      "bed": 1.85,
+      "identified": true
+    },
+    "W179_C93": {
+      "road": 2.672,
+      "bed": 1.762,
+      "identified": true
+    },
+    "W179_C98": {
+      "road": 3.797,
+      "bed": 2.945,
+      "identified": true
+    },
+    "W179_C99": {
+      "road": 4.26,
+      "bed": 3.357,
+      "identified": true
+    }
+  }
+}

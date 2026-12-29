@@ -19,6 +19,7 @@ def verify(folder):
             val=entries['rainfall'][i]
             obs[kd]=val if kd not in obs and val is not None and 0<=val<=1000 else None
 
+    archive={}
     for variant,offset in [('morning',1),('alternate',2)]:
         def load(site,name):
             data=json.loads((folder/f'{site}-{name}.json').read_bytes())['hourly']
@@ -46,6 +47,7 @@ def verify(folder):
                 estimate=(ref*eh+h*er)/(er+eh) if len(previous)>=7 else (ref+h)/2
                 prior.append((d,abs(measured-ref),abs(measured-h)))
                 rows.append((s,d.isoformat(),measured,[ref,c,f,h,estimate,0],len(previous)>=7))
+        archive[variant]=rows
         for block in artifact[variant]:
             cases=[r for r in rows if block['start']<=r[1]<=block['end']]
             for group,summary in enumerate([block['total']]+block['sites']):
@@ -67,6 +69,7 @@ def verify(folder):
                         else:
                             assert m[name] is None
             print(variant,block['block'],len(cases),'matched. All pooled and site metrics verified.')
+    return archive
 
 
 if __name__=='__main__':

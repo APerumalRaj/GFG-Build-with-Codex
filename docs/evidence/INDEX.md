@@ -141,3 +141,5 @@ All following times are IST on 29 December 2026. These are developer checks. Eac
 | CR15-M | All | session.md, visible-excerpts.md, chronology.txt and SCORECARD. Actual development model and effort unavailable. receipt.log preserves failed public request | Partial conversation only. No usage evidence or successful issue |
 
 The evidence supplement is private and separate from the portable source. Never use a browser fixture as a volunteer or street outcome. Earlier supplements remain separate.
+
+CR15-R · Ship and Automate. The first clean byte comparison at a139d3a exposed an out-of-date attribution template. Keep clean-before-notice.log, notice-diff.log, stale-credits.log and notice-rebuild.log. The replacement checks the current data notices as part of offline validation. release.json and clean.log refer to the replacement only.

@@ -15,7 +15,23 @@ if (args.length === 1 && args[0] === "--offline") {
   assert.match(html, /<style[^>]*>[\s\S]+?<\/style>/, "Missing inline stylesheet");
   assert.match(html, /<div id="root"><\/div>/, "Missing app root");
   assert.match(html, /<\/html>\s*$/, "Incomplete HTML document");
+  // Data credits are included in the offline file by Vite, even for a docs-only update.
+  const notices = html.match(/<template id="license-notices">([\s\S]*?)<\/template>/)?.[1];
+  assert.ok(notices, "Missing license notices");
+  const creditFiles = [
+    "data/FLOOD-MAP-LICENSE.txt",
+    "data/SOURCES.md",
+    "data/south/SOURCES.md",
+    "data/south/POPULATION.md",
+    "data/flow/SOURCES.md",
+  ];
+  for (const file of creditFiles) {
+    const raw = await readFile(resolve(projectRoot, file), "utf8");
+    const escaped = raw.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+    assert.ok(raw.trim() && notices.includes(escaped), `Missing or stale offline credits for ${file}`);
+  }
   console.log(JSON.stringify({
+    creditFiles: creditFiles.length,
     format: "offline-html",
     bytes: artifact.byteLength,
     sha256: createHash("sha256").update(artifact).digest("hex"),

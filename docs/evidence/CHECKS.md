@@ -88,16 +88,18 @@ During the first portable rebuild at e64b16f, two older simulation tests exceede
 
 ## CR-15 · V5.8 · a8f8d5f · 29 December 2026 IST
 
-Node 24.24.0, Python 3.12.16, NumPy 2.3.5 for the reference and Chromium 143.0.7499.0. Local full run from 23:35:37 to 23:40:47 IST. The scripts and UI remain unchanged in the following documentation commit.
+Node 24.24.0, Python 3.12.16, NumPy 2.3.5 for the reference and Chromium 143.0.7499.0. Local full run from 23:35:37 to 23:40:47 IST. The UI and research code remain unchanged. The final packaging check adds source notice validation.
 
 | Check | Result | Proof in private supplement |
 |---|---|---|
 | Python discovery, test_*.py | 70 passed | final.log |
 | npm run check | 39 data identities, prior replay and locked gates, 190 tests across 14 files, build and 70 Chromium workflows passed | final.log |
-| Offline and full checkout validations | 2,696,651 bytes and valid default.fetch export | final.log. No remote test implied |
+| Offline and full checkout validations | Initial 2,696,651 bytes, valid default.fetch. See corrected package below | final.log. No remote test implied |
 | Numerical and spatial audit | 196 unique primary dates scored. Separate computation matched confusion matrices, Brier errors, calibration counts and weekly intervals | score, reference and spatial logs. See totals-checked for the corrected rendering of missing Brier values |
 | Survey traversal | 258 graphs, 29,254 matched endpoint comparisons | survey-reference.log and survey-check.cjs. Derived from one drawing |
 | Regression and rejection | Initial import errors, ambiguous selector and miniature map preserved. Deliberately suppressed misses rejected. Five new browser workflows passed after corrections | red and green logs, tamper, ui1–3, map-size-before and screens |
 | Public prospective request | Unavailable with HTTP error, abstained | receipt.log. No outcome label |
 
 For the packaged revision use release.json, release-check.log, clean.log, reproduce.log, bundle.log, privacy.log and release-files.sha256. The clean retry of the same material checks reproducibility only. No hosted CI result or independent reviewer.
+
+**Packaging correction.** The initial clean build found a stale source-credit template. clean-before-notice.log retains the failure. The added offline validator refused the old file and accepted the rebuilt 2,698,129-byte HTML with all five data credits. notice-diff.log confirms that the 1,478 additional bytes are exactly the new source notice text. No app behavior or test code changed. See stale-credits.log and notice-rebuild.log. The extracted package check includes a repeat of the five V5.8 workflows and the prior simulated forecast workflow on the final HTML.

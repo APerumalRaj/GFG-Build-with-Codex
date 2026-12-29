@@ -53,3 +53,7 @@ No real alert, new forecast receipt, hosted CI or deployment can be inferred fro
 ## Additional survey verification
 
 A separate forward traversal checked each original segment against every terminal it could reach, on the drawing, all assumptions and 256 deterministic combinations using seed 5803. Across the 258 graphs it checked 29,254 endpoint memberships, path continuity and endpoint coordinates. The distinct upstream sets agreed with the app and all endpoint locations fell inside the map. See survey-check.cjs and survey-reference.log in the private supplement. These are repeated calculations on the same geometry, never 29,254 field observations.
+
+## Clean package finding
+
+The first byte comparison failed even though the build and tests succeeded. Vite also embeds data/flow/SOURCES.md after the application. The main build predated that last documentation edit. The extracted build had the updated credits. A byte comparison verified that the only difference was exactly 1,478 bytes of additional escaped notices inside the inert template. scripts/validate-artifact.mjs now verifies all five source credit files in the offline HTML. It rejected the stale artifact, then accepted the rebuilt HTML matching the extracted version. Preserve the initial failure in clean-before-notice.log and use release.json for the corrected artifact. No executable, prediction or test fixture changed in the HTML.

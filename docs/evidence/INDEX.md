@@ -124,3 +124,8 @@ All following times are IST on 29 December 2026. These are developer checks. Eac
 | CR14-I | Build, Test, Review | 6a7b25e · red-timed, green-timed, build-ui, ui1, red-review and ui2 logs. 14 focused tests and five Chromium passes. See screens/v57-* | Desktop browser and emulated widths. Synthetic field data and practice only |
 | CR14-D | Document, Ship | README, V57-RESULTS, V57-REVIEW, trial addendum, STATUS. The release proof, final, privacy, clean, bundle and numerical reproduction logs record actual outcomes separately | No new site or CI proof |
 | CR14-M | All stages | session.md, visible-excerpts.md and SCORECARD.md | Developer settings, usage and cost unavailable. No new setting points |
+
+## CR-15 · V5.8 · 29 December 2026 IST
+
+- Understand and plan · 18:55–19:01 IST. Baseline ab96535, preflight.log, inventory.log, download.log, station-meta.log, shape.log, sources.log, V58-PROTOCOL.md at 6e7e494. 69 release checksums confirmed. Metadata conflicts recorded up front.
+- Build and test · red-local.log and green-local.log. Initial missing-module failure followed by seven new tests and seven V5.7 clock tests. Historical acquisition interrupted after 81 responses. Original runs.log kept and resume.log uses only missing dates. network.log matched the full drawn network. No selector, effort or usage record for this task.

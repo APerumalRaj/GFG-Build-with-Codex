@@ -54,12 +54,12 @@ def number(x):
     return type(x) in (int,float) and math.isfinite(x)
 
 
-def forecast(obj, init, target):
+def forecast(obj, init, target, point=PILOT):
     require((target-init).days in (2,3),'Wrong model run')
     require(isinstance(obj,dict) and obj.get('timezone')=='GMT' and obj.get('utc_offset_seconds')==0,
             'Wrong forecast clock')
     require(all(number(obj.get(key)) and abs(obj[key]-coord)<.06 for key,coord in zip(
-        ['latitude','longitude'],PILOT)), 'Different station grid')
+        ['latitude','longitude'],point)), 'Different station grid')
     require(obj.get('hourly_units')==dict(precipitation='mm', time='iso8601'),'Wrong units')
     h=obj.get('hourly')
     start,end=bounds(target)

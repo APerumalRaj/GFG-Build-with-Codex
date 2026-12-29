@@ -62,3 +62,7 @@ Baseline f2a4f65, private offline release. Protocol 7ac93de. The 03 UTC study us
 **Private review candidate ready.** The fit was locked in d7c7efe. All 201 single runs were pinned before scoring (7387a99). Both blocks failed the screen. Retire these intervals. The extra features caught 12/15 qualifying report codes against 13/15 for one feature, both with 15 false flags. No positive cases survive the strict condition filter. Verified the independent calculations. No street accuracy claim or warning. The prospective issue could not obtain the 29 December 12 UTC forecast. No V5.7 receipt or future score exists. Keep the existing V5.5 receipt unchanged.
 
 6a7b25e passed 63 Python, 181 TypeScript and 65 browser checks, all local. See [CR-14 results](V57-RESULTS.md), [review](V57-REVIEW.md) and [evidence](evidence/INDEX.md). Preserve f2a4f65 for rollback. No real planner trial, deployment, access change or public submission. The next priorities are reliable station metadata and receipt times, matched street evidence and an independent trial. Verify eligibility, rights, developer setting evidence and authorization before public release.
+
+## CR-15 · V5.8 · 29 December 2026 IST
+
+Plan 6e7e494. Testing 2025 Tharamani rainfall, survey assumptions and offline reviewer evidence. Existing V5.7 release ab96535 stays available. Three 2025 windows fixed before scoring. No actual service operation or changes to the independent V5.5 receipt. Separate public data only.

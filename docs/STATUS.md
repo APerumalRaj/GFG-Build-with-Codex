@@ -40,3 +40,7 @@ Owner review in progress for the offline release. Application 6722c44 adds Field
 Ready for private offline review of 670922b. Field checks → Next-day accuracy shows paired results and a local calculator. See [review](V54-RESULTS.md) and [protocol](V54-PROTOCOL.md). Improvement over no change was supported at MGR Canal in both periods. Limited evidence at the remaining sites. No verified improvement on streets or measurements of a real evacuation. Never reuse the test dates as new evidence.
 
 Local verification passed 145 TypeScript tests, 36 Python tests, 51 browser workflows and 28 data identities. Portable package, history and replay receipts are kept separately. No authorizations changed. No push, public deployment, access to the owner book or hosted CI result. Retain V5.3 at 63bab53. Next step is an externally checked prospective comparison under docs/PROSPECTIVE-EVALUATION.md.
+
+## CR-12 · V5.5 · 29 December 2026 IST
+
+The archived research and negative results are preserved at 380c109. See V55-PROTOCOL, V55-SECOND and V55-FORECAST for the three locked studies. No operational model promotion. The 29 December source check returned an empty table and the one-off prospective comparison abstained. Current work covers offline review and reproducible release verification.

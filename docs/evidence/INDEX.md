@@ -83,3 +83,9 @@ Prior evidence archive manifest verified in recovered files. Private supplement 
 | Document | V54-RESULTS.md, MODEL-REGISTRY.md, SCORECARD.md | session.md, visible-excerpts.md. Missing exact selector and effort |
 | Ship | README and release proof script | release.json, release-files.sha256, clean.log, reproduce.log, bundle.log. Offline artifact only |
 | Automate | verify-data.mjs, verify54.mjs, existing Python discovery and npm test | gates.log, final.log. Hosted CI and live forecast execution unverified |
+
+## CR-12 · V5.5
+
+- Understand / Plan. Prior release dd1ff57, scope and comparisons in 530d561, second rule 4861371, final forecast 7326b03.
+- Build / Test / Review. bc7e0b0 before 5443761, 7b58fc5 before 034700d and fb9a998 before 380c109. See V55-REVIEW.md and the dated private score logs. Eight consumed periods, no approval for operational use.
+- Automate. scripts/verify55.mjs runs in the existing verification command. scripts/checkpoint55.py checks one private research receipt and later outcome. Real missing data triggered abstention. Synthetic branch checks cannot prove a completed prospective run.

@@ -99,3 +99,33 @@ class RapidStudy(unittest.TestCase):
         data['hourly']['time'][1] = data['hourly']['time'][2]
         with self.assertRaises(ValueError):
             f.guidance(data)
+
+    def test_one_receipt_timing_integrity_and_missing(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import checkpoint55 as c
+        stamp = c.datetime(2026, 8, 31, 23, 15, tzinfo=c.IST)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(r, 'official') as read:
+            folder = Path(tmp)
+            read.return_value = [(D(100), D(20), D(10))] * 4
+            card = c.build(folder, stamp)
+            self.assertEqual(card['target'], '2026-09-01')
+            self.assertTrue(all(x.args[1] <= stamp.date() for x in read.call_args_list))
+            path = folder/'sample'
+            path.write_text(json.dumps(card))
+            digest = r.digest(path.read_bytes())
+            with self.assertRaisesRegex(ValueError, 'after'):
+                c.settle(folder, stamp + timedelta(1), path, digest)
+            with self.assertRaisesRegex(ValueError, 'mismatch'):
+                c.settle(folder, stamp + timedelta(2), path, 'invalid')
+            actual = [(D(133), D(0), D(11)), (None, D(0), None)] * 2
+            prev = read.return_value
+            read.side_effect = lambda folder, d, lock: actual if d.isoformat() == card['target'] else prev
+            verdict = c.settle(folder, stamp+timedelta(2), path, digest)
+            self.assertTrue(verdict['results'][0]['event'])
+            self.assertIsNone(verdict['results'][1])
+            read.side_effect = lambda folder, d, lock: [(D(90), D(20), D(10))] * 4
+            with self.assertRaisesRegex(ValueError, 'input changed'):
+                c.settle(folder, stamp + timedelta(2), path, digest)

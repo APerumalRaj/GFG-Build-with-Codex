@@ -1,0 +1,133 @@
+{
+  "0157_p239_inundation_streets.csv": {
+    "sha256": "e2ebb9bba23983a759af908c2704e64fa0f3fa9e8c6a3a903a8247d982de1ec0",
+    "url": "https://raw.githubusercontent.com/reclaimchennai/chennai-monsoon-map/56c3a6a20f93b8f301cfab474cdbafb94a525ef4/data/cdmp/2024/tables/0157_p239_inundation_streets.csv"
+  },
+  "0649_p708_inundation_streets.csv": {
+    "sha256": "f29f8c345544ca036dfce72ea6a4fd3b6f2c660a644ba8b3f4f35ef0958466b1",
+    "url": "https://raw.githubusercontent.com/reclaimchennai/chennai-monsoon-map/56c3a6a20f93b8f301cfab474cdbafb94a525ef4/data/cdmp/2026/tables/0649_p708_inundation_streets.csv"
+  },
+  "0724_p782_inundation_streets.csv": {
+    "sha256": "95bf86f960a1666e078b3094ee0e550ddf3d80867a65663c4afc1ea3da1ab261",
+    "url": "https://raw.githubusercontent.com/reclaimchennai/chennai-monsoon-map/56c3a6a20f93b8f301cfab474cdbafb94a525ef4/data/cdmp/2026/tables/0724_p782_inundation_streets.csv"
+  },
+  "0760_p695_inundation_streets.csv": {
+    "sha256": "1bd0ef213746c753006970cb20e2f1cc088e104e4ef802e17ba81d88d9861cab",
+    "url": "https://raw.githubusercontent.com/reclaimchennai/chennai-monsoon-map/56c3a6a20f93b8f301cfab474cdbafb94a525ef4/data/cdmp/2024/tables/0760_p695_inundation_streets.csv"
+  },
+  "0864_p769_inundation_streets.csv": {
+    "sha256": "a46cc1a7717f57a8eb89d18a3b81bd1ee4ff3c8be48683d8fe4085258924815a",
+    "url": "https://raw.githubusercontent.com/reclaimchennai/chennai-monsoon-map/56c3a6a20f93b8f301cfab474cdbafb94a525ef4/data/cdmp/2024/tables/0864_p769_inundation_streets.csv"
+  },
+  "2024inundation_streets.csv": {
+    "sha256": "7467f7859ecfc4f0142b49093fbfb5b5996d09ab0cd7c3f699a51eb32d5d08e3",
+    "url": "https://raw.githubusercontent.com/reclaimchennai/chennai-monsoon-map/56c3a6a20f93b8f301cfab474cdbafb94a525ef4/data/cdmp/2024/datasets/inundation_streets.csv"
+  },
+  "2026inundation_streets.csv": {
+    "sha256": "e9174ba876e6209a487c01f5f4c62dfd894b94a6f58c9331473757fb0f4e689b",
+    "url": "https://raw.githubusercontent.com/reclaimchennai/chennai-monsoon-map/56c3a6a20f93b8f301cfab474cdbafb94a525ef4/data/cdmp/2026/datasets/inundation_streets.csv"
+  },
+  "CGLTAMSRG06-ecmwf_ifs.json": {
+    "normalized": "06793663d9d48996aa5dfce4b6450de1af0cc1bac36f8e25434aef0eee89ac48",
+    "sha256": "d233ab53ba48f1118f04397d8dcc1d0d32fa240cf2053f53da5ab49634640a3b",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9353&longitude=80.1268&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "CGLTAMSRG06-ecmwf_ifs025.json": {
+    "normalized": "ca11e304aa53b5a7f650d9d812c616aaf9ed7740d240513dc09e4506ca77155c",
+    "sha256": "87c3dfa35e85b3b0d8f80cf1270edb32322d31a239ec3fb30bccf9361a0eb0a6",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.9353&longitude=80.1268&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "CGLTPPSRG03-ecmwf_ifs.json": {
+    "normalized": "f6f32e927a62b13a31e6c85e8b2774531f4719b9ed3edb34a40f52437d49466e",
+    "sha256": "6a3c657602aa2bc983392eba1f347bcb45f8e231a2d99f2d8c45968eea33e1d7",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.7826&longitude=80.2281&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "CGLTPPSRG03-ecmwf_ifs025.json": {
+    "normalized": "de3a37274f733d366f7c6ce62f6bd4304c74710f77375084213bfeecfc7c7818",
+    "sha256": "21ef250b3fc4aea636ed13589032fa43306c5651ff7d51f9e912f69f82e7c4ea",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.7826&longitude=80.2281&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "CHNZ04SRG06-ecmwf_ifs.json": {
+    "normalized": "17523af0d889886a23083cf48fe7bb7747f889bd12b8a06f7c74db065b2ba93f",
+    "sha256": "977d16c57e23fdd2a1e863b835e66d675be2fe7b052f93b0add7727687c171a8",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.096485&longitude=80.292213&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "CHNZ04SRG06-ecmwf_ifs025.json": {
+    "normalized": "7dbca1306a7dd946836c07ab8ddea11620186ec7a78fb806af7d0acd8212755a",
+    "sha256": "685f4535c7d522262123deef39166d2274fcf89bcb6b69accca6162f7b2fe509",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.096485&longitude=80.292213&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "CHNZ06SRG05-ecmwf_ifs.json": {
+    "normalized": "972652d267c6ce99b76b9bfdab99a4c7607ae9784f9765a7ed4e2d8d18d9fe5c",
+    "sha256": "9bf5fe6cacf19b03c50b2387de0989a06bdd3d5c84ab666d4d4d23f4a5eaba8f",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.1283&longitude=80.2917&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "CHNZ06SRG05-ecmwf_ifs025.json": {
+    "normalized": "256a3eab6c3612a49d4266470091a74dc8c3bbfac2483de444d4629e18369a69",
+    "sha256": "b1c736000fde2c0dbaa9a5e4a607ddec60afcec2186f831ce9cb4b3fd112c890",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.1283&longitude=80.2917&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "CHNZ09SRG08-ecmwf_ifs.json": {
+    "normalized": "73221605ae692525c4bfd162bec5b212eaae42cd4f2d47c309f67b910c343222",
+    "sha256": "418d5a5362498ce385e55c4b57b69f7a848264e4635750a350fd033b5f16d42d",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.041392&longitude=80.279256&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "CHNZ09SRG08-ecmwf_ifs025.json": {
+    "normalized": "de3a37274f733d366f7c6ce62f6bd4304c74710f77375084213bfeecfc7c7818",
+    "sha256": "2130c17a79fcf4cc315b83ff88ff6eff1769867256c0cd6ea5f08ecde8104808",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.041392&longitude=80.279256&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "KPMKUNSRG01-ecmwf_ifs.json": {
+    "normalized": "187b1ca606fafcb58ae4837e1f2ba44b610f257199ae53fb689c79687b5f64bb",
+    "sha256": "415ac2df1e2c4bd5df229a135d8f1191572f7c6ec57e16c1a7fe151099000249",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.008467&longitude=80.084828&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "KPMKUNSRG01-ecmwf_ifs025.json": {
+    "normalized": "35aa42404cd8592a6d3a72cdc4053851d1b0634f5683fbbf23ee063e10efbc47",
+    "sha256": "db222382dee59982af17532324f23467781106fe1caea7f60be57a04bd3f020f",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.008467&longitude=80.084828&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "SRG_Alandur-ecmwf_ifs.json": {
+    "normalized": "3e5688996ee303870387294b798b51ab8d8b00d5c45cc3d90ab12dab7124d2e9",
+    "sha256": "87083e9ba34249ccba6d0a586d2c9d6c793a6fa8932be04e1bb68cd818aa54dd",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.0018&longitude=80.2009&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "SRG_Alandur-ecmwf_ifs025.json": {
+    "normalized": "622d2eaff526f5854476f6adc3ed53f0fbc4570b5669790fbd1b0376d4ea2c56",
+    "sha256": "bde7bd5035db1bc6325d12778de72692b84323a9366696354000333b9c9ae70a",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.0018&longitude=80.2009&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "TLRAVASRG01-ecmwf_ifs.json": {
+    "normalized": "995c8ecf4cc38e516b20f0ed95cc3e7a1e0abd36952ec01a17adcd0198bc3b51",
+    "sha256": "f88a9b7eca9fe8c93cf0aa76be55da9af3f2a329191813fa31de3723ecf90102",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.123&longitude=80.075&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "TLRAVASRG01-ecmwf_ifs025.json": {
+    "normalized": "c5ed6903393dd7d0a2dffc36b22725100dae5aa7e2b07fd71bfdb6ad74d830f3",
+    "sha256": "f339e13815ab9b110328adecd677397b608c55b5f10379048a3699d9a308a23a",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.123&longitude=80.075&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "region-ecmwf_ifs.json": {
+    "normalized": "fdbd2291bc8d9d7f50143f5b1e358b28e78489b4e4f66d2eee3e102aa9bbc334",
+    "sha256": "3e478ce41f6cd0fc48bd15d63ecf6665ccf7401fca2af2bb9adafc5464b97f5c",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs"
+  },
+  "region-ecmwf_ifs025.json": {
+    "normalized": "ae4afc31693253096cb0dc8ac14f77f3d9ded8a0522487abad558b7fca3c3eb4",
+    "sha256": "78f47ddc04ed284964463e765977492de908cd468e9b1ff128a52b2bb64a9fba",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=ecmwf_ifs025"
+  },
+  "region-gfs_global.json": {
+    "normalized": "ae2039a075a5b46b485c09584659e33b9ba8fe48ef4c6706662661701a10fe7a",
+    "sha256": "705d687115f18ad4762f7825d5ae9210f1d0fe05409c219660f1e78f86d67085",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=12.98&longitude=80.22&start_date=2025-10-01&end_date=2026-02-17&hourly=precipitation_previous_day1%2Cprecipitation_previous_day2&timezone=Asia%2FKolkata&models=gfs_global"
+  },
+  "srg.parquet": {
+    "sha256": "680d5a3514c23953e2a796b7eef21f48340522323cc80e385e8fae3941fa83e3",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/stations/srg.parquet"
+  },
+  "srg_rain.parquet": {
+    "sha256": "f9bbbf4395581b2f7a546c1d1a0ba3798d6f9ab4e8f5863c513c6e9059e4f903",
+    "url": "https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions/resolve/e8db7c44ebb36aa4a7e04b20dc2935ae2253d0c6/data/srg_rain.parquet"
+  }
+}

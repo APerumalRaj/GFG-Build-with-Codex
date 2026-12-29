@@ -91,3 +91,8 @@ Prior evidence archive manifest verified in recovered files. Private supplement 
 - Automate. scripts/verify55.mjs runs in the existing verification command. scripts/checkpoint55.py checks one private research receipt and later outcome. Real missing data triggered abstention. Synthetic branch checks cannot prove a completed prospective run.
 - Build / Review. f01fa39 adds Rapid rises and a separate surveyed street check, with 12 TS cases and four browser workflows. 1fdd600 provides the second calculation. See reference.log, reproduce.log, altered.log, ui1.log, final.log and the v55 screen captures in the private supplement.
 - Document / Ship. V55-RESULTS.md and updated navigation cover offline review, with no hosted deployment. See release.json, clean.log and bundle.log in the private supplement for release checks. The later public report enabled one private research issue. See issue-retry.log and receipt-verification.log. No evaluation of that pending outcome.
+
+## CR-13 · V5.6
+
+- Understand / Plan. Prior artifact 1fe557c, private preflight.log and checksums. Protocol 6a661e1. Source probes and registry metadata in availability.log, grids.log, street-source.log and street-retry.log.
+- Build / Test. scripts/local56.py, scripts/sources56.json, tests/test_local56.py. Initial missing module and six passing cases in rain-red.log and rain-green.log. No promotion or changes to the existing book.

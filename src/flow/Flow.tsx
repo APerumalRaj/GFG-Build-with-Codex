@@ -475,7 +475,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V5.9</sup>
+            CrisisRoute <sup>V6.0</sup>
           </div>
           <nav>
             {nav.map((v, i) => (
@@ -517,7 +517,7 @@ export default function Flow() {
             }}
           />
         ) : page === 2 ? (
-          <Validation />
+          <Validation book={bookWarning || pendingRead ? null : log} />
         ) : page === 1 ? (
           <Records
             log={log}

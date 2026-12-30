@@ -1,0 +1,97 @@
+.pr60 {
+  margin-bottom: 16px;
+}
+.pr60 :is(h2, h3) {
+  margin: 0;
+}
+.pr60 h3 {
+  margin-top: 18px;
+}
+.pr60 label,
+.pr60 details {
+  display: block;
+  margin: 16px 0;
+  font-weight: 650;
+}
+.pr60 summary {
+  cursor: pointer;
+  color: var(--teal);
+}
+.pr60 details :is(p, tbody) {
+  font-weight: 400;
+}
+.pr60 .prTables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.flow .pr60 input[type='file'] {
+  display: block;
+  margin-top: 6px;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  padding: 9px;
+  font-size: 13px;
+}
+.flow .pr60 .prConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+}
+.flow .pr60 .prConsent input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--teal);
+}
+.flow .pr60 button[aria-pressed='true'] {
+  background: var(--navy);
+  color: white;
+}
+.pr60 [role='alert'] {
+  color: #972f13;
+  font-weight: 650;
+}
+.pr60 .acNote {
+  margin: 14px 0;
+}
+.pr60 [role='status']:not(:empty) {
+  margin-top: 12px;
+}
+@media (max-width: 860px) {
+  .pr60 .prTables {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .pr60 .acOverview strong {
+    font-size: 23px;
+  }
+  .pr60 .acOverview > div {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .flow .pr60 table {
+    table-layout: fixed;
+    white-space: normal;
+    overflow-wrap: normal;
+    font-size: 12px;
+  }
+  .flow .pr60 :is(td, th) {
+    padding: 9px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .flow .pr60 th {
+    overflow-wrap: anywhere;
+  }
+  .flow .pr60 .prTables table th:first-child {
+    width: 32%;
+  }
+  .flow .pr60 :is(td, th):first-child {
+    overflow-wrap: anywhere;
+  }
+}

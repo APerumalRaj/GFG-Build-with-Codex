@@ -1,3 +1,4 @@
+import { ProspectiveReview } from './ProspectiveReview'
 import { useState } from 'react'
 import { ArrowRight, Database, RotateCcw, FlaskConical, Download, ArrowDownToLine } from 'lucide-react'
 import { WARNING } from '../engine'
@@ -418,7 +419,7 @@ export function Records({
     </>
   )
 }
-export function Validation() {
+export function Validation({ book }: { book: Log | null }) {
   const [index, step] = useState(0),
     [shown, reveal] = useState(false)
   const row = trial.rows[index]
@@ -430,10 +431,11 @@ export function Validation() {
         <div>
           <div className="fCap">Evidence · independent checks</div>
           <h1>Validation</h1>
-          <p>These are earlier experiments. V5 has numerical checks only. Street flooding remains unverified.</p>
+          <p>Compare saved forecasts with field evidence. Street flooding remains unverified.</p>
         </div>
         <span className="fPill">Experimental models only</span>
       </div>
+      <ProspectiveReview book={book} />
       <section className="fCard">
         <h2>
           <FlaskConical />

@@ -165,7 +165,17 @@ function agrees(book: Log, saved: Issue) {
 export function batch56(texts: string[], input: Log, now: number, attested: boolean) {
   if (!attested || !texts.length || texts.length > 31 || !Number.isSafeInteger(now))
     throw Error('Confirm the sources and use 1 to 31 daily CSVs.')
+  const review = corroborate(texts, input, now)
+  let step = review.next()
+  while (!step.done) step = review.next()
+  const { matchedRows: _rows, ...summary } = step.value
+  return summary
+}
+
+// Yield after each daily replay so the longer V6 review can release the browser thread.
+export function* corroborate(texts: string[], input: Log, now: number) {
   const book = readBook(input)
+  const matchedRows: { day: string; area: number; wet: number; base: number; issued: number }[] = []
   const sheets = texts.map(parseSheet).sort((a, b) => a[0].day.localeCompare(b[0].day))
   if (new Set(sheets.map((rows) => rows[0].day)).size !== sheets.length)
     throw Error('Use only one sheet per date.')
@@ -237,12 +247,15 @@ export function batch56(texts: string[], input: Log, now: number, attested: bool
       base.push(f.areas[index].base)
       adjusted.push(f.areas[index].p)
       truth.push(label.value)
+      matchedRows.push({ day, area: index, wet: label.value, base: f.areas[index].base, issued: f.areas[index].p })
       if (f.counts.some((n) => n > 0)) updated++
       matched = true
     }
     if (matched) days++
+    yield day
   }
   return {
+    matchedRows,
     days,
     updated,
     skipped,

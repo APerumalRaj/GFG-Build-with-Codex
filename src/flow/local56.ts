@@ -4,7 +4,7 @@ import { WARNING } from '../engine'
 import { cellZones, type Setup } from './core'
 import { manning, networks } from './drainage'
 import { readBook, recordKey } from './book'
-import { effectiveLabels, empty, issue, type Log, type Issue } from './learn'
+import { effectiveLabels, evidenceCounts, empty, issue, type Log, type Issue } from './learn'
 import { metrics, percent } from './accuracy'
 import { parseSheet, auditReports } from './field53'
 export { rain }
@@ -179,7 +179,7 @@ export function* corroborate(texts: string[], input: Log, now: number) {
   const sheets = texts.map(parseSheet).sort((a, b) => a[0].day.localeCompare(b[0].day))
   if (new Set(sheets.map((rows) => rows[0].day)).size !== sheets.length)
     throw Error('Use only one sheet per date.')
-  const ids = new Map<string, number>(),
+  const ids = evidenceCounts(book, now + 1),
     markers = new Map<string, Set<string>>(),
     points = new Map<string, Set<string>>()
   const id = (ref: string) => ref.toUpperCase()
@@ -188,8 +188,6 @@ export function* corroborate(texts: string[], input: Log, now: number) {
     if (!table.has(k)) table.set(k, new Set())
     table.get(k)!.add(v)
   }
-  for (const l of [...book.labels, ...(book.amendments ?? [])])
-    if (l.stamp <= now && l.evidence) count(l.evidence.ref)
   for (const row of sheets.flat()) {
     if (row.ref) count(row.ref)
     if (row.marker) {

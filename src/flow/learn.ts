@@ -61,11 +61,33 @@ export function effectiveLabels(log: Log, asOf = Infinity): Observation[] {
   }
   return [...records.values()]
 }
+// Exclusive cutoff. A withdrawn or superseded ID stays reserved in the audit trail.
+export function evidenceCounts(log: Log, before = Infinity) {
+  const ids = new Map<string, number>()
+  for (const entry of [...log.labels, ...(log.amendments ?? [])]) {
+    if (entry.stamp >= before || !entry.evidence) continue
+    const id = entry.evidence.ref.toUpperCase()
+    ids.set(id, (ids.get(id) ?? 0) + 1)
+  }
+  return ids
+}
+
+// Keep the original log intact, including legacy and ambiguous records.
+export function eligibleLabels(log: Log, before = Infinity) {
+  const ids = evidenceCounts(log, before)
+  const issues = new Map(log.issues.map((i) => [i.f.day, i]))
+  return effectiveLabels(log, before).filter((l) => {
+    const source = issues.get(l.day)
+    return source && source.f.stamp < l.stamp && l.day < localDay(l.stamp) &&
+      validEvidence(l.evidence, l.area) && ids.get(l.evidence.ref.toUpperCase()) === 1
+  })
+}
+
 export function learn(log: Log, now: number) {
   const w = [...base],
     counts = [0, 0]
-  const order = effectiveLabels(log, now)
-    .filter((l) => l.area >= 0 && l.stamp < now)
+  const order = eligibleLabels(log, now)
+    .filter((l) => l.area >= 0)
     .sort((a, b) => a.stamp - b.stamp || a.area - b.area)
   for (const l of order) {
     const a = log.issues.find((i) => i.f.day === l.day)?.areas[l.area]
@@ -146,15 +168,15 @@ export function verify(log: Log, body: any, now: number): Log {
       (!Number.isFinite(value) || (area === -1 ? value < 0 || value > 1500 : value !== 0 && value !== 1)))
   )
     throw Error('Enter a verified result for a completed day with a saved forecast.')
+  if (evidenceCounts(log).has(evidence.ref.toUpperCase()))
+    throw Error('Use a new evidence ID. This ID already appears in the book.')
   const original = log.labels.find((x) => x.day === day && x.area === area)
   if (correcting) {
     const history = (log.amendments ?? []).filter((a) => a.day === day && a.area === area)
     if (
       !original ||
       !validReason(reason) ||
-      now <= (history.at(-1)?.stamp ?? original.stamp) ||
-      history.some((a) => a.evidence.ref === evidence.ref) ||
-      original.evidence?.ref === evidence.ref
+      now <= (history.at(-1)?.stamp ?? original.stamp)
     )
       throw Error('Amend an existing result with a new evidence ID, reason and later timestamp.')
     return {
@@ -200,12 +222,12 @@ export function compare(log: Log, data: any, now: number): Log {
   }
   return { ...log, proxies }
 }
-export function scores(log: Log) {
+export function scores(log: Log, before = Infinity) {
   const mse = (x: number[]) => (x.length ? sum(x) / x.length : null)
   const wet: number[] = [],
     fixed: number[] = [],
     rain: number[] = []
-  for (const l of effectiveLabels(log)) {
+  for (const l of eligibleLabels(log, before)) {
     const i = log.issues.find((i) => i.f.day === l.day)!
     if (l.area === -1) rain.push((i.gauge - Number(l.value >= 5)) ** 2)
     else {

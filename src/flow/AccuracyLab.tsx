@@ -502,7 +502,7 @@ function Field({ value }: { value: FieldReview }) {
           )}
           <p>
             Of {value.total} completed checkpoint opportunities, {value.unattributed} lack a reference on an
-            existing label. Missing, withdrawn and unattributed results stay unknown. Corrections apply only to the
+            existing label. Missing, withdrawn, reused and unattributed results stay unknown. Corrections apply only to the
             outcome.
           </p>
         </>

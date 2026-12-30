@@ -3,7 +3,7 @@ import gaugeFit from '../../data/flow/gauge52.json'
 import airport from '../../data/flow/airportTest52.json'
 import airportFit from '../../data/flow/airportFit52.json'
 import ranks from '../../data/flow/ranks52.json'
-import { effectiveLabels, localDay, type Log } from './learn'
+import { effectiveLabels, eligibleLabels, localDay, type Log } from './learn'
 import { validEvidence } from './book'
 import { survey } from './core'
 import { WARNING } from '../engine'
@@ -123,14 +123,12 @@ export function checkpointReview(log: Log, now: number) {
   const base: number[] = [],
     learned: number[] = [],
     y: number[] = []
-  let unattributed = 0
-  for (const l of effectiveLabels(log, now + 1)) {
+  const unattributed = effectiveLabels(log, now + 1).filter(
+    (l) => l.area >= 0 && completed.has(l.day) && !validEvidence(l.evidence, l.area),
+  ).length
+  for (const l of eligibleLabels(log, now + 1)) {
     const i = completed.get(l.day)
     if (l.area < 0 || !i?.areas[l.area] || l.day >= localDay(l.stamp) || l.stamp <= i.f.stamp) continue
-    if (!validEvidence(l.evidence, l.area)) {
-      unattributed++
-      continue
-    }
     y.push(l.value)
     base.push(i.areas[l.area].base)
     learned.push(i.areas[l.area].p)

@@ -2,7 +2,7 @@ import { WARNING } from '../engine'
 import { areas, cellZones, run, assess, type Setup, type Assessment } from './core'
 import { networks, manning, modeLabels } from './drainage'
 import { validEvidence } from './book'
-import { effectiveLabels, localDay, type Log } from './learn'
+import { effectiveLabels, evidenceCounts, localDay, type Log } from './learn'
 import { metrics } from './accuracy'
 import fits from '../../data/flow/levelsFit53.json'
 import test from '../../data/flow/levelsTest53.json'
@@ -228,6 +228,7 @@ export function auditReports(rows: Report[], log: Log | null, now: number) {
     learned: number[] = [],
     truth: number[] = []
   const issue = log?.issues.find((i) => i.f.day === rows[0].day)
+  const reserved = log && evidenceCounts(log, now + 1)
   const labels = log ? effectiveLabels(log, now + 1) : []
   const results = rows.map((v) => {
     const index = areas.findIndex((_, i) => pointCode(i) === v.checkpoint)
@@ -239,9 +240,9 @@ export function auditReports(rows: Report[], log: Log | null, now: number) {
       v.notice !== WARNING
     )
       throw Error('Sheet identity mismatch. Use the original checkpoint, date and notice columns.')
-    if (seen.has(index + '') || (v.ref && ids.has(v.ref))) throw Error('Duplicate checkpoint or evidence ID.')
+    if (seen.has(index + '') || (v.ref && ids.has(v.ref.toUpperCase()))) throw Error('Duplicate checkpoint or evidence ID.')
     seen.add(index + '')
-    if (v.ref) ids.add(v.ref)
+    if (v.ref) ids.add(v.ref.toUpperCase())
     const held = (message: string) => ({ index, message, paired: false })
     if (
       !v.status &&
@@ -282,7 +283,7 @@ export function auditReports(rows: Report[], log: Log | null, now: number) {
     const y = v.status === 'wet' ? 1 : 0
     if (existing && existing.value !== y) return held('Conflict with book')
     if (existing) return held('Already recorded in book')
-    if ([...log.labels, ...(log.amendments ?? [])].some((l) => l.stamp <= now && l.evidence?.ref === v.ref))
+    if (reserved?.has(v.ref.toUpperCase()))
       return held('Evidence ID already used in book')
     const p = issue.areas[index]
     base.push(p.base)

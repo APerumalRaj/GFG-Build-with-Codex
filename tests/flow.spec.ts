@@ -1431,3 +1431,27 @@ test('paired stress comparison exports exact snapshot and invalidates after inpu
   await expect(table.getByTestId('stress59-row')).toHaveCount(12)
   await shot(p,'v59-desktop')
 })
+
+test('V6.1 field order preserves every cell without sideways scrolling on phones', async ({page:p}) => {
+  const table = p.getByRole('table', {name:'Field check order'})
+  await expect(table.locator('tbody tr')).toHaveCount(8)
+  await p.evaluate(() => document.fonts.ready)
+  const cells = table.locator('tbody td')
+  const values = await cells.allTextContents()
+  expect(values).toHaveLength(80)
+  for (const width of [320, 390, 768, 1440]) {
+    await p.setViewportSize({width, height: 850})
+    expect(await table.evaluate(t => {
+      const container = t.parentElement!
+      return container.scrollWidth - container.clientWidth
+    }), 'overflow at '+width).toBeLessThanOrEqual(1)
+    expect(await cells.allTextContents()).toEqual(values)
+    expect(await cells.evaluateAll(tds => tds.every(td => td.clientWidth > 0 && td.scrollWidth <= td.clientWidth + 1))).toBe(true)
+  }
+  await p.setViewportSize({width:390,height:844})
+  const target = table.getByRole('button', {pressed:false}).first()
+  const name = await target.innerText()
+  await target.focus()
+  await p.keyboard.press('Enter')
+  await expect(table.getByRole('button', {name,exact:true})).toHaveAttribute('aria-pressed','true')
+})

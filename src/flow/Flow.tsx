@@ -219,6 +219,7 @@ function Impact({ s, edit, r, sim, hour }: Editor & { r: Assessment; sim: Simula
     </div>
   )
 }
+const fieldColumns = ['Area', 'Exposed', 'Buildings', 'Transfers', 'Requests', 'A', 'B', 'C', 'D', 'Unmatched']
 function ResponsePlan({ r, s, edit, sim }: Editor & { r: Assessment; sim: Simulation }) {
   const reduced = useMemo(() => assess({ ...s, officeCut: 70, schoolCut: 90 }, sim, r.t.t), [s, sim, r.t.t])
   return (
@@ -232,13 +233,13 @@ function ResponsePlan({ r, s, edit, sim }: Editor & { r: Assessment; sim: Simula
           Confirm local levels, road barriers and staffed places first. Areas are approximate catchments around
           eight map points. Housing counts use mapped tags.
         </p>
-        <div className="fScroll">
-          <table>
+        <div className="fScroll fieldOrder">
+          <table aria-label="Field check order" role="table">
             <thead>
               <tr>
-                {['Area', 'Exposed', 'Buildings', 'Transfers', 'Requests', 'A', 'B', 'C', 'D', 'Unmatched'].map(
+                {fieldColumns.map(
                   (t) => (
-                    <th key={t}>{t}</th>
+                    <th key={t} scope="col">{t}</th>
                   ),
                 )}
               </tr>
@@ -258,7 +259,9 @@ function ResponsePlan({ r, s, edit, sim }: Editor & { r: Assessment; sim: Simula
                     </button>
                   </td>
                   {[a.exposed, a.build, a.moved, a.need, ...a.assigned, a.gap].map((v, k) => (
-                    <td key={k}>{fmt(v)}</td>
+                    <td key={k} data-label={k >= 4 && k < 8 ? 'Centre ' + fieldColumns[k + 1] : fieldColumns[k + 1]}>
+                      {fmt(v)}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -475,7 +478,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V6.0</sup>
+            CrisisRoute <sup>V6.1</sup>
           </div>
           <nav>
             {nav.map((v, i) => (

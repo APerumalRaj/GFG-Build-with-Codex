@@ -4,7 +4,7 @@ import { ArrowRight, Database, RotateCcw, FlaskConical, Download, ArrowDownToLin
 import { WARNING } from '../engine'
 import { areas, fmt } from './core'
 import { coords } from '../pilot/model'
-import { channel, localDay, learn, scores, effectiveLabels, sum, round, type Log, type Issue } from './learn'
+import { channel, localDay, learn, scores, effectiveLabels, eligibleLabels, evidenceCounts, sum, round, type Log, type Issue } from './learn'
 import { validEvidence, amendmentReasons, type AmendmentReason, type Evidence } from './book'
 import { download } from './controls'
 import dev from '../../data/flow/develop.json'
@@ -40,12 +40,18 @@ export function Records({
     [withdraw, setWithdraw] = useState(false),
     [reason, setReason] = useState<AmendmentReason>('incorrect-value')
   const evidence: Evidence = { kind: area === -1 ? 'gauge' : source, ref }
-  const today = localDay(Date.now()),
+  const now = Date.now()
+  const today = localDay(now),
     i = log.issues.find((j) => j.f.day === choice) ?? log.issues.at(-1)
-  const { counts } = learn(log, Date.now()),
-    score = scores(log)
-  const effective = effectiveLabels(log)
-  const observed = (area: number) => effective.find((l) => l.day === i?.f.day && l.area === area)
+  const { counts } = learn(log, now + 1),
+    score = scores(log, now + 1)
+  const effective = effectiveLabels(log, now + 1)
+  const eligible = eligibleLabels(log, now + 1)
+  const held = effective.length - eligible.length
+  const reused = evidenceCounts(log).has(ref.toUpperCase())
+  const recorded = (area: number) => effective.find((l) => l.day === i?.f.day && l.area === area)
+  const observed = (area: number) => eligible.find((l) => l.day === i?.f.day && l.area === area)
+  const selected = recorded(area)
   const original = log.labels.find((l) => l.day === i?.f.day && l.area === area)
   const amendments = (log.amendments ?? []).filter((l) => l.day === i?.f.day && l.area === area)
   const proxy = log.proxies.find((l) => l.day === i?.f.day)
@@ -109,6 +115,12 @@ export function Records({
           {score.nRain} gauge checks
         </div>
       </div>
+      {held > 0 && (
+        <p role="status">
+          {held} held outside scoring and learning. Missing or reused evidence IDs count as unknown.
+          Check the original reports before adding a correction with a new ID.
+        </p>
+      )}
       <section className="fCard">
         <h2>
           <Database />
@@ -120,7 +132,7 @@ export function Records({
           field check updates the experimental classifier. Lower Brier loss means smaller probability errors.
         </p>
         <p>
-          Corrections preserve original outcomes and only affect future learning. Scores use the latest effective
+          Corrections preserve original outcomes and only affect future learning. Scores use the latest eligible
           outcome. Old predictions stay frozen. Experimental models have no influence on routes or allocations.{' '}
           {hosted
             ? 'The first successful save for each date is shared across your private site.'
@@ -241,16 +253,18 @@ export function Records({
                   {original && !amending ? (
                     <div>
                       <b>
-                        {observed(area)
-                          ? amendments.length
-                            ? 'Recorded · amended'
-                            : 'Recorded · locked'
-                          : 'Withdrawn · unknown'}
+                        {!selected
+                          ? 'Withdrawn · unknown'
+                          : !observed(area)
+                            ? 'Held · unknown'
+                            : amendments.length
+                              ? 'Recorded · amended'
+                              : 'Recorded · locked'}
                       </b>
                       <p>
-                        {observed(area)?.evidence
-                          ? observed(area)!.evidence!.kind + ' · ' + observed(area)!.evidence!.ref
-                          : observed(area)
+                        {selected?.evidence
+                          ? selected.evidence.kind + ' · ' + selected.evidence.ref
+                          : selected
                             ? 'Earlier attestation · evidence reference unavailable'
                             : 'No effective outcome'}
                       </p>
@@ -371,6 +385,7 @@ export function Records({
                         />
                       </label>
                     </div>
+                    {reused && <p role="alert">Use a new evidence ID. This ID already appears in the book.</p>}
                     <label className="fInline">
                       <input type="checkbox" checked={confirmed} onChange={(e) => confirm(e.target.checked)} />I
                       checked the source, location and date. This appends a dated record and preserves original
@@ -381,6 +396,7 @@ export function Records({
                       disabled={
                         loading ||
                         !confirmed ||
+                        reused ||
                         !validEvidence(evidence, area) ||
                         (!(amending && withdraw) && (!val || +val < 0 || +val > 1500))
                       }

@@ -1,6 +1,6 @@
 import { WARNING } from '../engine'
 import { areas } from './core'
-import { issue, verify, localDay, dayMs, effectiveLabels, empty, type Log } from './learn'
+import { issue, verify, localDay, dayMs, eligibleLabels, empty, type Log } from './learn'
 import { readBook } from './book'
 import { parseSheet, fieldTemplate, blank } from './field53'
 import { corroborate } from './local56'
@@ -159,7 +159,7 @@ export function* review60(input: Log, calendar: string, texts: string[], now: nu
       missingIssues++
       continue
     }
-    const prior = effectiveLabels(book, f.f.stamp)
+    const prior = eligibleLabels(book, f.f.stamp)
     if (prior.some((l) => l.area >= 0 && dates.get(l.day) === episode)) g.seen = true
     for (const row of verified.matchedRows.filter((r) => r.day === day)) {
       g.rows.push({

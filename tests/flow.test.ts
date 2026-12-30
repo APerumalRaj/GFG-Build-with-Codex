@@ -163,7 +163,7 @@ describe('forward-only learning', () => {
     expect(() => verify(log, a, now + dayMs)).toThrow()
     expect(() => issue(log, f)).toThrow()
     const wet = verify(log, a, after),
-      more = verify(wet, { ...a, area: 2, value: 0 }, after + 10)
+      more = verify(wet, { ...a, area: 2, value: 0, evidence: { kind: 'field', ref: 'SYNTH-002' } }, after + 10)
     expect(() => verify(more, a, after + 5)).toThrow()
     expect(learn(more, after).counts).toEqual([0, 0])
     expect(learn(more, after + 50).counts).toEqual([1, 1])

@@ -1,4 +1,5 @@
 import { Sensitivity } from './Sensitivity'
+import { Robust59 } from './InterventionStress'
 import { useEffect, useState, useMemo } from 'react'
 import {
   Route,
@@ -474,7 +475,7 @@ export default function Flow() {
             <i>
               <Route />
             </i>
-            CrisisRoute <sup>V5.8</sup>
+            CrisisRoute <sup>V5.9</sup>
           </div>
           <nav>
             {nav.map((v, i) => (
@@ -703,6 +704,7 @@ export default function Flow() {
               depth or building damage.
             </p>
             <Sensitivity s={s} r={r} />
+            <Robust59 s={s} hour={hour} />
             <ResponsePlan {...{ s, edit, r, sim }} />
             {open && <Settings s={s} edit={edit} close={() => settings(false)} />}
           </>

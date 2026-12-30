@@ -933,3 +933,12 @@
 .flow .fRouteDiff p {
   margin-bottom: 0;
 }
+
+/* Keep the stress screen's adverse outcomes legible without a giant text column. */
+.flow .stress59 th:last-child,
+.flow .stress59 td:last-child {
+  white-space: normal;
+  min-width: 12rem;
+  max-width: 19rem;
+  overflow-wrap: anywhere;
+}

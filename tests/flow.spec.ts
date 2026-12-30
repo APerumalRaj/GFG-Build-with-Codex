@@ -1400,3 +1400,34 @@ test('V5.8 three pilot views fit eight viewport widths', async ({ page: p }) => 
     }
   }
 })
+
+test('paired stress comparison exports exact snapshot and invalidates after input changes', async ({ page: p }) => {
+  await p.setViewportSize({width:390,height:844})
+  await click(p, 'Run paired stress test')
+  const table = p.getByRole('table', {name:'Paired intervention stress results'})
+  await expect(table.getByTestId('stress59-row')).toHaveCount(12)
+  await expect(table.getByText('Compound stress', {exact:true})).toHaveCount(3)
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  const pending = p.waitForEvent('download')
+  await click(p, 'Export stress comparison')
+  const data = JSON.parse(await readFile(await (await pending).path(),'utf8'))
+  expect(data.warning).toBe(WARNING)
+  expect(data.hour).toBe(3)
+  expect(data.cases).toHaveLength(4)
+  const rows = table.getByTestId('stress59-row')
+  for (const [i,c] of data.cases.entries()) for (const [j,option] of c.plans.entries()) {
+    const cells = rows.nth(i*3+j).getByRole('cell')
+    expect(await cells.nth(1).innerText()).toContain(Math.round(option.metrics.gap).toLocaleString('en-IN'))
+    expect(await cells.nth(2).innerText()).toContain(Math.round(option.metrics.blocked).toLocaleString('en-IN'))
+    expect(await cells.nth(3).innerText()).toContain(Math.round(option.metrics.stranded).toLocaleString('en-IN'))
+  }
+  expect(data.cases[3].setup.capacity).toEqual(data.snapshot.capacity.map((n:number)=>Math.floor(n/2)))
+  await shot(p,'v59-phone')
+  await p.getByLabel('Hour',{exact:true}).fill('9')
+  await expect(p.getByText('Inputs changed — run again', {exact:false})).toBeVisible()
+  await expect(p.getByRole('button',{name:'Export stress comparison'})).toHaveCount(0)
+  await p.setViewportSize({width:1440,height:1024})
+  await click(p,'Run paired stress test')
+  await expect(table.getByTestId('stress59-row')).toHaveCount(12)
+  await shot(p,'v59-desktop')
+})

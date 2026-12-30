@@ -1,6 +1,6 @@
 {
   "name": "crisisroute",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/worker.mjs",
-    "test": "vitest run --maxWorkers=2 tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts tests/hydraulics.test.ts tests/review.test.ts tests/accuracy.test.ts tests/field.test.ts tests/levels54.test.ts tests/rapid55.test.ts tests/local56.test.ts tests/timed57.test.ts tests/audit58.test.ts",
+    "test": "vitest run --maxWorkers=2 tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts tests/hydraulics.test.ts tests/review.test.ts tests/accuracy.test.ts tests/field.test.ts tests/levels54.test.ts tests/rapid55.test.ts tests/local56.test.ts tests/timed57.test.ts tests/audit58.test.ts tests/robust59.test.ts",
     "test:browser": "playwright test",
     "check": "npm run verify:data && npm run verify:history && npm run verify:accuracy && npm test && npm run build && npm run test:browser",
     "verify:data": "node scripts/verify-data.mjs",

@@ -72,3 +72,9 @@ A runnable HTML file, source archive, original operating instructions and playbo
 
 ## CR-17 · V5.9
 The CR-16 synchronization made the public-safe history available and verified hosted CI at 2c06b890e28b007cd1e9f50508145264dc174e99 (run 52590244053; actual successful offline artifact matched V5.8). The earlier blocked GitHub row is historical, not present state. V5.9 preserves this baseline and improves exercise decision transparency. The paired stress screen is a local simulation, not a hydraulic or operational validation. The exact V5.9 remote revision and hosted outcome must be read back after push. Independent reviewer trials, completed actual field labels, data rights, workshop eligibility and actual developer setting evidence remain unresolved.
+
+## CR-18 · V6.0 review candidate
+
+V5.9 is confirmed on GitHub at d7067ff with a successful hosted run and byte-identical download. V6.0 is a runnable offline rehearsal with the [same release boundary](PUBLICATION-SCOPE.md). The V6.0 workflow result must be attached to its exact final revision after publication. Preserve d7067ff for rollback. No new redistribution of upstream records. Keep private research receipts and small-sample reports separate from the public archive and any final organizer pack.
+
+The most useful next steps are independent field corroboration and an actual planner comparison, plus timely review of the two pending research receipts. Complete rights, eligibility and evidence checks separately. No contest submission or live deployment is part of V6.0.

@@ -70,3 +70,11 @@ For Tharamani's 2025 ≥25 mm report screen, keep fit57.json model zero fixed. E
 
 ## CR-17 · V5.9 paired intervention robustness (non-learning)
 Do not train or promote on the consumed rainfall windows after V5.8's failure. V5.9 preserves the original simulator and all frozen statistical candidates and applies a transparent deterministic paired screen on hypothetical cases. Four conditions and three alternatives locked in V59-PROTOCOL.md before implementation. Full-precision district and per-area deterioration checks reject a favorable district total that worsens another outcome. No probability, cost optimization, label, target threshold or operational model update. V59-RESULTS.md records four synthetic replays, including all six wet candidate trade-offs and dry ties. This is an improvement in decision transparency, not demonstrated predictive accuracy. Developer setting and token usage not available.
+
+## CR-18 · V6.0 · 30 December 2026 IST
+
+Retain the V4.1 street issue contract, saved fixed weights and original learning rule. No new model or refit. The V5.8 rolling adjustment missed 6/14 qualifying reports and the fixed model missed 4/14. Substituting a new calibration on those retired dates would undermine the comparison. V6.0 tests the original predictions against separately corroborated evidence using the [predeclared screen](V60-PROTOCOL.md). The [examples](V60-RESULTS.md) are synthetic. No qualifying new field dataset was available. Keep the learner in research mode.
+
+Separate targets remain frozen. The earlier V5.5 four-reservoir receipt was reproduced. A V5.7 airport research receipt was acquired before the interval and independently re-fetched inputs reproduced it. Neither has a due outcome at this review. No thresholds changed and no proxy enters street training.
+
+Developer configuration is distinct from the application models. The initial protocol records the runtime identification available at planning. It provides no selector capture, reasoning-effort setting or scoped token measurement. No verified manual switch or new configuration credit is claimed. The task combined timestamp checks, statistical comparison and browser regression under one scope.

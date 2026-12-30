@@ -77,3 +77,11 @@ Owner authorized a public-safe history transfer through V5.8. The original 98 de
 
 ## CR-17 · V5.9 · 30 December 2026 IST
 Local branch v59-work, parent verified public V5.8 2c06b89. Protocol 4e5eea9; implementation ea634ac. [Protocol](V59-PROTOCOL.md) and [results](V59-RESULTS.md) preserve four predeclared paired stress variants, three interventions and per-area/aggregate deterioration checks. A default H+3 clearance changes unmatched requests 2,846 → 2,752, whereas compound stress clearance changes 6,961 → 7,152. Combined pumping and clearance lowers default gap to 2,372 but worsens at least one local outcome. All wet candidate screens had trade-offs; dry comparison had no improvement. No forecast, hydraulic or learning model changes. Not a proof of predictive accuracy or field benefit. New source-only install/build reproduced exact offline SHA 8545b5998f79b87d04f4cff3558b46e8cf9f1d512d81496c0e4d054a3133f80a (2,704,669 bytes). Keep V5.8 available for rollback; no site, private book or competition submission action.
+
+## CR-18 · V6.0 · 30 December 2026 IST
+
+The V5.9 synchronization gap closed with a verified push of all three pending commits and a matching download from [Actions 52664669070](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52664669070). Rollback remains d7067ff. V6.0 [protocol](V60-PROTOCOL.md) at 54b67c1 preceded implementation 6be3af2. See [review and reproduction](V60-RESULTS.md) and [engineering checks](evidence/CHECKS.md).
+
+**Validation** compares a saved issue with the frozen reference across independently defined weather periods. Missing outcomes remain visible, same-event learning is excluded from the primary comparison and corrections are counted at review time. Separate synthetic and private workflows preserve the original records. The release adds no verified improvement in street prediction. Earlier studies remain retired, no model was promoted and no live deployment, service modification or submission took place.
+
+Next, check the existing reservoir and airport receipts when due and keep collecting independent field evidence under the frozen protocol. Confirm an independent planner trial and eligibility before submission. Verify the exact release SHA in GitHub Actions. The post-push outcome is recorded separately to avoid a self-referencing commit.

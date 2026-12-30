@@ -1,5 +1,9 @@
 # CrisisRoute · judge navigation and evidence guide
 
+**V6.0 · 30 December 2026 IST.** Start with [the offline build](../../README.md). In Simulation, run the V5.9 paired intervention stress test to see who may be worse off when an aggregate improves. In Validation, run the V6.0 synthetic example, check the 15 unknown outcomes and inspect the held comparison. Both examples demonstrate safeguards. Neither measures actual flood response. See [CR-17 findings](../V59-RESULTS.md), [CR-18 findings](../V60-RESULTS.md), [checks](CHECKS.md) and [the push runs](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml). Verify the commit displayed on each run before relying on its artifacts.
+
+### Earlier repository synchronization
+
 30 December 2026 IST. Scope: V5.8 through CR-15, plus public repository reconciliation. No new forecast model or product features in the synchronization milestone. This is a self-assessment, not an organizer score, and is not the private Codex Evidence Pack.
 
 ## Organizer requirements

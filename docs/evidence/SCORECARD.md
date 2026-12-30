@@ -279,3 +279,17 @@ The entire preceding CR-14 subcriterion table still applies with the following d
 
 ## CR-17 · V5.9 developer review (not an independent organizer score)
 Retain the 78/100 previously documented internal score (conditional 89) pending an exact-version hosted CI outcome and independent evaluation; no extra marks for synthetic counts or additional commits. CR-16 closed the public history and prior-version hosted CI evidence gate. This milestone demonstrates a new deterministic paired intervention check, explicit local harm despite district improvement, test-first development and failed build corrections. It improves reliability of the rehearsal explanation, not observed prediction quality. Track lifecycle and engineering credit on verified current tests and CI, not a presumed score. Actual developer selector, reasoning effort, session ID and usage unavailable; no switch claimed. Independent field/user evidence, confirmed eligibility and source rights remain open.
+
+## CR-18 · V6.0 developer review · 30 December 2026 IST
+
+Carry forward the prior internal baseline, **78/100**. No fresh independent grade. The earlier conditional estimate of 89 is a scenario only. There is no verified 90+ outcome.
+
+| Rubric | Carry-forward | What can now be inspected | Missing proof |
+|---|---:|---|---|
+| Lifecycle | 27/30 | Protocol 54b67c1, implementation 6be3af2, prior release CI readback and clean source replay in CHECKS | Third-party review and confirmed routine forecast cycle |
+| Codex capability | 24/25 | Git reconciliation, issue reproduction, browser failures and correction, numerical cross-check | Full original interaction record |
+| Model and effort | 6/20 | MODEL-REGISTRY and initial planning entry | Exact selector, reasoning effort and scoped usage. No retrospective credit |
+| Engineering | 13/15 | Reproducible HTML, correction timing, diagnostic and primary separation, tested aggregate export | Physical-device and independent accessibility assessment |
+| Originality and value | 8/10 | V59-RESULTS intervention trade-offs and V60-RESULTS evidence weighting reversal | Measured district-user value and independent street validation |
+
+Do not award extra marks for repeating suites, synthetic reports, aggregate counts or code volume. Verify the exact hosted run, source rights, contest window and private evidence coverage separately.

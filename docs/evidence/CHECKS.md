@@ -121,3 +121,33 @@ Hosted CI must be checked against the exact published revision. See the GitHub A
 Protocol 4e5eea9 before implementation ea634ac. Initial targeted test failed for missing module; six passed after implementation. Initial TypeScript build failed on status inference and replay found a different-path-case error; explicitly typed status and renamed component. Targeted browser test passed and screenshot feedback improved wrapping of adverse outcomes before final build. Full Python discovery 70 passed. Full `CRISISROUTE_CHROMIUM=/tmp/chromium npm run check` ran on Node 24.24.0 and Chromium 143.0.7499.0: prior history/accuracy/data checks, 196 TS (15 files), production compile/build and 71 browser workflows passed. Offline validator passed five data credits, HTML 2,704,669 bytes, sha256 8545b5998f79b87d04f4cff3558b46e8cf9f1d512d81496c0e4d054a3133f80a. 337 software tests, none skipped in those suites. See [V59-RESULTS](../V59-RESULTS.md). Separate extracted implementation clean build matched exactly after online npm ci; offline-only install failed ENOTCACHED. Source data, core, original learning, forecast book/worker and CI workflow unchanged. This is software verification, not measured prediction or evacuation accuracy.
 
 GitHub connector's write operation returned 403 Resource not accessible by integration. Authorized normal Git push requires usable authentication. Prior V5.8 hosted CI is run 52590244053; V5.9 hosted results must be checked for exact final SHA separately. Private raw test logs, screenshots and synchronization record remain outside Git.
+
+## CR-17 remote completion · 30 December 2026
+
+The earlier authentication blocker was resolved. An ordinary push advanced main from 2c06b89 to d7067ffcbdf736002036d569a2828cfcb34dfab3. Git readback confirmed the exact revision with 105 reachable commits. [Actions 52664669070](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52664669070) ran from 02:40:05 to 02:43:16 UTC and succeeded. The downloaded offline artifact matched the original V5.9 HTML byte for byte and the published SHA-256 above.
+
+## CR-18 · V6.0 comparison · 30 December 2026
+
+Protocol 54b67c1. Implementation 6be3af2. Node 24.24.0, Python 3.12.16, Chromium 143.0.7499.0.
+
+| Check | Observed result and response |
+|---|---|
+| Targeted Vitest on prospective60 and local56 | First run failed on missing module. A privacy assertion then incorrectly included the review timestamp in its ban on observation dates. Assert its precise value separately. Add a complete episode with within-event training. 17/17 passed. |
+| Browser fixture loading | Playwright could not load JSON imported by the simulator in the Node test process. Bundle the synthetic fixture using the existing esbuild dependency. All three new workflows executed. |
+| Narrow display | First full browser pass had 73 passes and one failure. Transposition alone left a 297 px table in a 271 px container. Fixed layout reduced the overflow but inherited nowrap still affected cells. Set wrapping on individual cells and test both table containers and cells. Final focused run passed 3/3 including 320, 390 and 1280 px. |
+| Original forecasts and controls | Synthetic withdrawals, altered issues, proxies, missing dates, repeated evidence, contamination, unequal groups, intervals, calendar validation and export reset covered. No verified operational data used. |
+| Numerical replays | Run the esbuild and Node commands from [V60-RESULTS](../V60-RESULTS.md) and [V59-RESULTS](../V59-RESULTS.md). All reference arithmetic passed and V5.9 replay output was byte-identical to the retained study. |
+| Clean install | Extracted git archive of 6be3af2 and ran npm ci --no-audit --no-fund --prefer-offline, npm run build, node scripts/validate-artifact.mjs --offline and cmp. Clean and working HTML were identical. Five credit inputs verified. |
+| Immutable offline identity | 2,722,313 bytes, SHA-256 `065b253b7cd2c02bd8e7e1448c3ed58b6808dda0daf3b1ff07eb81aea79c80a8`. |
+
+A separate synthetic capacity test reversed 120 daily files and covered 960 checkpoint-days. All 960 matched with 4 to 16 hours of lead, and the parser rejected a 121st day. The inputs stayed unchanged. Its initial export assertion repeated the timestamp error. The corrected check verified the exact review time separately and found no synthetic dates or evidence identifiers elsewhere. This additional test is outside the suite count. Its private harness and logs are retained in the supplement. It measures capacity only.
+
+Final local regression, 30 December 2026, 08:50:47–08:57:17 IST. The implementation tree matched 6be3af2. The following sequence passed after the mobile correction.
+
+~~~sh
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+CRISISROUTE_CHROMIUM=/tmp/chromium npm run check
+node scripts/validate-artifact.mjs --offline
+~~~
+
+70 Python tests, 203 Vitest tests in 16 files and 74 headless browser workflows passed. The sequence also verified 39 data inputs, rebuilt the HTML, checked its identity and verified the credits. These are software results. No field performance or independent review is inferred. The final GitHub receipt belongs with the release supplement and the workflow run for the pushed revision.

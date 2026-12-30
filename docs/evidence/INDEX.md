@@ -167,3 +167,15 @@ Actual selected command output is now public-safe in [historical test excerpts](
 | Document / Ship | README, STATUS, protocol, results, model record; clean source install and byte-identical HTML proof | Offline release; exact remote and hosted CI separately verified if access available |
 | Automate | Full Python and npm check, offline validator; original hosted workflow unchanged | Report actual final CI status rather than assume it |
 | Model discipline | Exact model selector, effort, token usage and session ID unavailable; no switch claimed | No additional setting marks |
+
+## CR-18 · V6.0 · 30 December 2026 IST
+
+| Evidence | Stage and rubric | Outcome | Boundary or next check |
+|---|---|---|---|
+| CR18-U | Understand and plan · lifecycle | V5.8 missed detections and the pre-existing prospective plan motivated [54b67c1](../V60-PROTOCOL.md), recorded at 08:03 IST | No new independent street outcomes |
+| CR18-B | Build · capability and engineering | 6be3af2 at 08:52 IST, shared corroboration, local review, cancellation, synthetic fixture, aggregate download | Reviewer checks provenance and period independently |
+| CR18-T | Test and review · engineering and capability | [Checks](CHECKS.md), original failures, fixed mobile layout and [replay](../../scripts/replay60.ts) | Headless viewport checks, no human trial |
+| CR18-D | Document · lifecycle and usefulness | [Review guide](../V60-RESULTS.md), README, architecture, model registry and status | Synthetic evidence only |
+| CR18-S | Ship and automate · lifecycle | [V5.9 Actions](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52664669070) succeeded, V6.0 clean build matched at 08:52 IST. Check [current workflow](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml) by SHA | Exact post-push receipt retained separately. No external site deployment |
+| CR18-M | Model discipline | [Registry](../MODEL-REGISTRY.md) records fit decision and runtime evidence limitations | Effort, manual selector and scoped usage unverified |
+| CR18-P | Prospective research · user value | Earlier four-site receipt reproduced. Airport receipt acquired at 08:02 IST before the interval. Premature evaluation rejected in both cases | Outcomes pending, no street labels. No inference of automation success from scheduler status alone |

@@ -116,3 +116,8 @@ The owner has authorized publication of public-safe CrisisRoute source and lifec
 
 ## V5.9 · CR-17
 Read CODEX_COMPETITION_PLAYBOOK.md, STATUS, evidence index and V59-PROTOCOL/V59-RESULTS before future work. Keep all consumed scientific windows retired. Run full Python discovery and npm run check with compatible Chromium, validate offline artifact, and replay scripts/replay59.ts as described in README. Paired stress cases are hypothetical and unweighted; never promote a non-worsening screen into a real recommendation. Preserve exact per-area comparisons and stale-result invalidation; keep owner forecast service, private data and raw evidence separate. Observe verified push and CI for each future authorized public milestone.
+
+## V6.0 · CR-18 prospective comparison
+Keep all existing instructions. Read CODEX_COMPETITION_PLAYBOOK.md at the beginning of every development and evaluation task. Check STATUS, evidence INDEX, V60-PROTOCOL, V60-RESULTS and PROSPECTIVE-EVALUATION. Run the full Python suite, npm run check, offline validator and the two arithmetic replays in V59-RESULTS and V60-RESULTS. Verify the remote commit and its exact Actions result after each authorized milestone push.
+
+Preserve first forecasts, amendments, withdrawals and the complete planned calendar. Keep incomplete and same-episode learning groups out of the main comparison. Never treat a simulation, model estimate, reservoir outcome or airport code as a confirmed street observation. Keep research files, exported logs and reviewer material out of Git. Check the existing reservoir and airport receipts only when due, using the unchanged methods and separate folders. No automatic model promotion, public alert or private service change.

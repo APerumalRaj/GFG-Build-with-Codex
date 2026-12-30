@@ -156,3 +156,14 @@ CR15-R · Ship and Automate. The first clean byte comparison at a139d3a exposed 
 The original private artifact and bundle remain unchanged. Only public-safe evidence and source are part of the reconciliation. Report exact remote head and CI outcome only when observed.
 
 Actual selected command output is now public-safe in [historical test excerpts](check-runs/HISTORICAL-EXCERPTS.md) and [CR-16 local regression](check-runs/CR16-LOCAL.md). The original complete logs remain separate. The reconstructed V5.8 app passed all 330 software checks and rebuilt the saved offline HTML byte for byte.
+
+## CR-17 · V5.9 · Paired intervention stress screen
+
+| Stage | Evidence and outcome | Limit |
+|---|---|---|
+| Understand / Plan | 4e5eea9, V59-PROTOCOL.md; V5.8 failed both rainfall detection and promotion gates | New ground truth unavailable; no reuse of retired intervals |
+| Build | ea634ac, robust59.ts, InterventionStress.tsx, replay59.ts; per-area and aggregate paired outcomes, no stale export | Existing simulator only; no new physical parameter or prediction |
+| Test / Review | Six unit cases, independently reconstructed 12 matched outputs, four synthetic exercises, browser export and responsive check; V59-RESULTS.md | Developer review, not a professional trial |
+| Document / Ship | README, STATUS, protocol, results, model record; clean source install and byte-identical HTML proof | Offline release; exact remote and hosted CI separately verified if access available |
+| Automate | Full Python and npm check, offline validator; original hosted workflow unchanged | Report actual final CI status rather than assume it |
+| Model discipline | Exact model selector, effort, token usage and session ID unavailable; no switch claimed | No additional setting marks |

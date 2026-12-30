@@ -8,9 +8,9 @@ A solo Build with Codex prototype for district teams to rehearse decisions under
 
 Review the [judge guide](docs/evidence/JUDGE-GUIDE.md), [lifecycle evidence index](docs/evidence/INDEX.md), [history cross-reference](docs/evidence/GIT-HISTORY.md), [publication scope and data limitations](docs/evidence/PUBLICATION-SCOPE.md) and [internal rubric scorecard](docs/evidence/SCORECARD.md). Original commit identifiers in older reports map to reconstructed public revisions. The private Codex evidence supplement and owner forecast service are not published here. Check the latest actual GitHub Actions result before claiming remote validation.
 
-## Run V5.8
+## Run V5.9
 
-Open CrisisRoute-V5.8.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V5.9.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -19,6 +19,12 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. Unit tests use at most two workers to avoid competing for CPU during simultaneous simulation runs. The five-second per-test limit remains unchanged. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure, embedded data credits and fingerprint. Rebuild after any source credit edit because those notices ship inside the HTML. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## V5.9 · Intervention stress test
+
+In **Simulation**, choose the hour and target area, then select **Run paired stress test**. Compare the current controls, drain clearance and clearance with at least 500 L/s under selected, lower-rain, higher-rain and compound-stress cases. Each case has its own current-control reference. Inspect adverse district and local outcomes even if total unmatched requests falls. Changes to the exercise withhold the old comparison and export until recalculated. Download the exact input snapshot and paired differences locally.
+
+These are unweighted hypothetical cases, not calibrated prediction intervals or operational recommendations. V5.9 does not train a new rainfall model or change the physical simulator. See [protocol](docs/V59-PROTOCOL.md) and [results](docs/V59-RESULTS.md). For reproducibility, run `npx esbuild scripts/replay59.ts --bundle --platform=node --outfile=verification/replay59.cjs` and `node verification/replay59.cjs`.
 
 ## V5.8 · Pilot review
 

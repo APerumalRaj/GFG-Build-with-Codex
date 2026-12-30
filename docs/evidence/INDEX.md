@@ -179,3 +179,13 @@ Actual selected command output is now public-safe in [historical test excerpts](
 | CR18-S | Ship and automate · lifecycle | [V5.9 Actions](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52664669070) succeeded, V6.0 clean build matched at 08:52 IST. Check [current workflow](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml) by SHA | Exact post-push receipt retained separately. No external site deployment |
 | CR18-M | Model discipline | [Registry](../MODEL-REGISTRY.md) records fit decision and runtime evidence limitations | Effort, manual selector and scoped usage unverified |
 | CR18-P | Prospective research · user value | Earlier four-site receipt reproduced. Airport receipt acquired at 08:02 IST before the interval. Premature evaluation rejected in both cases | Outcomes pending, no street labels. No inference of automation success from scheduler status alone |
+
+## CR-19 · V6.1 stabilization · 30 December 2026 IST
+
+| ID | Stage and criterion | Verification | Limit |
+|---|---|---|---|
+| CR19-U | Understand and plan · integrity | [Plan](../V61-PROTOCOL.md) at 5543da0. Two ambiguous reports affected all eight subsequent probabilities | Synthetic defect reproduction |
+| CR19-B | Build and test · craft | 384460e, [eligibility tests](../../tests/eligibility61.test.ts), [correction workflow](../../tests/prospective60.spec.ts), [phone test](../../tests/flow.spec.ts) | Browser storage and local fixtures |
+| CR19-R | Review and document · Codex use | [Results](../V61-RESULTS.md), [reference calculation](../../scripts/replay61.ts) and [guide](JUDGE-GUIDE.md) | Separate-pass self-review, no third-party validation |
+| CR19-M | Model discipline | [Registry](../MODEL-REGISTRY.md) records scope and limitations | Selector and effort unavailable |
+| CR19-S | Ship and automate · lifecycle | [Checks](CHECKS.md) and [workflow](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml) | Check the exact pushed commit. Offline only |

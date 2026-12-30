@@ -151,3 +151,21 @@ node scripts/validate-artifact.mjs --offline
 ~~~
 
 70 Python tests, 203 Vitest tests in 16 files and 74 headless browser workflows passed. The sequence also verified 39 data inputs, rebuilt the HTML, checked its identity and verified the credits. These are software results. No field performance or independent review is inferred. The final GitHub receipt belongs with the release supplement and the workflow run for the pushed revision.
+
+## CR-19 · V6.1 stabilization · 30 December 2026 IST
+
+[Preflight](../V61-PROTOCOL.md) at 5543da0. [Product and regression changes](https://github.com/APerumalRaj/GFG-Build-with-Codex/commit/384460ea08d1706ddd67c1041882b1c9240f7fd2) tested on Node 24.24.0, Python 3.12.16 and headless Chromium 143.0.7499.0. Full local run from 2026-12-30T17:58:31+05:30 through 2026-12-30T18:05:16+05:30. [Results and commands](../V61-RESULTS.md).
+
+| Check | Result | Interpretation |
+|---|---|---|
+| V6.0 reproduction with new tests | Vitest 6 failed and phone browser test failed, both exit 1 | Training used 8 instead of 6. All 8 later probabilities differed. Table exceeded 320 px viewport container by 467 px |
+| First focused run | 63 passed, 1 failed, exit 1 | Correction control placed the observation at its original time. Aligned its receipt with the correction |
+| Targeted rerun | 6 unit and 2 browser checks passed, exit 0 | Additional all-pairs test included in full run |
+| Python discovery | 70 passed, exit 0 | Existing archive, input and evaluation tests |
+| npm run check | 39 data files verified, historical and accuracy locks passed, 210 Vitest and 76 Playwright passed, exit 0 | Browser duration 5.2m. 356 software tests across Python, Vitest and Playwright combined |
+| Separate reference replay | 200 synthetic histories at 3,600 cutoffs, exit 0 | Counts, score denominators and eligible observations agreed. No mutations |
+| Clean build and offline validator | npm ci, npm run build and offline validator passed. Replays 59 and 60 byte-identical to previous logs | HTML 2,724,337 bytes, SHA-256 `48a8e26e4d3dfdb9fdd5fbf5cea9c0739c2b40f126c8abccf442d4dd71ac3956` |
+| Packaged browser smoke | 4 passed, exit 0, with CRISISROUTE_HTML pointed at the standalone file | Stress export, validation, correction and field table. These repeat suite checks |
+| Public scope | Initial pattern flagged a localStorage name. Reviewed the literal, clarified variable name and scanned again | Keep private records and owner configuration separate |
+
+The prior V6.0 [hosted run](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52700095198) succeeded on c909500. For the final V6.1 revision use the matching [push run](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml) and post-push receipt. Developer model and effort unavailable. No field validation or deployment claimed.

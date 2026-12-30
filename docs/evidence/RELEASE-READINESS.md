@@ -1,4 +1,10 @@
-# CR-06 · submission preparation — 28 December 2026 IST
+# Current submission readiness · CR-19
+
+30 December 2026 IST. Public history and [V6.0 CI](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52700095198) verified. The [V6.1 review](../V61-RESULTS.md) describes the offline candidate. Check the actual run for the exact revision before sharing. Do not rely on a temporary CI artifact as a permanent judge download. No release tag or private deployment is implied.
+
+Before submission confirm workshop eligibility, form requirements, data permissions, owner review of the separate evidence pack and an accessible runnable copy. Keep model settings unverified where no primary evidence exists. Independent planner trials and street outcomes are still needed for practical impact claims. Earlier entries below describe previous revisions.
+
+## Historical CR-06 · submission preparation — 28 December 2026 IST
 **Not cleared for public release.** The user-supplied strict independent V4 review scored revision b44715b 69/100 (conditional 88). The previous internal V4 assessment was 71 and the V4.1 internal assessment was 78. Different raters/revisions; do not report a nine-point independently verified improvement. No new independent V4.1 score is claimed. Deployment version 5 remains owner-only at f779d87. This task prepares evidence and release checks only.
 
 ## Public release gates

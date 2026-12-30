@@ -21,3 +21,9 @@ Records on the hosted site and on a device do not synchronise. Local clock and s
 ## V5 compatibility
 
 V5 is a manual experiment. Issuing and replaying a saved day uses V4.1 with zero imposed local blockage. Changing the model after replay reruns the exercise only. No dataset migration, field label or scoring revision is authorized by switching modes. Offline storage belongs to the local browser and is independent of the owner-private site.
+
+## V6.1 · Source identifiers and corrections
+
+Use one opaque ID per independent book entry. Reserve each ID across the entire log, including gauge results, originals, amendments and withdrawals. Capitalization makes no difference. The forecast book keeps older records with missing or repeated IDs readable. Their current values stay unknown for learning and scoring. A fresh correction can restore its own target when genuinely supported. A withdrawn reference remains reserved. Never relabel an old report to bypass a duplicate warning.
+
+Training uses only evidence received strictly before the issue. Review includes evidence through its review time. New information can revise the current score report without changing any saved probability. A historical forecast that fails strict reproduction stays out of the corroborated comparison. Independent report sheets impose additional checks and never become training data. See [V6.1 results](V61-RESULTS.md).

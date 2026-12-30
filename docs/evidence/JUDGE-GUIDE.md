@@ -1,6 +1,6 @@
 # CrisisRoute · judge navigation and evidence guide
 
-**V6.0 · 30 December 2026 IST.** Start with [the offline build](../../README.md). In Simulation, run the V5.9 paired intervention stress test to see who may be worse off when an aggregate improves. In Validation, run the V6.0 synthetic example, check the 15 unknown outcomes and inspect the held comparison. Both examples demonstrate safeguards. Neither measures actual flood response. See [CR-17 findings](../V59-RESULTS.md), [CR-18 findings](../V60-RESULTS.md), [checks](CHECKS.md) and [the push runs](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml). Verify the commit displayed on each run before relying on its artifacts.
+**V6.1 · 30 December 2026 IST.** Read [the evidence integrity review](../V61-RESULTS.md). Start with [the offline build](../../README.md). In Simulation, run the V5.9 paired intervention stress test to see who may be worse off when an aggregate improves. In Validation, run the V6.0 synthetic example, check the 15 unknown outcomes and inspect the held comparison. Both examples demonstrate safeguards. Neither measures actual flood response. See [CR-17 findings](../V59-RESULTS.md), [CR-18 findings](../V60-RESULTS.md), [checks](CHECKS.md) and [the push runs](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml). Verify the commit displayed on each run before relying on its artifacts.
 
 ### Earlier repository synchronization
 
@@ -30,9 +30,9 @@ The [GeeksforGeeks / OpenAI challenge page](https://www.geeksforgeeks.org/build-
 | Review | Model registry, failed holdouts, V58-REVIEW.md, scorecard | No independent domain reviewer; self-review identified |
 | Document | README, architecture/data/model cards, source credits, index, trial protocol | Raw source archives and personal data excluded |
 | Ship | Reproducible offline HTML from the root source; validated artifact fingerprint in V58-RESULTS | Private site and logs excluded; see sync record for actual public verification |
-| Automate | .github/workflows/ci.yml, verify:data/history/accuracy, offline validator and forecast fixture tests | Local automation is verified; hosted CI and completed actual autonomous lifecycle must be established separately |
+| Automate | .github/workflows/ci.yml, verify:data/history/accuracy, offline validator and forecast fixture tests | [Hosted V6.0 CI succeeded](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52700095198). Autonomous field collection remains unverified |
 
-## Rubric position and evidence
+## Earlier V5.8 rubric position and evidence
 
 | Category | Max | V5.8 internal estimate | Evidence and limitation |
 |---|---:|---:|---|
@@ -43,15 +43,15 @@ The [GeeksforGeeks / OpenAI challenge page](https://www.geeksforgeeks.org/build-
 | Problem and originality | 10 | 8 | Counterfactual planning and decision comparisons, with no real-world impact validation |
 | Total | 100 | 78 | Conservative internal estimate, not a competition mark. Prior conditional potential 89 remains unverified |
 
-Do not infer a higher score from a commit count or public repository alone. The private reviewed submission pack is separate and must contain only authentic, consented evidence. The remaining gaps include model/effort capture, an actual human paired planning trial, gauge timing and street truth, source-rights review, verified CI and eligibility.
+Do not infer a higher score from a commit count or public repository alone. The private reviewed submission pack is separate and must contain only authentic, consented evidence. The remaining gaps include model/effort capture, an actual human paired planning trial, gauge timing and street truth, source-rights review and eligibility.
 
 ## Two-minute walkthrough
 
-1. Launch the offline HTML using the README command. Retain the prominent exercise warning.
-2. Compare baseline and proposed clearing/pumping in the 120 mm six-hour scenario. At H+3 the earlier simulation reproduced 3,056 versus 2,477 unmatched hypothetical shelter requests; 579 fewer under fixed assumptions, not observed rescues.
-3. Choose Field checks → Pilot review → Tharamani rain. Across 196 scored days, the fixed model caught 10 of 14 qualifying reports and the adjustment 8. Both missed two of three high reports. Examine the missed-event cost sensitivity.
-4. In Drain survey, switch assumptions and see why only three of 188 eligible original drawn links reach a marked outlet. Export a worksheet for inspection. Practice Planner records never counts as real human evidence.
-5. Show the ordered protocol, implementation, tests, failed experiments, corrections, evidence and deliverable verification. Never use the prototype for real emergency navigation or autonomous dispatch.
+1. **0–20 seconds.** Open the offline app. Keep the exercise warning visible. Ask whether clearing drains and pumping reduces the shelter gap in every neighbourhood.
+2. **20–60 seconds.** In Simulation, keep the as-drawn network, 120 mm over six hours and H+3. Run the paired stress test. Unmatched requests change from 2,846 to 2,752 with clearing and 2,372 with clearing plus pumping. The district gap falls by 474 while Baby Nagar and AGS Colony have more unmatched requests. Under compound stress, clearing alone increases the district gap by 191. These are [simulated cases](../V59-RESULTS.md). Inspect **Field check order** for local shortfalls.
+3. **60–90 seconds.** Select Validation → Run synthetic example → Inspect all matches. Of 32 planned checks, 17 match and 15 remain unknown. Two episodes qualify. Both models miss three wet checks. No advantage is established.
+4. **90–110 seconds.** Show the [duplicate evidence regression](../../tests/eligibility61.test.ts). Six of eight synthetic reports qualify. Inspect the [before and after checks](../V61-RESULTS.md). The learner remains experimental.
+5. **110–120 seconds.** Show the plan, code and hosted run for the reviewed revision. Explain the need for verified field reports and independent planner trials. No emergency routing or dispatch is supported.
 
 ### Actual run excerpts
 

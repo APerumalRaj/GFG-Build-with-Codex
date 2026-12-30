@@ -8,9 +8,9 @@ A solo Build with Codex prototype for district teams to rehearse decisions under
 
 Review the [judge guide](docs/evidence/JUDGE-GUIDE.md), [lifecycle evidence index](docs/evidence/INDEX.md), [history cross-reference](docs/evidence/GIT-HISTORY.md), [publication scope and data limitations](docs/evidence/PUBLICATION-SCOPE.md) and [internal rubric scorecard](docs/evidence/SCORECARD.md). Original commit identifiers in older reports map to reconstructed public revisions. The private Codex evidence supplement and owner forecast service are not published here. Check the latest actual GitHub Actions result before claiming remote validation.
 
-## Run V6.0
+## Run V6.1
 
-Open CrisisRoute-V6.0.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
+Open CrisisRoute-V6.1.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh
 npm ci --no-audit --no-fund
@@ -19,6 +19,12 @@ npm run dev
 ~~~
 
 Open dist/index.html after building, or use the development URL. Install Chromium with npx playwright install chromium and run npm run check. Unit tests use at most two workers to avoid competing for CPU during simultaneous simulation runs. The five-second per-test limit remains unchanged. CRISISROUTE_CHROMIUM can point to an existing compatible executable. The optional FLOW_SHOTS directory must be outside this repository. The standalone source release omits owner-specific hosting metadata. After building, run `node scripts/validate-artifact.mjs --offline` to verify the self-contained HTML structure, embedded data credits and fingerprint. Rebuild after any source credit edit because those notices ship inside the HTML. The default `node scripts/validate-artifact.mjs` (without the flag) checks the private hosted Worker and requires the full hosting checkout; it is intentionally not a portable-source test. Structural verification does not replace browser checks. A local file stores a separate log in that browser when available. Weather needs connectivity.
+
+## V6.1 · Which reports can change the next forecast?
+
+Open **Forecast log** to inspect the evidence behind an outcome. A missing or reused reference leaves the outcome unknown for scoring and learning. The original stays visible for correction. Check the underlying report before using **Amend outcome**. A new ID alone cannot establish independence. The same ID cannot be entered twice, even with different capitalization. Never create evidence for the demo.
+
+In **Simulation → Field check order**, narrow screens show each area with its shelter assignments and highlighted shortfall. Select the area to focus the map. See the [stabilization review](docs/V61-RESULTS.md) for the synthetic conflict test, release checks and remaining risks.
 
 ## V6.0 · Does learning help across storms?
 

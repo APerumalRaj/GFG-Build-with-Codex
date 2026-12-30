@@ -78,3 +78,9 @@ Retain the V4.1 street issue contract, saved fixed weights and original learning
 Separate targets remain frozen. The earlier V5.5 four-reservoir receipt was reproduced. A V5.7 airport research receipt was acquired before the interval and independently re-fetched inputs reproduced it. Neither has a due outcome at this review. No thresholds changed and no proxy enters street training.
 
 Developer configuration is distinct from the application models. The initial protocol records the runtime identification available at planning. It provides no selector capture, reasoning-effort setting or scoped token measurement. No verified manual switch or new configuration credit is claimed. The task combined timestamp checks, statistical comparison and browser regression under one scope.
+
+## CR-19 · V6.1 · 30 December 2026 IST
+
+Decision recorded in [5543da0](V61-PROTOCOL.md) and implemented in 384460e. Preserve the physical issue version, six input coefficients, update formula, thresholds and prior studies. Change the eligibility rule for the experimental street learner. A saved forecast can fail strict reproduction if a historical version trained on a report now held. Keep that prediction and hold it from corroborated analysis. No second fit, no new geographic or temporal holdout and no predictive gain claimed. [Evidence integrity test](V61-RESULTS.md).
+
+The developer selector, effort setting, per-task usage and switching history were unavailable. Consistency matters across the eligibility calculation, UI and regression review. No inference from user preferences, model output or runtime duration.

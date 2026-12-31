@@ -18,3 +18,5 @@ Can a reviewer tell whether a paired issue was recorded before the target day, s
 ## Developer settings
 
 The owner supplied a screenshot showing 6.3 Astra and Extra High beside the V6.2 draft. That level of scrutiny suits the two timing cutoffs and the risk of counting a false confirmation. The actual execution configuration, switch rationale and usage are unavailable. No historical backfill. A private comparison of 308 selected reply records found three model labels and no explicit effort values. Eight label transitions do not prove manual selection. No transcript or account export belongs in this repository.
+
+The receipt also binds eight distinct, anonymous marker codes in checkpoint order before outcomes. A moved marker stays unknown. This guards against silently changing the observation location after seeing conditions. The reviewer must verify the mapping privately.

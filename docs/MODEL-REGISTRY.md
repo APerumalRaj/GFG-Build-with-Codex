@@ -94,3 +94,19 @@ Developer setting evidence is scoped to task preparation. A private owner captur
 ## CR-21 · Version checks · 31 December 2026 IST
 
 No product model, holdout, calibration or data change. The new privately retained capture shows 6.3 Astra and Max beside the draft version-control request. The risk is carrying stale evidence from one revision to another. Verify exact identities and negative cases. Execution settings, rationale for the owner's selection, token usage and any manual switch remain unavailable. The capture supplies no historical runtime telemetry.
+
+## CR-22 · Export reconciliation and V6.2 evidence
+
+31 December 2026 · Developer configuration only. The private register records seven selector captures and the results of a retrospective metadata review. Preserve earlier documentation as dated observations. No original image, account identifier, per-reply ledger, conversation text or private forecast belongs here.
+
+| Explicit reply label | Development | Judging | Evaluation | Total |
+|---|---:|---:|---:|---:|
+| `gpt-6.3-astra-wm` | 263 | 0 | 0 | 263 |
+| `gpt-6-2-thinking-wm` | 25 | 3 | 4 | 32 |
+| `gpt-6-2` | 6 | 7 | 0 | 13 |
+
+Each of the 308 selected reply records carried a model label. None supplied a recognized reasoning-effort value. Seven within-chat label changes appeared in development and one in judging. Manual selection, motivation, token use and backend execution are unresolved. Multiple replies can occur within one task.
+
+For 72 development records, a prompt-derived version hint agreed with the corresponding interval between first and last commit author times. This supports an association across V5.3 to V6.0. It cannot establish which configuration authored a commit or ran its checks. A V5.8 mention during repository recovery was excluded. V6.1 and V6.2 have no matching historical rows.
+
+The seventh image shows 6.3 Astra with Extra High beside the V6.2 draft. It records only the visible selection at that point. The review concentrated on the midnight cutoff, replay integrity, independent evidence and false confirmation risk. Execution effort and any intentional switch remain unknown.

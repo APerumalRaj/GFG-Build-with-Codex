@@ -208,3 +208,13 @@ Actual selected command output is now public-safe in [historical test excerpts](
 | CR21-T | Build, test and review · Codex use and engineering | [Decision tests](../../tests/closure61.test.mjs), [browser verification](../../tests/release61.spec.ts) and [attempts](CHECKS.md). Synthetic controls only. |
 | CR21-A | Automate and ship · lifecycle | [Runner](../../scripts/check61.mjs) and [plan](closure61.json). Confirm the actual push and hosted run independently. |
 | CR21-M | Model discipline | [Configuration limits](../MODEL-REGISTRY.md). No inferred execution or new field result. |
+
+## CR-22 · V6.2 field companion · 31 December 2026 IST
+
+| ID | Stage | Evidence and scope |
+|---|---|---|
+| CR22-P | Understand and plan | [Rules](../V62-PROTOCOL.md) at 2ca6796, marker requirement and initial [tests](../../tests/cycle62.test.ts) at fa58c1c. |
+| CR22-B | Build | [Receipt and review](../../src/flow/cycle62.ts) and [offline interface](../../src/flow/Field62.tsx) at 6637e94. Separate entry point, no deployment. |
+| CR22-T | Test and review | [Browser workflows](../../tests/field62.spec.ts), [verification](../V62-RESULTS.md) and held cases. Synthetic checks cannot establish scientific accuracy. |
+| CR22-D | Document | [Reviewer guide](../V62-FIELD.md) and [limited developer metadata](../MODEL-REGISTRY.md). |
+| CR22-A | Ship and automate | Local offline build and automated comparisons. Real receipts, access checks, automation history and private observations are excluded from Git. Remote verification and independent field validation remain separate. |

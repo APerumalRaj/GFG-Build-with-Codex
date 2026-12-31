@@ -1,5 +1,7 @@
 # CrisisRoute status · V6.1
 
+**V6.2 research branch · CR-22.** The [offline field companion](V62-FIELD.md) checks paired forecasts, original receipts and independent outcomes. Run `npm run build` and open `dist/field62.html`. The V6.1 candidate in `dist/index.html` remains frozen. Field validation is open.
+
 31 December 2026 IST · CR-21. [Versioned release controls](V61-VERSIONS.md) retain seven preparation checks and identify nine open items. C1 starts with eligibility and rights. The original offline exercise is frozen. A later verified progress record supersedes this dated snapshot. Check the current GitHub SHA, hosted run and release independently.
 
 31 December 2026 IST · CR-20. [Closure record](V61-CLOSURE.md) distinguishes the current demonstration from the historical worksheet and records the due reservoir comparison. No product code, data or model changes. Local proof and GitHub publication are separate. Refer to the exact release receipt for the GitHub revision and CI result.

@@ -90,3 +90,7 @@ The developer selector, effort setting, per-task usage and switching history wer
 Keep the learner and all comparison methods frozen. The separate, previously issued reservoir exercise has four negative cases and no rapid rise. Its mean probability loss exceeded the repeat comparator. Keep the result outside the street learner. No new threshold, field label, training, deployment or model promotion.
 
 Developer setting evidence is scoped to task preparation. A private owner capture shows **6.3 Astra** with **Max** beside the V6.1 closure request. The preceding planning draft displayed **6.3 Astra** with **Extra High**. Preserve the different labels as shown. Careful review fits the risk of confusing dated evidence, differing exercise versions and publication scope. The captures do not establish the owner's switching intent, response runtime, historical effort or token use. No manual change by the assistant is claimed.
+
+## CR-21 · Version checks · 31 December 2026 IST
+
+No product model, holdout, calibration or data change. The new privately retained capture shows 6.3 Astra and Max beside the draft version-control request. The risk is carrying stale evidence from one revision to another. Verify exact identities and negative cases. Execution settings, rationale for the owner's selection, token usage and any manual switch remain unavailable. The capture supplies no historical runtime telemetry.

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { WARNING } from '../src/engine'
@@ -37,4 +37,37 @@ test('V6.1 judge key agrees with the offline as-drawn export and both local shor
     const lines = (await readFile(path, 'utf8')).split(/\r?\n/).filter(line => line.startsWith('V6.1 as drawn · '))
     expect(lines, path).toEqual([answer])
   }
+
+  const table = page.getByRole('table', { name: 'Paired intervention stress results' })
+  const rows = table.getByTestId('stress59-row')
+  const plans = result.cases.flatMap(c => c.plans)
+  await expect(rows).toHaveCount(plans.length)
+  for (const [i, option] of plans.entries()) {
+    await expect(rows.nth(i).getByRole('cell').nth(1)).toContainText(format(option.metrics.gap))
+  }
+  const rowCount = await rows.count()
+  const increase = Object.fromEntries(worse.map(a => [a.name,
+    a.gap - current.metrics.areas.find(original => original.name === a.name)!.gap]))
+  await page.getByRole('button', { name: 'Validation', exact: true }).click()
+  await page.getByRole('button', { name: 'Run synthetic example', exact: true }).click()
+  const panel = page.locator('.pr60')
+  const hold = panel.getByText('Research hold', { exact: true })
+  await expect(hold).toBeVisible()
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Save aggregate review', exact: true }).click()
+  const review = JSON.parse(await readFile(await (await download).path(), 'utf8'))
+  expect(review.mode).toContain('Synthetic')
+  await expect(panel.getByText(review.unknown + ' unknown')).toBeVisible()
+  const measured = {
+    gaps, increase, compound: change, rows: rowCount,
+    planned: review.planned, matched: review.matched, unknown: review.unknown,
+    missed: [review.primary.baselineCounts.miss, review.primary.issuedCounts.miss],
+    hold: await hold.isVisible(), externalRequests: network.length,
+  }
+  const id = process.env.CRISISROUTE_CHECK_ID
+  if (id && /^[a-f0-9-]{36}$/.test(id)) {
+    await writeFile(resolve('verification', id, 'observed.json'), JSON.stringify(measured), { flag: 'wx' })
+  }
+  const plan = JSON.parse(await readFile('docs/evidence/closure61.json', 'utf8'))
+  expect(measured).toEqual(plan.expected)
 })

@@ -1,0 +1,470 @@
+{
+  "version": "6.1-C",
+  "reviewed": "2026-12-31",
+  "exercise": "6.1",
+  "reference": "89a5034d6b224e9cc23168d7b69119fd6f3ca23b",
+  "html": "48a8e26e4d3dfdb9fdd5fbf5cea9c0739c2b40f126c8abccf442d4dd71ac3956",
+  "inputs": "68323801b1618d841bf8c8edb53342d7792d9af669ad2be28fe4359329666f74",
+  "expected": {
+    "gaps": [
+      2846,
+      2752,
+      2372
+    ],
+    "increase": {
+      "Baby Nagar": 260,
+      "AGS Colony": 11
+    },
+    "compound": 191,
+    "rows": 12,
+    "planned": 32,
+    "matched": 17,
+    "unknown": 15,
+    "missed": [
+      3,
+      3
+    ],
+    "hold": true,
+    "externalRequests": 0
+  },
+  "waves": [
+    "Local evidence",
+    "Clear blockers",
+    "Freeze release",
+    "Rehearse & package",
+    "Review & sign off"
+  ],
+  "slots": [
+    "31 Dec · baseline",
+    "31 Dec · by 18:00",
+    "1 Jan · by 18:00",
+    "2 Jan · by 18:00",
+    "3 Jan · by 18:00"
+  ],
+  "cats": {
+    "S": "Score-critical fixes",
+    "R": "Reliability & polish",
+    "D": "Demo & proof",
+    "H": "Docs & handoff"
+  },
+  "rows": [
+    {
+      "id": "S3",
+      "w": 0,
+      "title": "Bound model and effort claims",
+      "mins": 30,
+      "dep": [],
+      "owner": "Owner + Codex",
+      "exit": "Index 19 earlier work periods and all subsequent capture records separately with scope and dates. Preserve the originals privately. Never infer historical runtime settings.",
+      "baseline": "docs/MODEL-REGISTRY.md",
+      "fields": [
+        [
+          "confirmed",
+          "Full local check repeated and reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "R1",
+      "w": 0,
+      "title": "Prove ambiguous reports stay out",
+      "mins": 30,
+      "dep": [],
+      "owner": "Owner + Codex",
+      "exit": "Eligibility replay uses 6 of 8 reports, all 8 predictions match the filtered control and 3,600 cutoff checks have zero mismatches or input mutations.",
+      "baseline": "docs/V61-RESULTS.md",
+      "fields": [
+        [
+          "confirmed",
+          "Full local check repeated and reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "w": 0,
+      "title": "Reproduce the local candidate",
+      "mins": 60,
+      "dep": [],
+      "owner": "Owner + Codex",
+      "exit": "Clean install, Python, closure checks, unit and browser suites pass. Verify all 39 inputs and the frozen offline build. CR-20 passed 70 Python, 210 unit and 77 browser cases.",
+      "baseline": "docs/evidence/CHECKS.md",
+      "fields": [
+        [
+          "confirmed",
+          "Full local check repeated and reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "w": 0,
+      "title": "Check small-screen field results",
+      "mins": 30,
+      "dep": [],
+      "owner": "Owner + Codex",
+      "exit": "Retain 80 field cells without sideways overflow at 10 tested viewport widths. Repeat all five packaged smoke checks.",
+      "baseline": "tests/flow.spec.ts",
+      "fields": [
+        [
+          "confirmed",
+          "Full local check repeated and reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "D1",
+      "w": 0,
+      "title": "Identify the two-minute story",
+      "mins": 30,
+      "dep": [],
+      "owner": "Owner + Codex",
+      "exit": "Current guide links a timed scenario, two local harms, a failed model comparison, a correction and its limits. Scope is script availability only.",
+      "baseline": "docs/evidence/JUDGE-GUIDE.md",
+      "fields": [
+        [
+          "confirmed",
+          "Full local check repeated and reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "H1",
+      "w": 0,
+      "title": "Verify the recovery path",
+      "mins": 30,
+      "dep": [],
+      "owner": "Owner + Codex",
+      "exit": "Restore complete Git history and check the exact candidate tree and archive checksums. Keep recovery and private evidence separate from the demo.",
+      "baseline": "docs/V61-CLOSURE.md",
+      "fields": [
+        [
+          "confirmed",
+          "Full local check repeated and reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "D2",
+      "w": 1,
+      "title": "Retire the wrong answer key",
+      "mins": 30,
+      "dep": [
+        "D1"
+      ],
+      "owner": "Owner + Codex",
+      "exit": "Judge key uses 2,846 → 2,752 → 2,372 and 474 fewer. Keep 579 solely in the V4.1 study. Confirm the two local increases and separate compound case.",
+      "baseline": "tests/release61.spec.ts",
+      "fields": [
+        [
+          "confirmed",
+          "Full local check repeated and reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "S1",
+      "w": 1,
+      "title": "Confirm workshop window and form",
+      "mins": 30,
+      "dep": [],
+      "owner": "Owner",
+      "exit": "Save dated proof of workshop and registered account match, eligible deadline with time zone, accepted links, file types and limits. Confirm the planned handoff precedes cutoff.",
+      "fields": [
+        [
+          "eligible",
+          "Workshop, account and deadline verified",
+          "yes"
+        ],
+        [
+          "form",
+          "Form accepts release link and pack format",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "w": 1,
+      "title": "Clear source rights and privacy",
+      "mins": 90,
+      "dep": [],
+      "owner": "Owner",
+      "exit": "Every retained code, data, image and derivative has a documented basis for its intended use and required notices. Review history, pending changes and offline artifact. Zero unresolved rights or sensitive items in scope.",
+      "fields": [
+        [
+          "rights",
+          "Open rights or privacy findings",
+          0
+        ],
+        [
+          "notice",
+          "History, release derivatives and credits reviewed",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "R4",
+      "w": 2,
+      "title": "Synchronize the reviewed Git revision",
+      "mins": 90,
+      "dep": [
+        "S1",
+        "S2",
+        "D2",
+        "R1",
+        "R2",
+        "R3",
+        "H1"
+      ],
+      "owner": "Owner + Codex",
+      "exit": "Verify write access and reviewed history. Preserve every pending commit. A normal push succeeds or already matches. A fresh remote read equals the exact tested candidate.",
+      "fields": [
+        [
+          "remote",
+          "Fresh GitHub main SHA",
+          "candidate"
+        ],
+        [
+          "history",
+          "Ancestry and source review verified",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "H2",
+      "w": 2,
+      "title": "Match hosted CI to the binary",
+      "mins": 60,
+      "dep": [
+        "R4"
+      ],
+      "owner": "Owner + Codex",
+      "exit": "Hosted checks pass for the final SHA. The run proof names that revision. Its HTML and input hashes match a clean rebuild. Retain logs, run URL, checksum and final offline smoke result.",
+      "fields": [
+        [
+          "run",
+          "GitHub Actions run number",
+          "run"
+        ],
+        [
+          "ci",
+          "Successful run head SHA",
+          "candidate"
+        ],
+        [
+          "html",
+          "Hosted HTML SHA-256",
+          "html"
+        ],
+        [
+          "inputs",
+          "Hosted input manifest SHA-256",
+          "inputs"
+        ],
+        [
+          "smoke",
+          "Run logs and offline smoke verified",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "H3",
+      "w": 2,
+      "title": "Give judges one stable entry point",
+      "mins": 45,
+      "dep": [
+        "H2"
+      ],
+      "owner": "Owner + Codex",
+      "exit": "Versioned release points to the verified SHA. Downloaded HTML matches H2. Signed-out checks find zero broken required public links, no owner login and a complete quick start.",
+      "fields": [
+        [
+          "tag",
+          "Commit behind release tag",
+          "candidate"
+        ],
+        [
+          "html",
+          "Signed-out download SHA-256",
+          "html"
+        ],
+        [
+          "broken",
+          "Broken required links",
+          0
+        ],
+        [
+          "public",
+          "Persistent public download and quick start verified",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "D3",
+      "w": 3,
+      "title": "Time the signed-out judge journey",
+      "mins": 45,
+      "dep": [
+        "D2",
+        "H3"
+      ],
+      "owner": "Owner + Codex",
+      "exit": "Record a fresh-profile launch in ≤60 s and walkthrough in ≤120 s. Reproduce the counts, two harms, unknowns and hold. Check saved output against the screen and record who tested it.",
+      "fields": [
+        [
+          "html",
+          "Walkthrough HTML SHA-256",
+          "html"
+        ],
+        [
+          "launch",
+          "Signed-out launch in seconds",
+          "max60"
+        ],
+        [
+          "demo",
+          "Walkthrough in seconds",
+          "max120"
+        ],
+        [
+          "reduction",
+          "Fewer unmatched requests",
+          474
+        ],
+        [
+          "harms",
+          "Worse areas",
+          2
+        ],
+        [
+          "unknown",
+          "Unknown comparisons",
+          15
+        ],
+        [
+          "replay",
+          "Export, two local increases and research hold checked",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "S4",
+      "w": 3,
+      "title": "Approve the assembled Codex pack",
+      "mins": 120,
+      "dep": [
+        "S1",
+        "S2",
+        "S3",
+        "H2",
+        "H3",
+        "D3"
+      ],
+      "owner": "Owner + Codex",
+      "exit": "Map 8/8 stages to dated evidence, decisions and outcomes. Record available task settings, failures and gaps. Owner checks redactions, form constraints and all references, then hashes the approved pack.",
+      "fields": [
+        [
+          "stages",
+          "Stages linked",
+          8
+        ],
+        [
+          "pack",
+          "Approved pack SHA-256",
+          "digest"
+        ],
+        [
+          "owner",
+          "Owner checked format, links, omissions and redactions",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "D4",
+      "w": 4,
+      "title": "Run a separate read-only review",
+      "mins": 120,
+      "dep": [
+        "S4",
+        "D3",
+        "H3"
+      ],
+      "owner": "Fresh review session",
+      "exit": "A fresh session verifies the frozen links and pack, scores all five categories with citations and unknowns, separates current from conditional potential, and records zero unresolved release blockers.",
+      "fields": [
+        [
+          "revision",
+          "Reviewed commit",
+          "candidate"
+        ],
+        [
+          "pack",
+          "Reviewed pack SHA-256",
+          "pack"
+        ],
+        [
+          "criteria",
+          "Cited scoring categories",
+          5
+        ],
+        [
+          "blockers",
+          "Unresolved blockers",
+          0
+        ],
+        [
+          "review",
+          "Separate read-only assessment and limitations recorded",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "id": "H4",
+      "w": 4,
+      "title": "Lock the owner handoff",
+      "mins": 45,
+      "dep": [
+        "D4"
+      ],
+      "owner": "Owner",
+      "exit": "All 15 earlier checks are current. Verify the deadline, links, restorable backup and signed owner decision for this exact manifest, including date and time in IST.",
+      "fields": [
+        [
+          "revision",
+          "Approved commit",
+          "candidate"
+        ],
+        [
+          "pack",
+          "Approved pack SHA-256",
+          "pack"
+        ],
+        [
+          "manifest",
+          "Signed manifest SHA-256",
+          "digest"
+        ],
+        [
+          "owner",
+          "Owner confirmed identity, window and signed approval",
+          "yes"
+        ]
+      ]
+    }
+  ]
+}

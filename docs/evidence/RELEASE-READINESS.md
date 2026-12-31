@@ -1,4 +1,8 @@
-# Current submission readiness · CR-20
+# Current submission readiness · CR-21
+
+31 December 2026 IST. [Five closure milestones](../V61-VERSIONS.md) separate local evidence from publication and owner approval. Nine gate records remain open at baseline. Hold distribution until clearance, verified delivery, demonstration, review and explicit authorization.
+
+## CR-20 offline exercise
 
 31 December 2026 IST. [Offline release review](../V61-CLOSURE.md). V6.0 remains the verified remote baseline at preflight. Only count V6.1 publication after a matching commit and run have been read back. Submission is held pending the eligibility, distribution and owner checks below.
 

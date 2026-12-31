@@ -129,3 +129,9 @@ Keep all earlier requirements. Start future work with CODEX_COMPETITION_PLAYBOOK
 ## V6.1 · CR-20 closure
 
 Retain all earlier instructions. Start by reading the competition playbook, current status and evidence index. Check docs/V61-CLOSURE.md and the latest release receipt. For judge-facing changes, run the existing full V6.1 gates with tests/release61.spec.ts included. The V4.1 timed worksheet and current as-drawn exercise use distinct keys. Keep the research receipt, planning records and owner service private. A future change to the candidate requires a fresh digest, test record, authorized fast-forward push, remote readback and matching CI evidence. Do not substitute an earlier green run.
+
+## V6.1 · CR-21 version checks
+
+Retain the playbook and every earlier instruction. For each future execution read docs/V61-VERSIONS.md, docs/evidence/closure61.json and the latest private progress if available. Identify the current check, candidate SHA, plan and prerequisites. Record expected behavior before making a change. Compare actual results against it after the change and before moving to another check. Preserve failure, correction, observed values, time and evidence reference. Reopen affected checks and dependencies on any invalidation. A blocked or unverified item stays open.
+
+Run npm run verify:closure and the relevant focused verification. For any changed candidate, use the full V6.1 gates including npm run check and the private clean release receipt. Check the delivered result, GitHub SHA and Actions separately. Keep owner progress, screenshots and approvals out of Git. A plan check, test fixture, older run or manually entered result cannot authorize delivery. Handoff and competition submission remain separate.

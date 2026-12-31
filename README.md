@@ -18,6 +18,8 @@ Choose **Validation → Run synthetic example**. The hold remains visible becaus
 
 ## Run V6.1
 
+[Versioned release checks](docs/V61-VERSIONS.md) describe what each execution compares, where to find its result and which decisions require human verification.
+
 Open CrisisRoute-V6.1.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.
 
 ~~~sh

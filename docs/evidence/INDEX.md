@@ -199,3 +199,12 @@ Actual selected command output is now public-safe in [historical test excerpts](
 | CR20-R | Review and document · user value | [Current key and older study](../REVIEWER-TRIAL.md), [distribution review](PUBLICATION-SCOPE.md) and [receipt limitations](../V61-CLOSURE.md). No human pilot result. |
 | CR20-M | Model discipline | [Scoped capture record](../MODEL-REGISTRY.md) separates two draft settings from unobserved execution. No retrospective credit. |
 | CR20-S | Ship and automate · lifecycle | [Checks](CHECKS.md), [workflow](../../.github/workflows/ci.yml). Match the exact SHA and offline digest separately. No release inferred from local success. |
+
+## CR-21 · Version checks · 31 December 2026 IST
+
+| ID | Stage and criterion | Evidence and scope |
+|---|---|---|
+| CR21-P | Understand, plan and document · lifecycle | [Version plan](../V61-VERSIONS.md) maps the 16 existing checks to five milestones. No added product scope. |
+| CR21-T | Build, test and review · Codex use and engineering | [Decision tests](../../tests/closure61.test.mjs), [browser verification](../../tests/release61.spec.ts) and [attempts](CHECKS.md). Synthetic controls only. |
+| CR21-A | Automate and ship · lifecycle | [Runner](../../scripts/check61.mjs) and [plan](closure61.json). Confirm the actual push and hosted run independently. |
+| CR21-M | Model discipline | [Configuration limits](../MODEL-REGISTRY.md). No inferred execution or new field result. |

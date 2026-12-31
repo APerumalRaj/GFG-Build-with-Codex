@@ -1,5 +1,7 @@
 # CrisisRoute status · V6.1
 
+31 December 2026 IST · CR-21. [Versioned release controls](V61-VERSIONS.md) retain seven preparation checks and identify nine open items. C1 starts with eligibility and rights. The original offline exercise is frozen. A later verified progress record supersedes this dated snapshot. Check the current GitHub SHA, hosted run and release independently.
+
 31 December 2026 IST · CR-20. [Closure record](V61-CLOSURE.md) distinguishes the current demonstration from the historical worksheet and records the due reservoir comparison. No product code, data or model changes. Local proof and GitHub publication are separate. Refer to the exact release receipt for the GitHub revision and CI result.
 
 30 December 2026 IST · CR-19. [Stabilization results](V61-RESULTS.md) cover the current offline candidate. Training and scoring exclude ambiguous book evidence. Previously issued forecasts remain frozen. A narrow phone can display assignments without scrolling the field table sideways. Private hosting and contest submission remain separate. See the [judge guide](evidence/JUDGE-GUIDE.md) for the current demonstration. The entries below preserve earlier decisions and limitations in chronological order.

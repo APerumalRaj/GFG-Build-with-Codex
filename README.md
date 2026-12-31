@@ -8,6 +8,14 @@ A solo Build with Codex prototype for district teams to rehearse decisions under
 
 Review the [judge guide](docs/evidence/JUDGE-GUIDE.md), [lifecycle evidence index](docs/evidence/INDEX.md), [history cross-reference](docs/evidence/GIT-HISTORY.md), [publication scope and data limitations](docs/evidence/PUBLICATION-SCOPE.md) and [internal rubric scorecard](docs/evidence/SCORECARD.md). Original commit identifiers in older reports map to reconstructed public revisions. The private Codex evidence supplement and owner forecast service are not published here. Check the latest actual GitHub Actions result before claiming remote validation.
 
+## Judge quick start · V6.1
+
+[Two-minute walkthrough](docs/evidence/JUDGE-GUIDE.md#two-minute-walkthrough) · [Release notes and reproduction](docs/V61-CLOSURE.md) · [Architecture](docs/ARCHITECTURE.md) · [Report a reproducible issue](https://github.com/APerumalRaj/GFG-Build-with-Codex/issues)
+
+Can a smaller district shelter gap hide a larger local shortage? Open the standalone file in a fresh browser profile. In **Simulation** leave 120 mm, six hours, H+3 and the as-drawn network unchanged. Choose **Run paired stress test** and **Export stress comparison**. Compare the three selected-input plans. The combined intervention cuts the simulated gap by 474 requests while the gaps in Baby Nagar and AGS Colony increase. The separate Timed review trial deliberately uses an older network.
+
+Choose **Validation → Run synthetic example**. The hold remains visible because evidence is incomplete. Treat this as a check of the review workflow. Use synthetic inputs only in a demo or issue report. Do not attach real logs or locations.
+
 ## Run V6.1
 
 Open CrisisRoute-V6.1.html in a modern browser or build the repository using Node 24 with npm. No API key or server is required for the manual exercise.

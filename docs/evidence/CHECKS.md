@@ -169,3 +169,10 @@ node scripts/validate-artifact.mjs --offline
 | Public scope | Initial pattern flagged a localStorage name. Reviewed the literal, clarified variable name and scanned again | Keep private records and owner configuration separate |
 
 The prior V6.0 [hosted run](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52700095198) succeeded on c909500. For the final V6.1 revision use the matching [push run](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml) and post-push receipt. Developer model and effort unavailable. No field validation or deployment claimed.
+
+## CR-20 · 31 December 2026 IST · V6.1 release verification
+
+- Baseline from a verified remote fetch was c909500. Local 84d679e includes three V6.1 commits. No changes to model, runtime, data, production dependencies or workflow. The preflight could read the public branch. An unauthenticated Git push rehearsal failed and the connected app denied a source write. Consult the separate post-commit receipt before claiming remote verification.
+- Before the guide change, `node_modules/.bin/playwright test tests/release61.spec.ts` failed once against the missing current worksheet key. The exported values were correct. After separating the current demonstration from the historical study, the same command passed once in 8.2 seconds on Chromium 143. This is a repeat of the browser case included in the full suite.
+- The [one-day reservoir comparison](../V61-CLOSURE.md) reproduced the original receipt without a training change. A second download matched the target measurements. A separate parser reproduced the four flags and both losses. No positive case occurred. No original pages are distributed.
+- Full release gate: clean dependency install, Python discovery, `npm run check`, offline validator, arithmetic replays 59, 60 and 61, six dependency notices, release fingerprint and packaged walkthrough. Keep the exact exit codes, revision, runtime, browser counts and digest in the separate release receipt to avoid a self-referencing commit. No score increase is inferred.

@@ -189,3 +189,13 @@ Actual selected command output is now public-safe in [historical test excerpts](
 | CR19-R | Review and document · Codex use | [Results](../V61-RESULTS.md), [reference calculation](../../scripts/replay61.ts) and [guide](JUDGE-GUIDE.md) | Separate-pass self-review, no third-party validation |
 | CR19-M | Model discipline | [Registry](../MODEL-REGISTRY.md) records scope and limitations | Selector and effort unavailable |
 | CR19-S | Ship and automate · lifecycle | [Checks](CHECKS.md) and [workflow](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/workflows/ci.yml) | Check the exact pushed commit. Offline only |
+
+## CR-20 · V6.1 closure · 31 December 2026 IST
+
+| ID | Stage and criterion | Evidence and limitation |
+|---|---|---|
+| CR20-P | Understand and plan · lifecycle | [Release criteria](../V61-CLOSURE.md) distinguish the historical timed task from current Simulation. The original protocol is preserved. |
+| CR20-B | Build and test · engineering | [Release regression](../../tests/release61.spec.ts) checks the downloaded comparison against the written key, local harms and no network requests in that path. |
+| CR20-R | Review and document · user value | [Current key and older study](../REVIEWER-TRIAL.md), [distribution review](PUBLICATION-SCOPE.md) and [receipt limitations](../V61-CLOSURE.md). No human pilot result. |
+| CR20-M | Model discipline | [Scoped capture record](../MODEL-REGISTRY.md) separates two draft settings from unobserved execution. No retrospective credit. |
+| CR20-S | Ship and automate · lifecycle | [Checks](CHECKS.md), [workflow](../../.github/workflows/ci.yml). Match the exact SHA and offline digest separately. No release inferred from local success. |

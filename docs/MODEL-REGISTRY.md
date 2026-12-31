@@ -84,3 +84,9 @@ Developer configuration is distinct from the application models. The initial pro
 Decision recorded in [5543da0](V61-PROTOCOL.md) and implemented in 384460e. Preserve the physical issue version, six input coefficients, update formula, thresholds and prior studies. Change the eligibility rule for the experimental street learner. A saved forecast can fail strict reproduction if a historical version trained on a report now held. Keep that prediction and hold it from corroborated analysis. No second fit, no new geographic or temporal holdout and no predictive gain claimed. [Evidence integrity test](V61-RESULTS.md).
 
 The developer selector, effort setting, per-task usage and switching history were unavailable. Consistency matters across the eligibility calculation, UI and regression review. No inference from user preferences, model output or runtime duration.
+
+## CR-20 · V6.1 release preparation · 31 December 2026 IST
+
+Keep the learner and all comparison methods frozen. The separate, previously issued reservoir exercise has four negative cases and no rapid rise. Its mean probability loss exceeded the repeat comparator. Keep the result outside the street learner. No new threshold, field label, training, deployment or model promotion.
+
+Developer setting evidence is scoped to task preparation. A private owner capture shows **6.3 Astra** with **Max** beside the V6.1 closure request. The preceding planning draft displayed **6.3 Astra** with **Extra High**. Preserve the different labels as shown. Careful review fits the risk of confusing dated evidence, differing exercise versions and publication scope. The captures do not establish the owner's switching intent, response runtime, historical effort or token use. No manual change by the assistant is claimed.

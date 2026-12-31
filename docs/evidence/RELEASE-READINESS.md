@@ -1,4 +1,8 @@
-# Current submission readiness · CR-19
+# Current submission readiness · CR-20
+
+31 December 2026 IST. [Offline release review](../V61-CLOSURE.md). V6.0 remains the verified remote baseline at preflight. Only count V6.1 publication after a matching commit and run have been read back. Submission is held pending the eligibility, distribution and owner checks below.
+
+## CR-19 stabilization
 
 30 December 2026 IST. Public history and [V6.0 CI](https://github.com/APerumalRaj/GFG-Build-with-Codex/actions/runs/52700095198) verified. The [V6.1 review](../V61-RESULTS.md) describes the offline candidate. Check the actual run for the exact revision before sharing. Do not rely on a temporary CI artifact as a permanent judge download. No release tag or private deployment is implied.
 
@@ -7,7 +11,7 @@ Before submission confirm workshop eligibility, form requirements, data permissi
 ## Historical CR-06 · submission preparation — 28 December 2026 IST
 **Not cleared for public release.** The user-supplied strict independent V4 review scored revision b44715b 69/100 (conditional 88). The previous internal V4 assessment was 71 and the V4.1 internal assessment was 78. Different raters/revisions; do not report a nine-point independently verified improvement. No new independent V4.1 score is claimed. Deployment version 5 remains owner-only at f779d87. This task prepares evidence and release checks only.
 
-## Public release gates
+## Historical CR-06 release gates
 | Gate | Status and next action |
 |---|---|
 | Source and history | Local real history exists through V4.1. The history contains .openai/hosting.json (fea4ef4 and 7726272 introduced/changed it), which includes owner project and storage bindings. A source ZIP excluding it does not remove it from Git history. Never push this complete private history publicly. Keep original private; prepare reviewed publication copy excluding private metadata throughout history, document any rewritten IDs and retain genuine chronology. No forced push to the original. |

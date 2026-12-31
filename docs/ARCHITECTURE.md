@@ -1,6 +1,6 @@
 # Architecture and trust boundaries
 
-The existing React/TypeScript Vite project bundles a self-contained offline HTML. Older drills remain available by hash. The current private Sites Worker embeds the same app and uses an R2-backed forecast book. There is no runtime LLM dependency.
+The existing React/TypeScript Vite project bundles a self-contained offline HTML. Older drills remain available by hash. The separately deployed private Sites Worker uses an R2-backed forecast book. Its deployed revision must be checked separately from the offline build. There is no runtime LLM dependency.
 
 ~~~mermaid
 flowchart TD

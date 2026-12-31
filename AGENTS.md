@@ -125,3 +125,7 @@ Preserve first forecasts, amendments, withdrawals and the complete planned calen
 ## V6.1 · CR-19 stabilization
 
 Keep all earlier requirements. Start future work with CODEX_COMPETITION_PLAYBOOK.md, STATUS, evidence INDEX, V61-PROTOCOL and V61-RESULTS. Preserve every original issue and evidence reference. Test the difference between training strictly before issue and review through its cutoff, including old unreferenced entries, case variants, amendments, withdrawals and independent corroboration. Do not treat a unique ID as proof of truth. Follow the full V6.0 gates plus the new eligibility and narrow-screen tests in npm run check, then verify authorized pushes and their exact Actions outcomes. Keep the hosted service, private pack and submission separate.
+
+## V6.1 · CR-20 closure
+
+Retain all earlier instructions. Start by reading the competition playbook, current status and evidence index. Check docs/V61-CLOSURE.md and the latest release receipt. For judge-facing changes, run the existing full V6.1 gates with tests/release61.spec.ts included. The V4.1 timed worksheet and current as-drawn exercise use distinct keys. Keep the research receipt, planning records and owner service private. A future change to the candidate requires a fresh digest, test record, authorized fast-forward push, remote readback and matching CI evidence. Do not substitute an earlier green run.

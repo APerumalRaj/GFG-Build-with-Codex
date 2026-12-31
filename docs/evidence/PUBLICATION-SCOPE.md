@@ -22,3 +22,17 @@ Copyright/redistribution and competition-use restrictions still require review b
 ## Evidence and telemetry boundary
 
 Prior tests and results are reported with their original revision/commands in INDEX and CHECKS; the mapping preserves lookup. Only documented developer configuration evidence earns credit. Current exact UI selector, reasoning-effort setting and usage are unavailable. No historical settings or session identifiers reconstructed. No full private transcripts, individual field observations, live forecasts or volunteer records are public. Keep the verified private evidence supplement separately and never push it wholesale.
+
+## CR-20 · 31 December 2026 IST · distribution check
+
+The V6.1 delta from public V6.0 introduces no raw source datasets, map geometry, new training inputs, original observations or owner configuration. The unchanged prior research data still require a separate publication decision for the competition and runnable download.
+
+| Material | Review outcome and boundary |
+|---|---|
+| Map, population, terrain, drain layers and weather | Retain [original notices](../../data/SOURCES.md), [southern area notices](../../data/south/SOURCES.md), [population methodology](../../data/south/POPULATION.md), [flow credits](../../data/flow/SOURCES.md) and [adapted map license](../../data/FLOOD-MAP-LICENSE.txt) in every build. Check attribution, adaptations and applicable share-alike terms for the exact distribution. |
+| [NWDP manual rain](https://nwdp.nwic.gov.in/dataset/rainfall-manual-daily-tamilnadu/resource/973b5220-5327-4a90-a276-2ce0904f5674) | Non-commercial label. Check competition use of aggregate results before distribution. No original rows in the candidate. |
+| [Chennai flood station archive](https://huggingface.co/datasets/CashlessConsumer/chennai-flood-monitor-transactions) | Unknown source terms. Do not distribute station archives. Retain a separate review for derived material. |
+| [Chennai Metrowater terms](https://cmwssb.tn.gov.in/terms-of-use) | The board requires permission to reproduce its material and acknowledgment of source. Keep original pages outside the release. The new check reports only independently calculated aggregate research performance. Obtain clearance for any covered derivatives or withhold and re-evaluate affected material. |
+| Software, dependencies and evidence | Keep package licenses, credit files and their versions. Check bundled font and software notices. Owner approval is required for any proposed participant excerpts. Raw evidence, session files, owner screens, records and identity data stay private. |
+
+Access to a public source is insufficient evidence of distribution rights. This review does not grant legal clearance. No public service or upload is required to test the manual exercise.

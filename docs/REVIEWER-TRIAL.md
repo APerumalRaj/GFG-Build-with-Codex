@@ -1,4 +1,14 @@
 # CrisisRoute independent tabletop evaluation
+
+## V6.1 demonstration key · 31 December 2026 IST
+
+V6.1 as drawn · 2,846 → 2,752 → 2,372 · 474 fewer unmatched requests
+
+For the [two-minute demonstration](evidence/JUDGE-GUIDE.md#two-minute-walkthrough), use a fresh offline exercise with the as-drawn network, 120 mm in six hours and H+3. Read the selected-input row for current controls, cleared drains, then clearing plus 500 L/s pumping. Baby Nagar and AGS Colony have **more** unmatched requests after the combined intervention. These are hypothetical requests, never real movements or safety advice.
+
+**Use the correct exercise.** The historical worksheet below and the built-in timed pilot deliberately use the older V4.1 network. Their 579 reduction belongs to that protocol alone. Do not grade the V6.1 walkthrough with that key or combine scores from the two exercises. A developer rehearsal cannot count as a participant.
+
+## Historical V4.1 study · original protocol
 Predeclared on 28 December 2026. **Fictional exercise only. Do not use for emergency navigation.** No reviewer results collected. Purpose: measure task usability and correctness in a controlled exercise, not lives saved or actual administrative efficacy.
 
 ## Participant and consent

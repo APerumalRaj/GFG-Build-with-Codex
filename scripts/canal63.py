@@ -133,6 +133,10 @@ def experiment(data):
               for k,b in data.items()}
     enough = all(v['matched'] >= 20 for v in counts.values())
     blocks = study(data) if enough else {}
+    # Descriptive only. Keep the prespecified gain and misses independent.
+    if enough:
+        for k, b in blocks.items():
+            b['postHocZeroMae'] = fmean(abs(x[0]+y) for x,y in data[k]['rows'])
     return dict(counts=counts, blocks=blocks,
                 gate='insufficient' if not enough else 'pass' if all(b['passed'] for b in blocks.values()) else 'fail',
                 status='research hold')

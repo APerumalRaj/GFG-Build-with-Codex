@@ -43,6 +43,8 @@ def main(directory):
             require(len(m) == e['counts'][k]['matched'], 'Count mismatch')
             x, b, c, target, rain = m.T
             require(sum(target==0)==e['counts'][k]['zeroTargets'], 'Zero count mismatch')
+            if k in e['blocks']:
+                require(abs(e['blocks'][k]['postHocZeroMae'] - abs(target).mean()) < 1e-10, 'Zero diagnostic')
             matrices[k] = (np.column_stack([x,x-b,x-c,np.log1p(rain)]), target-x)
             print(exp, k, len(x), 'target zero', sum(target==0), 'nonpositive issue or target',
                   sum((target<=0)|(x<=0)), 'unchanged', sum(target==x))

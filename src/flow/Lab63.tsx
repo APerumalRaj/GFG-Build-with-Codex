@@ -50,14 +50,18 @@ function Study() {
               <p>
                 <b>{(100 * (1 - r.mae / p.mae)).toFixed(1)}% lower error</b> · {r.falseRise} false rises
               </p>
+              <small>
+                Follow-up check · always predicting zero gives a lower error of {b.postHocZeroMae.toFixed(4)}.
+              </small>
             </div>
           )
         })}
       </div>
       <div className="warning">
         The model flagged all {totals[0]} recorded rises, plus {totals[1]} false rises. Of {totals[2]} noon
-        values, {noon.counts.A.zeroTargets + noon.counts.B.zeroTargets} were zero. The sensor’s zero meaning,
-        level datum and publication times are unverified. No street-level prediction or operational use.
+        values, {noon.counts.A.zeroTargets + noon.counts.B.zeroTargets} were zero. We do not know what zero
+        denotes. The sensor’s level datum and publication times are unverified. No street-level prediction or
+        operational use.
       </div>
       <details>
         <summary>Methods and missing readings</summary>

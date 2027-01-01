@@ -238,7 +238,8 @@
             "mae": 0.5432306922676365
           }
         },
-        "passed": true
+        "passed": true,
+        "postHocZeroMae": 0.15836363636363637
       },
       "B": {
         "all": {
@@ -373,7 +374,8 @@
             "mae": 0.486318083691625
           }
         },
-        "passed": true
+        "passed": true,
+        "postHocZeroMae": 0.12763157894736843
       }
     },
     "gate": "pass",

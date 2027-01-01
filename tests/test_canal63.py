@@ -70,3 +70,12 @@ class Canal63(unittest.TestCase):
                     self.assertEqual(metric[key],sum(group[s][variant][key] for s in ['priorWet','priorZero']))
             p,r = group['all']['persistence'],group['all']['ridge']
             self.assertEqual(c.passes(p['mae'],r['mae'],p['missed'],r['missed']),group['passed'])
+
+    def test_follow_up_does_not_override_gate_or_hold(self):
+        import json
+        from pathlib import Path
+        study = json.loads((Path(__file__).resolve().parents[1]/'src/flow/canal63.json').read_bytes())['noon']
+        self.assertEqual((study['gate'],study['status']),('pass','research hold'))
+        for k, b in study['blocks'].items():
+            self.assertLess(b['postHocZeroMae'], b['all']['ridge']['mae'])
+            self.assertNotIn('postHocZeroMae', b['all'])

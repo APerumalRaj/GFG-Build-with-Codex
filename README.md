@@ -4,6 +4,8 @@
 
 A solo Build with Codex prototype for district teams to rehearse decisions under uncertainty. The default exercise compares water movement, access, shelter gaps, supplies and possible interventions across eight Velachery areas. The simulator uses real spatial inputs and uncalibrated assumptions. All learned corrections remain experimental.
 
+**V6.4 planner trial · CR-24.** Open `dist/planner64.html` after `npm run build`. Use Practice to compare the worksheet and assisted views. Give new reviewers only the [facilitator guide](docs/V64-FACILITATOR.md) and the verified file. [Key and verification](docs/V64-RESULTS.md) contain answers. Independent participant results remain open. V6.1 remains the competition demo.
+
 **V6.3 calibration research · CR-23.** Open `dist/calibration63.html` after `npm run build`. [Compare local effects and review the historical evidence](docs/V63-RESULTS.md). The shelter gap changes direction across hours. A separate canal study did worse than a constant zero in a follow-up check. Field calibration and operational use remain on hold. V6.1 is still the competition demo.
 
 **V6.2 research branch · CR-22.** The [offline field companion](docs/V62-FIELD.md) checks paired forecasts, original receipts and independent outcomes. Run `npm run build` and open `dist/field62.html`. The V6.1 candidate in `dist/index.html` remains frozen. Field validation is open.

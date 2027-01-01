@@ -229,3 +229,13 @@ Actual selected command output is now public-safe in [historical test excerpts](
 | Review | [Noon endpoint and follow-up](../V63-NOON.md), [independent cross-check](../../scripts/crosscheck63.py) and added zero diagnostic 778dbab. |
 | Document | [Decision, data, walkthrough and reproduction](../V63-RESULTS.md). [Model limits](../MODEL-REGISTRY.md). |
 | Ship and automate | The existing check command now exercises all three offline builds. Separate research file. No service deployment. Retain exact build and GitHub verification receipts separately. |
+
+## CR-24 · V6.4 planner trial · 1 January 2027 IST
+
+| Stage | Evidence and limit |
+|---|---|
+| Understand and plan | The earlier [timed pilot](../REVIEWER-TRIAL.md) reused one case. [Four sequences, scoring rules and exclusions](../V64-PROTOCOL.md) frozen at b4e2f1c. |
+| Build | [Two case snapshots](../../src/flow/brief64.ts) at 5192046. [Scoring and exclusion logic](../../src/flow/planner64.ts) introduced at 48789d4. [Timed page](../../src/flow/Planner64.tsx) and practice correction at b3d04be. |
+| Test and review | [Model replay](../../tests/brief64.test.ts), [scoring and all neighborhood subsets](../../tests/planner64.test.ts), [browser acceptance](../../tests/planner64.spec.ts). Practice cannot establish independent impact. |
+| Document | [Facilitator guide without the key](../V64-FACILITATOR.md), [case explanation and verification](../V64-RESULTS.md), [configuration limits](../MODEL-REGISTRY.md). |
+| Ship and automate | [Snapshot check](../../scripts/replay64.ts) in npm run check. Offline file separate from the main demo. Verify the published SHA and Actions independently. No collection service or forecast deployment. |

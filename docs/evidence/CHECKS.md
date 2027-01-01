@@ -190,3 +190,7 @@ The [V6.2 results](../V62-RESULTS.md) document the initial missing module, compi
 ## CR-23 · 1 January 2027 IST
 
 Original tests failed on missing Python and simulation modules, then passed. The primary experiment was unscorable. The later 12:00 study retained a hold. The zero diagnostic test reproduced a missing export field before repair. Eight Python checks and two focused browser workflows passed after the change. Eight simulation checks cover conservation, discarded corrupt states, parameter isolation, ties and five rain profiles. The earlier build fingerprints remain acceptance criteria. Full results belong to the corresponding clean run and hosted receipts. See [V6.3 results](../V63-RESULTS.md) for exact scope, commands and data limitations.
+
+## CR-24 · 1 January 2027 IST
+
+Missing generator, scoring module and offline page each caused an initial failure. The first three browser workflows passed. A subsequent review exposed two defects. The demonstration record incorrectly indicated participant consent, and the browser accepted a malformed signed number. Both new assertions failed before the correction. After the correction, 8 focused unit checks and 4 browser workflows passed. The independent exercise script executed all four orders in practice, verified both tables of counts and local effects, and confirmed that four demonstration files yielded zero eligible entries. No evidence of human performance was collected. See [the verification record](../V64-RESULTS.md) and retain the actual GitHub receipt separately.

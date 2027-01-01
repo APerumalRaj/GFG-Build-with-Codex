@@ -61,3 +61,7 @@ Keep the earlier protocol and never present practice or automated checks as huma
 The app replays answers, recomputes grades and rejects format, date, order and summary discrepancies. It excludes practice, incomplete records, and every eligible copy sharing a round start within the batch. Never split a batch to include a duplicate. A consistent record can still be false. Verify participant independence and role separately with consent. Retry after correcting selection errors, without editing inputs. Clear the review when finished.
 
 Compare each self-declared role and order separately. Differences are assisted minus worksheet. Negative time means faster, positive score means more correct. Check absolute shortage, unjustified restriction and unsafe interpretation counts first. A faster but less safe decision is a warning. Small groups, repeated tasks, variable devices and practice effects limit claims. No real participant completed a recorded trial in this release.
+
+## V6.4 · Separate as-drawn paired exercise
+
+This [facilitator guide](V64-FACILITATOR.md) belongs to a separate six-item comparison with two cases and four sequences. Retain the earlier V4.1 protocols. Do not transfer their answers, combine study results or disclose the [new key](V64-RESULTS.md) before testing. Only software practice was observed. No recruitment, independent validation or safety finding is claimed.

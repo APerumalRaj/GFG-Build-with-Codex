@@ -116,3 +116,9 @@ The seventh image shows 6.3 Astra with Extra High beside the V6.2 draft. It reco
 The two-hour Mambalam stage task failed the data minimum. No model fitted. The separate noon ridge study fit 28 days, scoring 55 and 38 later complete days. Standardization and penalty were fixed before scoring. Lower error than persistence in both periods was accompanied by 69 false positive directions, unknown gauge semantics and stronger post hoc constant-zero results. No feature subset, parameter or data feed was promoted. See [results](V63-RESULTS.md). Keep any observed stage measurements separate from the constructed Velachery exercise.
 
 Development settings for this resumption were unavailable. No model switch, token use or effort setting is inferred. The primary evidence is the protocol commit before scoring, the failed checks, explicit endpoint amendment, independent calculation, review correction and browser/export comparison.
+
+## CR-24 · 1 January 2027 IST · Planner trial
+
+No fitted model or new training labels. The two predeclared as-drawn cases compare a worksheet with added arithmetic. A false negative means a missed increase in local unmet requests within the simulation. No field label, measured planner benefit or promotion follows. All earlier holdouts remain retired. See [the protocol](V64-PROTOCOL.md).
+
+The initial V6.4 segment has no verified model or effort. The owner supplied a later private image showing “6.3 Astra Extra High” in the composer beside a continuation draft. It establishes the visible selection at capture only. The response runtime, earlier settings, switching rationale and usage are unavailable. No selection change is attributed to the assistant. The higher-risk checks covered consent, paired comparisons and false negatives. The delivery work covered clean installation, replay and browser checks.

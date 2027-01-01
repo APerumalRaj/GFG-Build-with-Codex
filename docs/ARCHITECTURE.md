@@ -94,3 +94,9 @@ The log, accuracy view and episode training check use the same eligibility filte
 ## V6.3 local calibration
 
 The third Vite entry uses the same simulator and access allocation as V6.1. Each contrast changes one setting from the survey reference. It validates 49 water snapshots before exposing five frames, then computes signed differences and retains ties. Switching storms cancels unfinished results. The page stores only in-memory comparisons. The separate Python study produces aggregate counts and errors from a pinned local archive. A second program verifies the same cohorts via an independent pivot and least-squares calculation. The offline page reads only those aggregates. No gauge value feeds the routing model, forecast book or a public alert.
+
+## V6.4 planner trial
+
+The fourth offline page loads a small [case snapshot](../src/flow/brief64.json). The [generator](../src/flow/brief64.ts) calls the same as-drawn model and allocation functions as the demo. A [replay](../scripts/replay64.ts) rebuilds all values including commute variations, hashes the case array and fails the check on drift. The participant therefore incurs no simulation delay during the timed rounds. The SHA-256 pin identifies the cases. It cannot authenticate the reviewer.
+
+The [page](../src/flow/Planner64.tsx) keeps one session in memory. Inputs → locked round → untimed break → second locked round → debrief and optional download. The [scorer](../src/flow/planner64.ts) compares every answer to the frozen cases. Batch review recomputes scores locally, rejects unexpected fields and invalid dates, filters timing problems and incomplete responses, and excludes all eligible copies sharing a session ID or round start. It returns counts and role-specific summaries only. Times use elapsed browser time with a wall-clock comparison and a two-second discrepancy limit. This detects some pauses and clock problems but cannot prove an uninterrupted trial.

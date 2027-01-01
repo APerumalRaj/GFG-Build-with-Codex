@@ -42,6 +42,7 @@ def main(directory):
             m = m[np.isfinite(m).all(axis=1)]
             require(len(m) == e['counts'][k]['matched'], 'Count mismatch')
             x, b, c, target, rain = m.T
+            require(sum(target==0)==e['counts'][k]['zeroTargets'], 'Zero count mismatch')
             matrices[k] = (np.column_stack([x,x-b,x-c,np.log1p(rain)]), target-x)
             print(exp, k, len(x), 'target zero', sum(target==0), 'nonpositive issue or target',
                   sum((target<=0)|(x<=0)), 'unchanged', sum(target==x))

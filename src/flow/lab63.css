@@ -1,0 +1,261 @@
+.rainbox {
+  min-width: 235px;
+  max-width: 100%;
+  padding: 15px 18px;
+  border: 1px solid #41657a;
+  background: #183e54;
+  border-radius: 12px;
+}
+.rainbox small {
+  color: #d0e9ee;
+}
+.rainbars {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: 90px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #608096;
+  background: repeating-linear-gradient(#d4ecf515 0 1px, transparent 1px 30px);
+}
+.rainbars i {
+  background: #79e2cc;
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+}
+.selectors {
+  justify-content: flex-start;
+  margin: 22px 0;
+  gap: 12px;
+}
+.selectors label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+select {
+  border: 1px solid #91a8b5;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fff;
+  padding: 11px;
+  font: inherit;
+  font-size: 15px;
+  max-width: 100%;
+}
+h2 {
+  margin: 5px 0 8px;
+}
+.split,
+.pair,
+.areas63 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 800;
+}
+.caption {
+  color: var(--grey);
+  font-size: 14px;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 36%;
+  padding-right: 18%;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey);
+  margin: 18px 0 4px;
+}
+.factor {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34% 1fr 16%;
+  text-align: left;
+  margin-bottom: 8px;
+  gap: 9px;
+  min-height: 52px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+.factor b {
+  text-align: right;
+}
+button[aria-pressed='true'] {
+  background: #e9f8f3;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.axis {
+  display: block;
+  position: relative;
+  height: 14px;
+  background: #dfe7eb;
+  border-radius: 4px;
+}
+.axis:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: #809ca6;
+}
+.axis i {
+  height: 100%;
+  position: absolute;
+  border-radius: 3px;
+}
+.plus {
+  color: #a33f21;
+}
+.minus {
+  color: #066355;
+}
+.flat {
+  color: var(--grey);
+}
+.axis .plus {
+  left: 50%;
+  background: #c85b39;
+}
+.axis .minus {
+  right: 50%;
+  background: #138273;
+}
+.detail p,
+.study p,
+.water p {
+  font-size: 14px;
+}
+.detail h3 {
+  margin: 18px 0 9px;
+}
+.compare,
+.areas63 div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+  font-size: 14px;
+}
+.times {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.times button {
+  flex-direction: column;
+  font-size: 14px;
+  padding: 8px 2px;
+  gap: 3px;
+}
+.areas63 {
+  margin: 0;
+  gap: 0 14px;
+}
+.areas63 div {
+  font-size: 12px;
+}
+.export {
+  margin: 20px 0 34px;
+  gap: 14px;
+}
+.hold {
+  color: #774707;
+  background: #ffefcf;
+  border-radius: 24px;
+  font-weight: 650;
+  padding: 6px 13px;
+  font-size: 13px;
+}
+.pair > div {
+  background: #eff5f7;
+  border-radius: 12px;
+  padding: 17px;
+}
+.errors {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    800 23px Manrope,
+    sans-serif;
+}
+.busy {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+progress {
+  accent-color: var(--green);
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .rainbox {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 570px) {
+  .rainbox {
+    width: 100%;
+    padding: 12px;
+    min-width: 0;
+  }
+  .pair,
+  .areas63 {
+    grid-template-columns: 1fr;
+  }
+  .times {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .times button {
+    font-size: 13px;
+  }
+  .factor {
+    font-size: 12px;
+    grid-template-columns: 41% 1fr 22%;
+    gap: 4px;
+    padding: 7px;
+  }
+  .legend {
+    padding: 0;
+  }
+  .selectors label,
+  .export button {
+    width: 100%;
+  }
+  .simulation .numbers div {
+    padding: 9px;
+  }
+  .simulation .numbers small {
+    font-size: 12px;
+  }
+  .detail .compare,
+  .water .compare {
+    font-size: 13px;
+  }
+  .study h2 {
+    margin-top: 14px;
+  }
+  article,
+  details {
+    padding: 15px;
+  }
+}

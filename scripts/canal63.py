@@ -38,7 +38,9 @@ def split(levels, rain, horizon=2):
                                                                ('issue',0),('target',horizon)]}
         valid['rain'] = sum(prior.one(rain.get(d-2*DAY, []), prior.gauge) is not None for d in days)
         rows = [row(d, levels, rain, horizon) for d in days]
-        result[key] = dict(days=len(days), valid=valid, rows=[r for r in rows if r is not None])
+        result[key] = dict(days=len(days), valid=valid,
+                          zeroTargets=sum(r is not None and levels[t+horizon*HOUR][0]==0 for t,r in zip(issues,rows)),
+                          rows=[r for r in rows if r is not None])
     return result
 
 
@@ -127,7 +129,7 @@ def study(data):
 
 
 def experiment(data):
-    counts = {k: dict(planned=b['days'], valid=b['valid'], matched=len(b['rows']), excluded=b['days']-len(b['rows']))
+    counts = {k: dict(planned=b['days'], valid=b['valid'], zeroTargets=b['zeroTargets'], matched=len(b['rows']), excluded=b['days']-len(b['rows']))
               for k,b in data.items()}
     enough = all(v['matched'] >= 20 for v in counts.values())
     blocks = study(data) if enough else {}

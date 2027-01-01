@@ -83,3 +83,15 @@ python3 -B -m scripts.crosscheck63 "$RAW"
 ~~~
 
 The cross-check uses a separate timestamp pivot and augmented least squares. It matched all 36 metric groups and both additional diagnostic values. The final artifact is dist/calibration63.html. Earlier builds are dist/index.html and dist/field62.html. See [data sources](../data/flow/SOURCES.md) and [distribution review](evidence/PUBLICATION-SCOPE.md). No private data or observed household locations are needed.
+
+## Verification record · 1 January 2027 IST
+
+The clean checkout of 778dbab passed 78 Python tests, 10 closure checks, 225 Vitest tests and 84 browser workflows. The prior clean build at a68ad20 was retained separately. Replays 59, 60 and 61 matched earlier results byte for byte. The five-profile V6.3 replay and the source-based study matched their recorded results. A separate check of the delivered page at five viewport widths compared all 175 displayed district changes to both the export and the scripted replay. All 25 local totals reconciled. No external HTTP requests, page errors or web storage entries were observed during that exercise.
+
+| Clean HTML | SHA-256 |
+|---|---|
+| index.html | `48a8e26e4d3dfdb9fdd5fbf5cea9c0739c2b40f126c8abccf442d4dd71ac3956` |
+| field62.html | `0f59b83f838d16c01bef6be7773649caaa1ad81fcad3b9fbc6818a523415f83e` |
+| calibration63.html | `bbc5d774115310f5186297d1f665c24ee6f29c81523099581681d517f56f4e7a` |
+
+These are local verification records. Check the GitHub Actions run against the exact branch revision separately. The existing workflow uploads the V6.1 demo. The additional companions are built and exercised in CI, with a separate local identity check.

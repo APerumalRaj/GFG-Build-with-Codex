@@ -1,0 +1,457 @@
+{
+  "source": "72ebceea6dd590be627dc57b97b80c32009b219004c8db1200e61b4f8e89ad9a",
+  "cases": [
+    {
+      "id": "A",
+      "title": "Reference storm",
+      "rain": 120,
+      "block": 45,
+      "outfall": 70,
+      "days": 2,
+      "meals": 3,
+      "litres": 3,
+      "limit": 25,
+      "places": [
+        240,
+        260,
+        270,
+        220
+      ],
+      "plans": [
+        {
+          "name": "Current",
+          "request": 3836,
+          "assigned": 990,
+          "capacity": 990,
+          "sites": [
+            240,
+            260,
+            270,
+            220
+          ],
+          "areas": [
+            {
+              "name": "Gangai Nagar",
+              "request": 733,
+              "assigned": 240
+            },
+            {
+              "name": "Dhandeeswaram",
+              "request": 284,
+              "assigned": 0
+            },
+            {
+              "name": "Baby Nagar",
+              "request": 560,
+              "assigned": 480
+            },
+            {
+              "name": "Tansi Nagar",
+              "request": 143,
+              "assigned": 0
+            },
+            {
+              "name": "AGS Colony",
+              "request": 539,
+              "assigned": 270
+            },
+            {
+              "name": "Vijaynagar",
+              "request": 588,
+              "assigned": 0
+            },
+            {
+              "name": "VGP Selva Nagar",
+              "request": 478,
+              "assigned": 0
+            },
+            {
+              "name": "Venus Colony",
+              "request": 511,
+              "assigned": 0
+            }
+          ],
+          "isolated": 588,
+          "residents": 189931,
+          "exposed": 42646,
+          "buildings": 2386,
+          "movers": 6395,
+          "assistance": 1600,
+          "food": 38370,
+          "water": 38370,
+          "excluded": 308,
+          "over": 92,
+          "stranded": 477,
+          "school": 450,
+          "office": 1600
+        },
+        {
+          "name": "Clear",
+          "request": 3742,
+          "assigned": 990,
+          "capacity": 990,
+          "sites": [
+            240,
+            260,
+            270,
+            220
+          ],
+          "areas": [
+            {
+              "name": "Gangai Nagar",
+              "request": 733,
+              "assigned": 240
+            },
+            {
+              "name": "Dhandeeswaram",
+              "request": 284,
+              "assigned": 0
+            },
+            {
+              "name": "Baby Nagar",
+              "request": 560,
+              "assigned": 480
+            },
+            {
+              "name": "Tansi Nagar",
+              "request": 143,
+              "assigned": 0
+            },
+            {
+              "name": "AGS Colony",
+              "request": 550,
+              "assigned": 270
+            },
+            {
+              "name": "Vijaynagar",
+              "request": 483,
+              "assigned": 0
+            },
+            {
+              "name": "VGP Selva Nagar",
+              "request": 478,
+              "assigned": 0
+            },
+            {
+              "name": "Venus Colony",
+              "request": 511,
+              "assigned": 0
+            }
+          ],
+          "isolated": 483,
+          "residents": 189931,
+          "exposed": 41599,
+          "buildings": 2364,
+          "movers": 6238,
+          "assistance": 1560,
+          "food": 37428,
+          "water": 37428,
+          "excluded": 289,
+          "over": 108,
+          "stranded": 242,
+          "school": 450,
+          "office": 1600
+        },
+        {
+          "name": "Clear + pump",
+          "request": 3362,
+          "assigned": 990,
+          "capacity": 990,
+          "sites": [
+            240,
+            260,
+            270,
+            220
+          ],
+          "areas": [
+            {
+              "name": "Gangai Nagar",
+              "request": 733,
+              "assigned": 240
+            },
+            {
+              "name": "Dhandeeswaram",
+              "request": 284,
+              "assigned": 260
+            },
+            {
+              "name": "Baby Nagar",
+              "request": 560,
+              "assigned": 220
+            },
+            {
+              "name": "Tansi Nagar",
+              "request": 143,
+              "assigned": 0
+            },
+            {
+              "name": "AGS Colony",
+              "request": 550,
+              "assigned": 270
+            },
+            {
+              "name": "Vijaynagar",
+              "request": 130,
+              "assigned": 0
+            },
+            {
+              "name": "VGP Selva Nagar",
+              "request": 468,
+              "assigned": 0
+            },
+            {
+              "name": "Venus Colony",
+              "request": 494,
+              "assigned": 0
+            }
+          ],
+          "isolated": 130,
+          "residents": 189931,
+          "exposed": 37378,
+          "buildings": 2190,
+          "movers": 5605,
+          "assistance": 1402,
+          "food": 33630,
+          "water": 33630,
+          "excluded": 257,
+          "over": 67,
+          "stranded": 242,
+          "school": 450,
+          "office": 1600
+        }
+      ],
+      "reduced": {
+        "office": 800,
+        "school": 0,
+        "stranded": 95,
+        "over": 24
+      }
+    },
+    {
+      "id": "B",
+      "title": "Restricted outlets",
+      "rain": 144,
+      "block": 90,
+      "outfall": 15,
+      "days": 2,
+      "meals": 3,
+      "litres": 3,
+      "limit": 25,
+      "places": [
+        120,
+        130,
+        135,
+        110
+      ],
+      "plans": [
+        {
+          "name": "Current",
+          "request": 7456,
+          "assigned": 495,
+          "capacity": 495,
+          "sites": [
+            120,
+            130,
+            135,
+            110
+          ],
+          "areas": [
+            {
+              "name": "Gangai Nagar",
+              "request": 1339,
+              "assigned": 120
+            },
+            {
+              "name": "Dhandeeswaram",
+              "request": 644,
+              "assigned": 0
+            },
+            {
+              "name": "Baby Nagar",
+              "request": 1004,
+              "assigned": 240
+            },
+            {
+              "name": "Tansi Nagar",
+              "request": 362,
+              "assigned": 0
+            },
+            {
+              "name": "AGS Colony",
+              "request": 1134,
+              "assigned": 135
+            },
+            {
+              "name": "Vijaynagar",
+              "request": 861,
+              "assigned": 0
+            },
+            {
+              "name": "VGP Selva Nagar",
+              "request": 1112,
+              "assigned": 0
+            },
+            {
+              "name": "Venus Colony",
+              "request": 1000,
+              "assigned": 0
+            }
+          ],
+          "isolated": 1973,
+          "residents": 189931,
+          "exposed": 82856,
+          "buildings": 4195,
+          "movers": 12428,
+          "assistance": 3109,
+          "food": 74568,
+          "water": 74568,
+          "excluded": 492,
+          "over": 96,
+          "stranded": 675,
+          "school": 450,
+          "office": 1600
+        },
+        {
+          "name": "Clear",
+          "request": 7512,
+          "assigned": 360,
+          "capacity": 495,
+          "sites": [
+            120,
+            130,
+            135,
+            110
+          ],
+          "areas": [
+            {
+              "name": "Gangai Nagar",
+              "request": 1339,
+              "assigned": 120
+            },
+            {
+              "name": "Dhandeeswaram",
+              "request": 644,
+              "assigned": 0
+            },
+            {
+              "name": "Baby Nagar",
+              "request": 1004,
+              "assigned": 240
+            },
+            {
+              "name": "Tansi Nagar",
+              "request": 362,
+              "assigned": 0
+            },
+            {
+              "name": "AGS Colony",
+              "request": 1134,
+              "assigned": 0
+            },
+            {
+              "name": "Vijaynagar",
+              "request": 908,
+              "assigned": 0
+            },
+            {
+              "name": "VGP Selva Nagar",
+              "request": 1121,
+              "assigned": 0
+            },
+            {
+              "name": "Venus Colony",
+              "request": 1000,
+              "assigned": 0
+            }
+          ],
+          "isolated": 3163,
+          "residents": 189931,
+          "exposed": 83491,
+          "buildings": 4215,
+          "movers": 12523,
+          "assistance": 3133,
+          "food": 75138,
+          "water": 75138,
+          "excluded": 484,
+          "over": 64,
+          "stranded": 980,
+          "school": 450,
+          "office": 1600
+        },
+        {
+          "name": "Clear + pump",
+          "request": 7297,
+          "assigned": 495,
+          "capacity": 495,
+          "sites": [
+            120,
+            130,
+            135,
+            110
+          ],
+          "areas": [
+            {
+              "name": "Gangai Nagar",
+              "request": 1339,
+              "assigned": 120
+            },
+            {
+              "name": "Dhandeeswaram",
+              "request": 644,
+              "assigned": 0
+            },
+            {
+              "name": "Baby Nagar",
+              "request": 1004,
+              "assigned": 240
+            },
+            {
+              "name": "Tansi Nagar",
+              "request": 362,
+              "assigned": 135
+            },
+            {
+              "name": "AGS Colony",
+              "request": 1134,
+              "assigned": 0
+            },
+            {
+              "name": "Vijaynagar",
+              "request": 778,
+              "assigned": 0
+            },
+            {
+              "name": "VGP Selva Nagar",
+              "request": 1036,
+              "assigned": 0
+            },
+            {
+              "name": "Venus Colony",
+              "request": 1000,
+              "assigned": 0
+            }
+          ],
+          "isolated": 2948,
+          "residents": 189931,
+          "exposed": 81090,
+          "buildings": 4164,
+          "movers": 12163,
+          "assistance": 3043,
+          "food": 72978,
+          "water": 72978,
+          "excluded": 433,
+          "over": 63,
+          "stranded": 801,
+          "school": 450,
+          "office": 1600
+        }
+      ],
+      "reduced": {
+        "office": 800,
+        "school": 0,
+        "stranded": 194,
+        "over": 38
+      }
+    }
+  ]
+}

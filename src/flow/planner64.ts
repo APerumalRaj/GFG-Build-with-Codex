@@ -134,7 +134,7 @@ function parse(raw: string, now: number): Pair {
   requireValue(
     typeof p.role === 'string' &&
       Object.hasOwn(roles, p.role) &&
-      p.consent === true &&
+      p.consent === (p.role !== 'practice') &&
       p.independent === (p.role !== 'practice'),
   )
   requireValue(Array.isArray(p.rounds) && p.rounds.length === 2)

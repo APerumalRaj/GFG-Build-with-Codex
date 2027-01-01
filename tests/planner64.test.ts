@@ -7,7 +7,7 @@ function fixture(seq = 0, serial = seq, role: Pair['role'] = 'proxy'): Pair {
     id: '10000000-0000-4000-8000-' + String(serial).padStart(12, '0'),
     sequence: seq,
     role,
-    consent: true,
+    consent: role !== 'practice',
     independent: role !== 'practice',
     rounds: rotation(seq).map(({ caseId, assisted }, i) => {
       const a = caseId === 'A'
@@ -119,4 +119,27 @@ it('withholds unbalanced results and never pools roles or averages the wrong arm
   expect(g.sequences.map((s) => s.n)).toEqual([1, 1, 1, 1])
   expect(r.groups.find((v) => v.role === 'practitioner')!.summary).toBeNull()
   expect(read([...pairs, fixture(0, 9)]).groups[0].summary).toBeNull()
+})
+it('withholds practice that purports to consent and rejects stale time or surplus fields', () => {
+  const p = fixture(0, 0, 'practice')
+  p.consent = true
+  expect(read([p]).counts.invalid).toBe(1)
+  const q = fixture()
+  Object.assign(q.rounds[0].answers, { address: 'extra' })
+  expect(read([q]).counts.invalid).toBe(1)
+  expect(audit([formatRecord(fixture())], now - 30000000).counts.invalid).toBe(1)
+  expect(() => audit([], NaN)).toThrow()
+})
+it('computes every subset across both case keys including null and explicit none', () => {
+  for (const r of fixture().rounds) {
+    const harm = r.caseId === 'A' ? [2, 4] : [4]
+    for (let mask = 0; mask < 256; mask++) {
+      const selected = Array.from({ length: 8 }, (_, i) => i).filter((i) => mask & (1 << i))
+      const g = grade({ ...r, answers: { ...r.answers, areas: selected } })
+      const tp = harm.filter((i) => mask & (1 << i)).length
+      expect(g.missed.length).toBe(harm.length - tp)
+      expect(g.spurious.length).toBe(selected.length - tp)
+      expect(g.points).toBe(5 + Number(tp === harm.length && selected.length === tp))
+    }
+  }
 })

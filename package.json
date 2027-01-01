@@ -8,17 +8,19 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/worker.mjs && npm run build:field && npm run build:calibration",
-    "test": "vitest run --maxWorkers=2 tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts tests/hydraulics.test.ts tests/review.test.ts tests/accuracy.test.ts tests/field.test.ts tests/levels54.test.ts tests/rapid55.test.ts tests/local56.test.ts tests/timed57.test.ts tests/audit58.test.ts tests/robust59.test.ts tests/prospective60.test.ts tests/eligibility61.test.ts tests/cycle62.test.ts tests/calibration63.test.ts",
+    "build": "tsc --noEmit && vite build && node scripts/worker.mjs && npm run build:field && npm run build:calibration && npm run build:planner",
+    "test": "vitest run --maxWorkers=2 tests/engine.test.ts tests/pilot.test.ts tests/district.test.ts tests/stress.test.ts tests/flow.test.ts tests/hydraulics.test.ts tests/review.test.ts tests/accuracy.test.ts tests/field.test.ts tests/levels54.test.ts tests/rapid55.test.ts tests/local56.test.ts tests/timed57.test.ts tests/audit58.test.ts tests/robust59.test.ts tests/prospective60.test.ts tests/eligibility61.test.ts tests/cycle62.test.ts tests/calibration63.test.ts tests/brief64.test.ts tests/planner64.test.ts",
     "test:browser": "playwright test",
     "check": "node scripts/check61.mjs --run",
     "verify:closure": "node scripts/check61.mjs --plan",
-    "check:project": "npm run verify:data && npm run verify:history && npm run verify:accuracy && npm test && npm run build && npm run test:browser",
+    "check:project": "npm run verify:data && npm run verify:history && npm run verify:accuracy && npm run verify:planner && npm test && npm run build && npm run test:browser",
     "verify:data": "node scripts/verify-data.mjs",
     "verify:accuracy": "esbuild scripts/lock52.ts --bundle --platform=node --outfile=verification/lock52.cjs && node verification/lock52.cjs",
     "verify:history": "esbuild scripts/replay51.ts --bundle --platform=node --outfile=verification/replay51.cjs && node verification/replay51.cjs",
     "build:field": "vite build --config vite.field62.ts",
-    "build:calibration": "vite build --config vite.calibration63.ts"
+    "build:calibration": "vite build --config vite.calibration63.ts",
+    "build:planner": "vite build --config vite.planner64.ts",
+    "verify:planner": "esbuild scripts/replay64.ts --bundle --platform=node --outfile=verification/planner64.cjs && node verification/planner64.cjs"
   },
   "dependencies": {
     "react": "19.2.3",

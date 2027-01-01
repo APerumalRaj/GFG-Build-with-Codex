@@ -1,0 +1,44 @@
+from datetime import date, datetime, timedelta
+import unittest
+from scripts import canal63 as c
+
+
+class Canal63(unittest.TestCase):
+    def setUp(self):
+        self.day = date(2025, 11, 9)
+        self.issue = datetime(2025, 11, 9, 11)
+        self.a = {self.issue + timedelta(hours=h): [v] for h, v in
+                  [(-24, 7.), (-1, 9.), (0, 10.), (1, 50.), (2, 11.)]}
+        self.g = {self.day - timedelta(days=d): [v] for d, v in [(2, 0.), (1, 21.), (0, 17.)]}
+
+    def test_issue_clock_and_leakage(self):
+        x, y = c.row(self.day, self.a, self.g)
+        self.assertEqual(x, (10., 1., 3., 0.))
+        self.assertEqual(y, 1.)
+        self.a[self.issue + timedelta(hours=2)] = [22.]
+        self.assertEqual(c.row(self.day, self.a, self.g), (x, 12.))
+
+    def test_missing_duplicate_and_sentinels(self):
+        for bad in [[], [1., 1.], [float('nan')], [-999.], [None]]:
+            with self.subTest(bad=bad):
+                self.assertIsNone(c.row(self.day, {**self.a, self.issue: bad}, self.g))
+                self.assertIsNone(c.row(self.day, self.a, {self.day - timedelta(days=2): bad}))
+        self.assertIsNone(c.row(self.day, self.a, {self.day - timedelta(days=2): [-1.]}))
+
+    def test_clock_gap_counts(self):
+        rows = c.split(self.a, self.g)
+        self.assertEqual([v['days'] for v in rows.values()], [47, 57, 110])
+        self.assertEqual([len(v['rows']) for v in rows.values()], [0, 1, 0])
+        with self.assertRaises(ValueError):
+            c.study(rows)
+
+    def test_no_denominator_is_not_zero_error(self):
+        self.assertIsNone(c.metrics([], lambda x: 0)['mae'])
+        m = c.metrics([((1.,)*4, 1.), ((2.,)*4, 0.), ((3.,)*4, -2.)], lambda x: 0)
+        self.assertEqual((m['mae'], m['rises'], m['missed']), (1., 1, 1))
+
+    def test_gate(self):
+        self.assertTrue(c.passes(1., .9, 3, 2))
+        self.assertFalse(c.passes(0., 0., 0, 0))
+        self.assertFalse(c.passes(1., .81, 2, 3))
+        self.assertFalse(c.passes(1., .901, 1, 1))

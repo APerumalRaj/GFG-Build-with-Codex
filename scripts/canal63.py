@@ -17,21 +17,28 @@ PERIODS = {'train': ('2025-09-15', '2025-10-31'), 'A': ('2025-11-05', '2025-12-3
 FEATURES = ['level', 'hourly', 'daily', 'rain']
 
 
-def row(d, levels, rain):
+def row(d, levels, rain, horizon=2):
+    if horizon not in (1,2):
+        raise ValueError("Unregistered horizon")
     issue = datetime.combine(d, datetime.min.time()) + 11 * HOUR
-    a, b, c, t = [prior.one(levels.get(issue + k * HOUR, []), prior.native) for k in (0, -1, -24, 2)]
+    a, b, c, t = [prior.one(levels.get(issue + k * HOUR, []), prior.native) for k in (0, -1, -24, horizon)]
     g = prior.one(rain.get(d - 2 * DAY, []), prior.gauge)
     if None in (a, b, c, g, t):
         return None
     return (a, a-b, a-c, math.log1p(g)), t-a
 
 
-def split(levels, rain):
+def split(levels, rain, horizon=2):
     result = {}
     for key, (a, b) in PERIODS.items():
         days = list(prior.days(date.fromisoformat(a), date.fromisoformat(b)))
-        rows = [row(d, levels, rain) for d in days]
-        result[key] = dict(days=len(days), rows=[r for r in rows if r is not None])
+        issues = [datetime.combine(d, datetime.min.time()) + 11*HOUR for d in days]
+        valid = {label: sum(prior.one(levels.get(t+lag*HOUR, []), prior.native) is not None
+                            for t in issues) for label,lag in [('previousDay',-24),('previousHour',-1),
+                                                               ('issue',0),('target',horizon)]}
+        valid['rain'] = sum(prior.one(rain.get(d-2*DAY, []), prior.gauge) is not None for d in days)
+        rows = [row(d, levels, rain, horizon) for d in days]
+        result[key] = dict(days=len(days), valid=valid, rows=[r for r in rows if r is not None])
     return result
 
 
@@ -68,7 +75,7 @@ def load(root):
         if len(r.date) != 11 or not r.date.endswith('Z'):
             raise ValueError('Bad gauge day')
         rain[date.fromisoformat(r.date[:-1])].append(float(r.rainfall) if pd.notna(r.rainfall) else None)
-    return split(levels, rain), round(km, 3)
+    return levels, rain, round(km, 3)
 
 
 def fit(train, drop=None):
@@ -119,15 +126,20 @@ def study(data):
     return result
 
 
-def report(root):
-    data, km = load(root)
-    counts = {k: dict(planned=b['days'], matched=len(b['rows']), excluded=b['days']-len(b['rows']))
+def experiment(data):
+    counts = {k: dict(planned=b['days'], valid=b['valid'], matched=len(b['rows']), excluded=b['days']-len(b['rows']))
               for k,b in data.items()}
     enough = all(v['matched'] >= 20 for v in counts.values())
     blocks = study(data) if enough else {}
-    return dict(site=SITE, gauge=RAIN, km=km, periods=PERIODS, counts=counts, blocks=blocks,
+    return dict(counts=counts, blocks=blocks,
                 gate='insufficient' if not enough else 'pass' if all(b['passed'] for b in blocks.values()) else 'fail',
                 status='research hold')
+
+
+def report(root):
+    levels, rain, km = load(root)
+    return dict(site=SITE, gauge=RAIN, km=km, periods=PERIODS,
+                primary=experiment(split(levels, rain)), noon=experiment(split(levels, rain, 1)))
 
 
 if __name__ == '__main__':

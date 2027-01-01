@@ -42,3 +42,31 @@ class Canal63(unittest.TestCase):
         self.assertFalse(c.passes(0., 0., 0, 0))
         self.assertFalse(c.passes(1., .81, 2, 3))
         self.assertFalse(c.passes(1., .901, 1, 1))
+
+    def test_clocks_never_substitute(self):
+        self.a.pop(self.issue+2*c.HOUR)
+        self.assertIsNone(c.row(self.day, self.a, self.g))
+        self.assertEqual(c.row(self.day, self.a, self.g, 1)[1], 40.)
+        with self.assertRaises(ValueError):
+            c.row(self.day, self.a, self.g, 3)
+        data = c.experiment(c.split(self.a, self.g))
+        self.assertEqual((data['blocks'],data['gate']), ({}, 'insufficient'))
+
+    def test_published_hold_is_consistent(self):
+        import json
+        from pathlib import Path
+        record = json.loads((Path(__file__).resolve().parents[1]/'src/flow/canal63.json').read_bytes())
+        self.assertEqual(record['primary']['blocks'], {})
+        for key in ('primary', 'noon'):
+            self.assertEqual(record[key]['status'], 'research hold')
+            for counts in record[key]['counts'].values():
+                self.assertEqual(counts['excluded']+counts['matched'],counts['planned'])
+        for name in ('A','B'):
+            group = record['noon']['blocks'][name]
+            self.assertEqual(group['all']['ridge']['n'],record['noon']['counts'][name]['matched'])
+            for variant, metric in group['all'].items():
+                self.assertEqual(metric['n'], group['all']['persistence']['n'])
+                for key in ('n','missed','rises','falseRise'):
+                    self.assertEqual(metric[key],sum(group[s][variant][key] for s in ['priorWet','priorZero']))
+            p,r = group['all']['persistence'],group['all']['ridge']
+            self.assertEqual(c.passes(p['mae'],r['mae'],p['missed'],r['missed']),group['passed'])

@@ -1,0 +1,376 @@
+{
+  "site": "Zone_10_Mambalam_Canal_CIT_Nagar",
+  "gauge": "CHNZ13SRG03",
+  "km": 2.393,
+  "periods": {
+    "train": [
+      "2025-09-15",
+      "2025-10-31"
+    ],
+    "A": [
+      "2025-11-05",
+      "2025-12-31"
+    ],
+    "B": [
+      "2026-01-05",
+      "2026-04-24"
+    ]
+  },
+  "primary": {
+    "counts": {
+      "train": {
+        "planned": 47,
+        "valid": {
+          "previousDay": 35,
+          "previousHour": 36,
+          "issue": 35,
+          "target": 9,
+          "rain": 33
+        },
+        "matched": 2,
+        "excluded": 45
+      },
+      "A": {
+        "planned": 57,
+        "valid": {
+          "previousDay": 56,
+          "previousHour": 56,
+          "issue": 56,
+          "target": 0,
+          "rain": 57
+        },
+        "matched": 0,
+        "excluded": 57
+      },
+      "B": {
+        "planned": 110,
+        "valid": {
+          "previousDay": 104,
+          "previousHour": 104,
+          "issue": 104,
+          "target": 0,
+          "rain": 46
+        },
+        "matched": 0,
+        "excluded": 110
+      }
+    },
+    "blocks": {},
+    "gate": "insufficient",
+    "status": "research hold"
+  },
+  "noon": {
+    "counts": {
+      "train": {
+        "planned": 47,
+        "valid": {
+          "previousDay": 35,
+          "previousHour": 36,
+          "issue": 35,
+          "target": 34,
+          "rain": 33
+        },
+        "matched": 28,
+        "excluded": 19
+      },
+      "A": {
+        "planned": 57,
+        "valid": {
+          "previousDay": 56,
+          "previousHour": 56,
+          "issue": 56,
+          "target": 56,
+          "rain": 57
+        },
+        "matched": 55,
+        "excluded": 2
+      },
+      "B": {
+        "planned": 110,
+        "valid": {
+          "previousDay": 104,
+          "previousHour": 104,
+          "issue": 104,
+          "target": 103,
+          "rain": 46
+        },
+        "matched": 38,
+        "excluded": 72
+      }
+    },
+    "blocks": {
+      "A": {
+        "all": {
+          "persistence": {
+            "n": 55,
+            "rises": 5,
+            "missed": 5,
+            "falseRise": 0,
+            "mae": 0.5136363636363637
+          },
+          "ridge": {
+            "n": 55,
+            "rises": 5,
+            "missed": 0,
+            "falseRise": 42,
+            "mae": 0.41653368014179337
+          },
+          "without_level": {
+            "n": 55,
+            "rises": 5,
+            "missed": 2,
+            "falseRise": 16,
+            "mae": 0.5138712651731289
+          },
+          "without_hourly": {
+            "n": 55,
+            "rises": 5,
+            "missed": 0,
+            "falseRise": 40,
+            "mae": 0.3615588427511689
+          },
+          "without_daily": {
+            "n": 55,
+            "rises": 5,
+            "missed": 0,
+            "falseRise": 42,
+            "mae": 0.42278740713220225
+          },
+          "without_rain": {
+            "n": 55,
+            "rises": 5,
+            "missed": 0,
+            "falseRise": 42,
+            "mae": 0.5002047038728642
+          }
+        },
+        "priorWet": {
+          "persistence": {
+            "n": 17,
+            "rises": 2,
+            "missed": 2,
+            "falseRise": 0,
+            "mae": 0.5499999999999999
+          },
+          "ridge": {
+            "n": 17,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 12,
+            "mae": 0.3954194594054446
+          },
+          "without_level": {
+            "n": 17,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 5,
+            "mae": 0.40529913999759465
+          },
+          "without_hourly": {
+            "n": 17,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 11,
+            "mae": 0.3578595361948366
+          },
+          "without_daily": {
+            "n": 17,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 12,
+            "mae": 0.4475295275028839
+          },
+          "without_rain": {
+            "n": 17,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 12,
+            "mae": 0.40402896510807873
+          }
+        },
+        "priorZero": {
+          "persistence": {
+            "n": 38,
+            "rises": 3,
+            "missed": 3,
+            "falseRise": 0,
+            "mae": 0.4973684210526315
+          },
+          "ridge": {
+            "n": 38,
+            "rises": 3,
+            "missed": 0,
+            "falseRise": 30,
+            "mae": 0.4259795157343705
+          },
+          "without_level": {
+            "n": 38,
+            "rises": 3,
+            "missed": 2,
+            "falseRise": 11,
+            "mae": 0.5624430053832362
+          },
+          "without_hourly": {
+            "n": 38,
+            "rises": 3,
+            "missed": 0,
+            "falseRise": 29,
+            "mae": 0.363213795684265
+          },
+          "without_daily": {
+            "n": 38,
+            "rises": 3,
+            "missed": 0,
+            "falseRise": 30,
+            "mae": 0.4117185638084763
+          },
+          "without_rain": {
+            "n": 38,
+            "rises": 3,
+            "missed": 0,
+            "falseRise": 30,
+            "mae": 0.5432306922676365
+          }
+        },
+        "passed": true
+      },
+      "B": {
+        "all": {
+          "persistence": {
+            "n": 38,
+            "rises": 2,
+            "missed": 2,
+            "falseRise": 0,
+            "mae": 0.538421052631579
+          },
+          "ridge": {
+            "n": 38,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 27,
+            "mae": 0.39957779554176615
+          },
+          "without_level": {
+            "n": 38,
+            "rises": 2,
+            "missed": 2,
+            "falseRise": 10,
+            "mae": 0.5618776158623222
+          },
+          "without_hourly": {
+            "n": 38,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 27,
+            "mae": 0.33041352794534967
+          },
+          "without_daily": {
+            "n": 38,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 27,
+            "mae": 0.39597600310508235
+          },
+          "without_rain": {
+            "n": 38,
+            "rises": 2,
+            "missed": 0,
+            "falseRise": 27,
+            "mae": 0.5165118687604867
+          }
+        },
+        "priorWet": {
+          "persistence": {
+            "n": 2,
+            "rises": 1,
+            "missed": 1,
+            "falseRise": 0,
+            "mae": 1.06
+          },
+          "ridge": {
+            "n": 2,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 1,
+            "mae": 1.06
+          },
+          "without_level": {
+            "n": 2,
+            "rises": 1,
+            "missed": 1,
+            "falseRise": 0,
+            "mae": 1.2255429599882044
+          },
+          "without_hourly": {
+            "n": 2,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 1,
+            "mae": 1.06
+          },
+          "without_daily": {
+            "n": 2,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 1,
+            "mae": 1.06
+          },
+          "without_rain": {
+            "n": 2,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 1,
+            "mae": 1.06
+          }
+        },
+        "priorZero": {
+          "persistence": {
+            "n": 36,
+            "rises": 1,
+            "missed": 1,
+            "falseRise": 0,
+            "mae": 0.5094444444444445
+          },
+          "ridge": {
+            "n": 36,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 26,
+            "mae": 0.36288767307186426
+          },
+          "without_level": {
+            "n": 36,
+            "rises": 1,
+            "missed": 1,
+            "falseRise": 10,
+            "mae": 0.5250073189664398
+          },
+          "without_hourly": {
+            "n": 36,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 26,
+            "mae": 0.28988094616453575
+          },
+          "without_daily": {
+            "n": 36,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 26,
+            "mae": 0.3590857810553647
+          },
+          "without_rain": {
+            "n": 36,
+            "rises": 1,
+            "missed": 0,
+            "falseRise": 26,
+            "mae": 0.486318083691625
+          }
+        },
+        "passed": true
+      }
+    },
+    "gate": "pass",
+    "status": "research hold"
+  }
+}

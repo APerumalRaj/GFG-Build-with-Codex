@@ -186,3 +186,7 @@ The extended release browser check initially failed to load a JSON module. Readi
 ## CR-22 · 31 December 2026 IST
 
 The [V6.2 results](../V62-RESULTS.md) document the initial missing module, compiler correction, failed duplicate picker check, successful reruns, clean checkout at 6637e94, unchanged V6.1 digest, separate field companion and outstanding scientific evidence. The [field tests](../../tests/cycle62.test.ts) and [browser tests](../../tests/field62.spec.ts) run through npm run check. The run proves local software behavior. No new field outcome or hosted acceptance is claimed.
+
+## CR-23 · 1 January 2027 IST
+
+Original tests failed on missing Python and simulation modules, then passed. The primary experiment was unscorable. The later 12:00 study retained a hold. The zero diagnostic test reproduced a missing export field before repair. Eight Python checks and two focused browser workflows passed after the change. Eight simulation checks cover conservation, discarded corrupt states, parameter isolation, ties and five rain profiles. The earlier build fingerprints remain acceptance criteria. Full results belong to the corresponding clean run and hosted receipts. See [V6.3 results](../V63-RESULTS.md) for exact scope, commands and data limitations.

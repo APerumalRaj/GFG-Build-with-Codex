@@ -139,3 +139,7 @@ Run npm run verify:closure and the relevant focused verification. For any change
 ## V6.2 · CR-22 field evidence
 
 Keep V6.1 and its closure checks intact. The offline companion has a separate entry point and fingerprint. Read docs/V62-PROTOCOL.md, docs/V62-FIELD.md and the current evidence index. For changes to either product, run the full existing Python and npm run check gates. Verify dist/field62.html on a clean build plus tests/field62.spec.ts on the delivered copy. Check for external requests and retained identifiers. An owner-supplied receipt and human attestations cannot authenticate a clock or reviewer. Preserve missing days. Record live verification separately from fixtures and never commit owner files or raw readbacks. Verify an authorized fast-forward push by exact SHA and hosted CI. Preserve original history if access fails.
+
+## V6.3 · CR-23 local calibration
+
+Preserve all earlier controls. Read docs/V63-PROTOCOL.md, docs/V63-NOON.md and docs/V63-RESULTS.md before touching this companion. Keep the unscored 13:00 target, the exploratory noon study and the post hoc zero diagnostic distinct. Never treat unverified gauge zero as a dry street. The same dates cannot validate a retuned model. Audit all four hashes in scripts/sources53.json for historical replay. Compare the exported contrasts, false rises, local gaps and hourly ledger in the standalone file. Preserve both preceding HTML fingerprints and check the exact branch and hosted CI. Keep raw archives, owner observations, credentials and private review material outside Git.

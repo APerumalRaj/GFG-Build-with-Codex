@@ -110,3 +110,9 @@ Each of the 308 selected reply records carried a model label. None supplied a re
 For 72 development records, a prompt-derived version hint agreed with the corresponding interval between first and last commit author times. This supports an association across V5.3 to V6.0. It cannot establish which configuration authored a commit or ran its checks. A V5.8 mention during repository recovery was excluded. V6.1 and V6.2 have no matching historical rows.
 
 The seventh image shows 6.3 Astra with Extra High beside the V6.2 draft. It records only the visible selection at that point. The review concentrated on the midnight cutoff, replay integrity, independent evidence and false confirmation risk. Execution effort and any intentional switch remain unknown.
+
+## CR-23 · 1 January 2027 IST · Research hold
+
+The two-hour Mambalam stage task failed the data minimum. No model fitted. The separate noon ridge study fit 28 days, scoring 55 and 38 later complete days. Standardization and penalty were fixed before scoring. Lower error than persistence in both periods was accompanied by 69 false positive directions, unknown gauge semantics and stronger post hoc constant-zero results. No feature subset, parameter or data feed was promoted. See [results](V63-RESULTS.md). Keep any observed stage measurements separate from the constructed Velachery exercise.
+
+Development settings for this resumption were unavailable. No model switch, token use or effort setting is inferred. The primary evidence is the protocol commit before scoring, the failed checks, explicit endpoint amendment, independent calculation, review correction and browser/export comparison.

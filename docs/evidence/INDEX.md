@@ -218,3 +218,14 @@ Actual selected command output is now public-safe in [historical test excerpts](
 | CR22-T | Test and review | [Browser workflows](../../tests/field62.spec.ts), [verification](../V62-RESULTS.md) and held cases. Synthetic checks cannot establish scientific accuracy. |
 | CR22-D | Document | [Reviewer guide](../V62-FIELD.md) and [limited developer metadata](../MODEL-REGISTRY.md). |
 | CR22-A | Ship and automate | Local offline build and automated comparisons. Real receipts, access checks, automation history and private observations are excluded from Git. Remote verification and independent field validation remain separate. |
+
+## CR-23 · V6.3 research branch · 1 January 2027 IST
+
+| Stage | Evidence |
+|---|---|
+| Understand and plan | [Protocol](../V63-PROTOCOL.md) cc70238 and manifest correction cfed606. Limited sensor timing, no street calibration. |
+| Build | [Historical study](../../scripts/canal63.py) at 7d07751 and e435b28. [Simulation companion](../../src/flow/Lab63.tsx) at a68ad20. |
+| Test | [Frozen expectations](../../tests/calibration63.test.ts), [data checks](../../tests/test_canal63.py), [browser and export](../../tests/calibration63.spec.ts). |
+| Review | [Noon endpoint and follow-up](../V63-NOON.md), [independent cross-check](../../scripts/crosscheck63.py) and added zero diagnostic 778dbab. |
+| Document | [Decision, data, walkthrough and reproduction](../V63-RESULTS.md). [Model limits](../MODEL-REGISTRY.md). |
+| Ship and automate | The existing check command now exercises all three offline builds. Separate research file. No service deployment. Retain exact build and GitHub verification receipts separately. |

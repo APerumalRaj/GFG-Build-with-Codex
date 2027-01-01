@@ -1,5 +1,7 @@
 # CrisisRoute status · V6.1
 
+**V6.3 calibration research · CR-23.** Open `dist/calibration63.html` after `npm run build`. [Compare local effects and review the historical evidence](V63-RESULTS.md). The shelter gap changes direction across hours. A separate canal study did worse than a constant zero in a follow-up check. Field calibration and operational use remain on hold. V6.1 is still the competition demo.
+
 **V6.2 research branch · CR-22.** The [offline field companion](V62-FIELD.md) checks paired forecasts, original receipts and independent outcomes. Run `npm run build` and open `dist/field62.html`. The V6.1 candidate in `dist/index.html` remains frozen. Field validation is open.
 
 31 December 2026 IST · CR-21. [Versioned release controls](V61-VERSIONS.md) retain seven preparation checks and identify nine open items. C1 starts with eligibility and rights. The original offline exercise is frozen. A later verified progress record supersedes this dated snapshot. Check the current GitHub SHA, hosted run and release independently.
